@@ -11,8 +11,8 @@
 <meta name="description" content="Divano è l'app gratuita e italiana per tenere traccia di serie TV, anime e film: segna gli episodi, sali di livello, scopri dove guardarli e segui gli amici. L'alternativa a TV Time.">
 <meta property="og:title" content="Divano – serie TV, anime e film">
 <meta property="og:description" content="Tieni traccia di quello che guardi, sali di livello e segui gli amici. Gratis e in italiano.">
-<meta property="og:image" content="https://divano-app.netlify.app/icon-512.png">
-<meta property="og:url" content="https://divano-app.netlify.app/">
+<meta property="og:image" content="https://divano.app/icon-512.png">
+<meta property="og:url" content="https://divano.app/">
 <meta property="og:type" content="website">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -460,11 +460,43 @@ html.locked,html.locked body{overflow:hidden}
 @keyframes curt{0%,100%{background-position:0 0}50%{background-position:12px 0}}
 @media(prefers-reduced-motion:reduce){.av.f-holo,.av.f-pulse,.av.f-electric,.av.f-spin,.nc-glitch,.nc-shine,.nc-neon,.cv-snow,.cv-stars,.cv-curtain,.boxprev{animation:none}}
 .tonight{border-color:rgba(255,226,61,.4)}.tnw{font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;border:1px solid var(--line);white-space:nowrap}.tnw.on{background:var(--yellow);color:#111;border-color:var(--yellow);box-shadow:0 0 10px rgba(255,226,61,.6)}
+.gamesb{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;margin:0 0 12px;border-radius:16px;border:1px solid rgba(34,228,255,.35);background:linear-gradient(120deg,rgba(34,228,255,.08),rgba(255,43,214,.08));color:var(--ink)}
+.gnew{font-size:11px;font-weight:800;padding:3px 8px;border-radius:10px;background:var(--pink);color:#fff}
+.gcard{display:flex;align-items:center;gap:14px;width:100%;padding:14px;margin-bottom:10px;border-radius:16px;border:1px solid var(--line);background:var(--card,rgba(255,255,255,.04));color:var(--ink);text-align:left}
+.gcard .gic{font-size:30px}.gcard .gtx{flex:1;display:flex;flex-direction:column;gap:2px}
+.sdpos{width:150px;margin:0 auto 14px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;border:1px solid var(--line)}.sdpos img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:filter .6s}
+.sdin{position:relative;margin-bottom:10px}.sdin input{margin:0}#sdSug{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.sdsug{display:flex;align-items:center;gap:10px;padding:6px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);text-align:left}.sdsug img{width:30px;height:45px;object-fit:cover;border-radius:4px}
+.sdh{font-size:13px;color:var(--yellow);margin:4px 0 12px;line-height:1.6}
+.sdhead,.sdg{display:grid;grid-template-columns:1fr 1.4fr .9fr .8fr 1.3fr;gap:4px}.sdhead{font-size:11px;color:var(--muted);margin:14px 0 4px;text-align:center}
+.sdrow{margin-bottom:8px}.sdt{font-weight:600;font-size:14px;margin-bottom:3px}
+.sdc{display:flex;align-items:center;justify-content:center;text-align:center;min-height:38px;padding:3px;border-radius:8px;font-size:11px;font-weight:700;line-height:1.15;overflow:hidden;word-break:break-word}
+.sdc.ok{background:#1f9d55;color:#fff}.sdc.part{background:#c9a227;color:#111}.sdc.no{background:#2a2738;color:var(--ink)}
+.sdshare{font-size:20px;line-height:1.2;margin:4px 0 12px;letter-spacing:2px}
+.hlwrap{display:flex;flex-direction:column;gap:8px;align-items:stretch}.hlvs{text-align:center;font-weight:900;color:var(--pink);font-size:18px}
+.hlc{position:relative;height:200px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}.hlc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.45)}
+.hlo{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px}.hlt{font:800 20px Unbounded,sans-serif}
+.hlv{font:900 34px Unbounded,sans-serif;color:var(--yellow);margin-top:6px;animation:advPop .4s both}
+#goHome{cursor:pointer;-webkit-tap-highlight-color:transparent}#goHome:active{opacity:.6;transform:scale(.97)}
+.hsec{margin-bottom:16px}.hh{font:700 15px Outfit,sans-serif;margin:0 0 8px;color:var(--ink)}
+.hchips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.hchips.h2{margin:0 0 16px}
+.hchip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 6px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--ink);text-align:center;min-width:0}
+.hchip b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.hchip .small{white-space:nowrap}.hci{font-size:24px;line-height:1.1}
+.hchip.hot{border-color:rgba(255,226,61,.55);box-shadow:0 0 12px rgba(255,226,61,.18)}.hchip.done{opacity:.75}
+.hchip.sm{flex-direction:column;padding:9px 6px}.hchip.sm .hci{font-size:20px}
+.hcont{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}.hct{min-width:112px;max-width:112px;scroll-snap-align:start;display:flex;flex-direction:column;gap:3px}
+.hcp{width:112px;aspect-ratio:2/3;border-radius:12px;overflow:hidden;padding:0;border:1px solid var(--line);background:rgba(255,255,255,.04)}.hcp img{width:100%;height:100%;object-fit:cover}
+.hctt{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hcv{padding:6px 8px;font-size:13px;margin-top:2px}
+.hfold{margin:0 0 12px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.02)}.hfold>summary{list-style:none;cursor:pointer;padding:13px 14px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.hfold>summary::-webkit-details-marker{display:none}.hfold>summary::after{content:'▾';color:var(--muted);transition:transform .2s}.hfold:not([open])>summary::after{transform:rotate(-90deg)}
+.hfb{padding:0 10px 10px}.hfb>.card,.hfb .card{margin-bottom:10px}
+.ists{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}.ist{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;font-size:15px}
+.isn{min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pink);color:#fff;font-weight:800}
 </style>
 </head>
 <body>
 <header>
-  <div class="top"><div class="logo"><svg viewBox="0 0 64 48" width="34" height="26" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;filter:drop-shadow(0 0 6px var(--pink))"><g fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8"/><path d="M8 34V24a5 5 0 0 1 10 0v4h28v-4a5 5 0 0 1 10 0v10a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z"/><path d="M14 37v5M50 37v5"/></g><path d="M29 12l9 5-9 5Z" fill="var(--cyan)"/></svg>Divano</div><div class="hud" id="hud"></div></div>
+  <div class="top"><div class="logo" id="goHome" role="button" tabindex="0" aria-label="Torna alla Home" title="Torna alla Home"><svg viewBox="0 0 64 48" width="34" height="26" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;filter:drop-shadow(0 0 6px var(--pink))"><g fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8"/><path d="M8 34V24a5 5 0 0 1 10 0v4h28v-4a5 5 0 0 1 10 0v10a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z"/><path d="M14 37v5M50 37v5"/></g><path d="M29 12l9 5-9 5Z" fill="var(--cyan)"/></svg>Divano</div><div class="hud" id="hud"></div></div>
   <div id="exploreBar">
     <form class="search" id="sForm"><input id="sIn" type="search" placeholder="Cerca serie, anime o film" autocomplete="off"><button type="button" id="sClr" aria-label="Cancella ricerca" hidden>✕</button></form>
     <div class="tabs" id="tabs">
@@ -494,7 +526,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.6';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.6.5';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -1038,13 +1070,13 @@ function showTutorial(){const st=tutSteps();if(!st.length){me.tut=1;me.onb2=1;pe
   if(!el.parentNode)document.body.appendChild(el)}
 function endTutorial(){me.tut=1;me.onb2=1;me.onb=1;persistLocal();const o=$('#tut');if(o)o.remove();tutStep=0}
 // ---------- cosa c'è di nuovo ----------
-const NEWS_V='6.6',NEWS=[['📚','Arrivano i manga','in Scopri → Manga: segna i capitoli che leggi'],['👀','Cosa guardano i tuoi amici','in Home vedi le serie, i film e i manga dei tuoi amici'],['🏆','Classifica amici della settimana','ogni lunedì monete ai primi 3'],['⚔️','Sfida un amico al quiz','finito il quiz, mandagli il link: stesse domande, chi vince?'],['🎁','Regali tra amici','monete o oggetti del negozio, dal profilo di un amico'],['⭐','Vota il personaggio','dopo ogni episodio, con la classifica della community'],['💠','Negozio: oggetti rari','cornici animate, nomi glitch e casse misteriose'],['🏅','23 nuove medaglie','e un messaggio speciale quando sali di livello']];
+const NEWS_V='6.6.5',NEWS=[['🎮','Nuova sezione Giochi','Seriedle: indovina la serie del giorno, uguale per tutti, e condividi il risultato'],['⬆️','Più o meno','quale ha il voto più alto? Batti il tuo record'],['🏠','Home rinnovata','continua a guardare con un tocco, giochi di oggi e sezioni richiudibili'],['🛋️','Nuovo indirizzo: divano.app','più corto e facile da ricordare'],['⬅️','Tasto indietro','ora chiude la scheda o torna alla pagina precedente'],['👆','Tocca il logo','per tornare subito alla Home']];
 function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=document.createElement('div');el.id='news';el.className='modal';
   el.innerHTML=`<div><div style="font-size:44px">✨</div><h2 style="margin:6px 0 12px">Novità di Divano ${NEWS_V}</h2><div class="newsl">${NEWS.map(([i,t,d])=>`<div><span>${i}</span><p><b>${t}</b><br><span class="small">${d}</span></p></div>`).join('')}</div>
    <button class="btn" id="newsOk" style="width:100%;margin-top:14px">Fantastico!</button></div>`;document.body.appendChild(el)}
 function afterAuthTutorial(){closeWelcome();if(!me.tut)setTimeout(showTutorial,700)}
 const AUTHRET=/access_token/.test(location.hash);
-function quizPrompt(){if($('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5))return;me.qp=d;persistLocal();
+function quizPrompt(){if($('#instM')||$('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5))return;me.qp=d;persistLocal();
   const el=document.createElement('div');el.className='modal';el.id='qModal';
   el.innerHTML=`<div><div class="qcoin" style="font-size:54px">🪙</div><h2 style="margin:10px 0 6px">Quiz del giorno</h2><p class="small" style="color:var(--ink)">5 domande su serie, anime e film. Vinci fino a <b style="color:var(--yellow)">${5*C_QUIZ+C_PERFECT} monete</b> da spendere nel Negozio in avatar, cornici e colori!</p>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn gold" data-qm="go">Gioca ora</button><button class="btn ghost" data-qm="later">Più tardi</button></div></div>`;
@@ -1388,7 +1420,7 @@ async function createProfile(username){
   try{let r;try{r=await sb('profiles',{method:'POST',body,prefer:'return=representation'})}catch(e){if(body.invited_by&&e.code!=='23505'&&e.code!=='23514'){delete body.invited_by;r=await sb('profiles',{method:'POST',body,prefer:'return=representation'})}else throw e}
     myProf=r[0];if(myProf&&myProf.invited_by){me.bonus=me.bonus||{};me.bonus.ref=100;persistLocal();setTimeout(()=>toast('Benvenuto! +100 monete per l’invito 🎁'),800)}try{delete localStorage.divano_ref}catch(e){}}
   catch(e){if(e.code==='23505')throw new Error('Questo nome utente è già preso: scegline un altro.');if(e.code==='23514')throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');throw e}
-  await cloudLoad()}
+  await cloudLoad();if(!isStandalone())setTimeout(showInstallModal,1500)}
 function signOut(){try{fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(sess&&sess.access_token)}})}catch(e){}setSess(null);myProf=null}
 const authErr=m=>({'Invalid login credentials':'Email o password sbagliate.','User already registered':'Esiste già un account con questa email: usa Accedi.','Password should be at least 6 characters.':'La password deve avere almeno 6 caratteri.','Email not confirmed':'Email non ancora confermata: controlla la posta.'}[m]||m);
 
@@ -1402,10 +1434,26 @@ function mergeState(c){
   base.quiz=Object.assign({},cm.quiz||{},me.quiz||{});base.log={...(cm.log||{})};for(const[d,n]of Object.entries(me.log||{}))base.log[d]=Math.max(n,base.log[d]||0);
   base.lists=(me.lists||[]).length?me.lists:(cm.lists||[]);
   base.wl={...(cm.wl||{})};for(const[d,o]of Object.entries(me.wl||{})){const t=base.wl[d]={...(base.wl[d]||{})};for(const[k,v]of Object.entries(o))t[k]=Math.max(v,t[k]||0)}
-  base.bonus={...(cm.bonus||{}),...(me.bonus||{})};base.adv={};for(const src of[cm.adv||{},me.adv||{}])for(const[y,v]of Object.entries(src))base.adv[y]={...(base.adv[y]||{}),...v};base.ch={...(cm.ch||{})};for(const[w,o]of Object.entries(me.ch||{}))base.ch[w]={...(base.ch[w]||{}),...o};me=Object.assign(freshMe(),base)}
+  base.bonus={...(cm.bonus||{}),...(me.bonus||{})};base.adv={};for(const src of[cm.adv||{},me.adv||{}])for(const[y,v]of Object.entries(src))base.adv[y]={...(base.adv[y]||{}),...v};base.ch={...(cm.ch||{})};for(const[w,o]of Object.entries(me.ch||{}))base.ch[w]={...(base.ch[w]||{}),...o};
+  base.sdle={...(cm.sdle||{})};for(const[d,o]of Object.entries(me.sdle||{}))if(!base.sdle[d]||(o.g||[]).length>=(base.sdle[d].g||[]).length)base.sdle[d]=o;
+  {const a=cm.hl||{},b=me.hl||{},c={...(a.c||{})};for(const[d,v]of Object.entries(b.c||{}))c[d]=Math.max(v,c[d]||0);base.hl={best:Math.max(a.best||0,b.best||0),c}}
+  me=Object.assign(freshMe(),base)}
 async function checkInvites(){if(!uid())return;try{const r=await sb('profiles?invited_by=eq.'+uid()+'&select=id,username&order=created_at.asc&limit=20');me.bonus=me.bonus||{};let n=[];
   for(const p of r||[])if(!me.bonus['inv_'+p.id]){me.bonus['inv_'+p.id]=100;n.push(p.username)}
   if(n.length){afterChange();toast((n.length===1?n[0]+' si è iscritto':n.length+' amici si sono iscritti')+' col tuo invito: +'+(100*n.length)+' monete 🎁')}}catch(e){}}
+function showInstallModal(force){if(isStandalone()||$('#instM'))return;if(!force&&($('#tut')||$('#welcome')||$('#news')||$('#lvM')||$('#advRv')))return setTimeout(showInstallModal,2500);
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inapp=/Instagram|FBAN|FBAV|TikTok|Line\//.test(ua),and=/Android/.test(ua);
+  const step=(n,t)=>`<div class="ist"><span class="isn">${n}</span><span>${t}</span></div>`;
+  const steps=inapp?step(1,`Sei dentro ${/Instagram/.test(ua)?'Instagram':/TikTok/.test(ua)?'TikTok':'un\'altra app'}: tocca <b>···</b> in alto a destra`)+step(2,'Scegli <b>Apri nel browser</b> (o "Apri in Safari/Chrome")')+step(3,'Rientra con il tuo account e installa Divano da lì')
+   :ios?step(1,'In basso tocca <b>Condividi</b> <span class="shr">⬆︎</span> (se non lo vedi, tocca prima <b>···</b>)')+step(2,'Scorri e scegli <b>Aggiungi alla schermata Home</b>')+step(3,'Tocca <b>Aggiungi</b> in alto a destra')
+   :instEv?'':step(1,'Tocca il menu <b>⋮</b> in alto a destra del browser')+step(2,'Scegli <b>Installa app</b> o <b>Aggiungi a schermata Home</b>')+step(3,'Conferma con <b>Installa</b>');
+  const el=document.createElement('div');el.id='instM';el.className='modal';
+  el.innerHTML=`<div><div style="text-align:center"><img src="icon-512.png" alt="" style="width:84px;height:84px;border-radius:20px;box-shadow:0 0 24px rgba(255,43,214,.5)"><h2 style="margin:12px 0 4px">Metti Divano sul telefono</h2>
+   <div class="small" style="margin-bottom:14px">Così lo apri con un tocco dalla schermata Home, a schermo intero, come un'app vera. È gratis e non occupa spazio.</div></div>
+   <div class="ists">${steps}</div>
+   ${instEv&&!inapp&&!ios?'<button class="btn gold" id="instMGo" style="width:100%;margin-top:6px">📲 Installa ora</button>':''}
+   <button class="btn ghost" id="instMNo" style="width:100%;margin-top:8px">Più tardi</button></div>`;
+  document.body.appendChild(el)}
 async function cloudLoad(){if(!uid())return;try{const r=await sb('progress?user_id=eq.'+uid()+'&select=data');if(r&&r[0])mergeState(r[0].data);
   persistLocal();applyTheme();lastLevel=totals().L.l;lastMedals=new Set(totals().medals);drawHud();await cloudSave();checkInvites();setTimeout(checkGifts,1500);setTimeout(checkChallenge,2600)}catch(e){}}
 let syncT;function scheduleSync(){if(!uid())return;clearTimeout(syncT);syncT=setTimeout(cloudSave,2500)}
@@ -1825,6 +1873,88 @@ function libMangaHtml(){const all=Object.entries(lib).filter(([k,e])=>e.kind==='
   LIBSEC.manga={h:'Manga',list:reading,f};
   return `<div class="sech"><h2>Manga <span class="small">· ${reading.length}</span></h2>${reading.length>4?'<button class="linkbtn" data-libsec="manga">Vedi tutti ›</button>':''}</div><div class="grid">${reading.slice(0,4).map(f).join('')}</div>`}
 
+// ---------- 6.7: mini giochi ----------
+const SDLE_IDS=[1396,1399,66732,2316,1668,71446,1402,93405,119051,71912,70523,60574,19885,4607,94997,100088,76479,82856,60059,63351,44217,65494,42009,62560,46648,63247,2288,1405,1100,1418,1416,37680,456,1434,60625,2190,94605,37854,46260,31910,1429,13916,85937,95479,65930,12971,31911,120089,114410,46298,30984,63926,61374,1408,1421,4614,4194,1622,2734,1403,615,18165,1415,46952,79242,60735,62852,69050,73586,87108,84958,88329,92749,90462,92783,95557,85552,110492,106379,99966,1622,61889,62286,63174,67744,67915,70785,71728,72750,75006,76669,79680,80986,81356,84773,87739,88396,93740,96677,100757,111110,117465,127532,136315,154521,202555,236235];
+const GAME_EPOCH=Date.UTC(2026,11,1);
+const sdleNum=(d=today())=>Math.floor((Date.parse(d+'T12:00:00Z')-GAME_EPOCH)/864e5)+1;
+const SDLE_MAX=6;
+let gameView='hub',SDLE=null,HL=null;
+async function tvBrief(id){const d=await api('/tv/'+id);const n=(d.networks||[])[0];
+  return{id:d.id,title:d.name||'',poster:d.poster_path,year:+((d.first_air_date||'').slice(0,4))||0,genres:(d.genres||[]).map(g=>g.name),seasons:d.number_of_seasons||0,
+    country:(d.origin_country||[])[0]||'',net:n?n.name:'',vote:Math.round((d.vote_average||0)*10)/10,anime:(d.origin_country||[]).includes('JP')&&(d.genres||[]).some(g=>g.id===16)}}
+function drawGames(){const m=$('#main');
+  if(gameView==='sdle')return drawSdle();if(gameView==='hl')return drawHL();
+  const d=today(),q=me.quiz[d],qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,s=(me.sdle||{})[d],hl=me.hl||{};
+  m.innerHTML=`<h2>🎮 Giochi</h2><div class="small" style="margin:-6px 0 14px">Giochi a tema serie, anime e film. Vinci monete e sfida gli amici.</div>
+   <button class="gcard" data-go="quiz"><span class="gic">🧠</span><span class="gtx"><b>Quiz del giorno</b><span class="small">${qDone?'Fatto ✓ · torna domani':'5 domande · fino a '+(5*C_QUIZ+C_PERFECT)+' monete'}</span></span><span>›</span></button>
+   <button class="gcard" data-game="sdle"><span class="gic">🟩</span><span class="gtx"><b>Seriedle #${sdleNum()}</b><span class="small">${s&&s.done?(s.won?'Indovinata in '+s.g.length+' ✓':'Non indovinata · torna domani'):'Indovina la serie del giorno in 6 tentativi · fino a 30 monete'}</span></span><span>›</span></button>
+   <button class="gcard" data-game="hl"><span class="gic">⬆️</span><span class="gtx"><b>Più o meno</b><span class="small">Quale ha il voto più alto? · record: ${hl.best||0}</span></span><span>›</span></button>`}
+// --- Seriedle ---
+async function drawSdle(){const m=$('#main'),d=today();me.sdle=me.sdle||{};const st=me.sdle[d]||(me.sdle[d]={g:[],done:false,won:false});
+  if(!SDLE||SDLE.d!==d){m.innerHTML='<button class="back" data-game="hub">← Giochi</button><div class="msg">Preparo la serie misteriosa…</div>';
+    try{const pool=[...new Set(SDLE_IDS)];const id=pool[(sdleNum(d)*37+11)%pool.length];const t=await tvBrief(id);SDLE={d,t,gs:[]};
+      for(const gid of st.g)SDLE.gs.push(await tvBrief(gid))}catch(e){m.innerHTML='<button class="back" data-game="hub">← Giochi</button><div class="msg">Non riesco a caricare il gioco. Riprova tra poco.</div>';return}}
+  const{t,gs}=SDLE,n=gs.length,blur=st.done?0:Math.max(2,16-n*3);
+  const cell=(ok,txt,cls='')=>`<span class="sdc ${ok===true?'ok':ok==='part'?'part':'no'} ${cls}">${txt}</span>`;
+  const arrow=(a,b)=>a===b?'':a<b?' ↑':' ↓';
+  const rows=gs.map(g=>{const gi=g.genres.filter(x=>t.genres.includes(x)).length;
+    return `<div class="sdrow"><div class="sdt">${esc(g.title)}</div><div class="sdg">${cell(g.year===t.year,(g.year||'?')+arrow(g.year,t.year))}${cell(gi&&gi===t.genres.length&&g.genres.length===t.genres.length?true:gi?'part':false,esc(g.genres.slice(0,2).join(', ')||'—'),'wide')}${cell(g.seasons===t.seasons,g.seasons+' st.'+arrow(g.seasons,t.seasons))}${cell(g.country===t.country,esc(g.country||'—'))}${cell(!!g.net&&g.net===t.net,esc(g.net||'—'),'wide')}</div></div>`}).join('');
+  const hints=[];if(n>=2)hints.push('Anno: '+t.year);if(n>=3)hints.push('Stagioni: '+t.seasons);if(n>=4)hints.push('Genere: '+t.genres.slice(0,2).join(', '));if(n>=5&&t.net)hints.push('Rete: '+t.net);
+  m.innerHTML=`<button class="back" data-game="hub">← Giochi</button><h2 style="margin-top:6px">Seriedle #${sdleNum(d)}</h2>
+   <div class="small" style="margin:-6px 0 12px">Indovina la serie del giorno. A ogni tentativo la locandina si vede meglio e ricevi indizi. È uguale per tutti!</div>
+   <div class="sdpos"><img src="${pimg(t.poster)}" alt="" style="filter:blur(${blur}px)"></div>
+   ${st.done?`<div class="card" style="text-align:center"><div style="font-size:40px">${st.won?'🎉':'😅'}</div><h2 style="margin:4px 0">${st.won?'Indovinata in '+n+'!':'Era…'}</h2><div style="font-weight:700;font-size:18px">${esc(t.title)}</div>
+      <div class="small" style="margin:6px 0 12px">${st.won?'+'+sdlePrize(n)+' monete':'Domani una nuova serie'} · Seriedle #${sdleNum(d)}</div>
+      <div class="sdshare">${sdleGrid(st,gs,t)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="sdShare">Condividi il risultato</button><button class="btn ghost" data-k="tv" data-id="${t.id}">Apri la serie</button></div></div>`
+   :`<div class="small" style="margin-bottom:6px">Tentativo ${n+1} di ${SDLE_MAX}</div><div class="sdin"><input class="field" id="sdQ" placeholder="Scrivi il nome di una serie…" autocomplete="off"><div id="sdSug"></div></div>
+     ${hints.length?`<div class="sdh">${hints.map(h=>'💡 '+esc(h)).join('<br>')}</div>`:''}`}
+   ${n?`<div class="sdhead"><span>Anno</span><span class="wide">Genere</span><span>Stagioni</span><span>Paese</span><span class="wide">Rete</span></div>${rows}`:''}
+   <div class="small" style="margin-top:12px">🟩 uguale · 🟨 in parte · ⬛ diverso · ↑↓ la serie misteriosa ha un valore più alto o più basso</div>`}
+const sdlePrize=n=>Math.max(10,35-n*5);
+function sdleGrid(st,gs,t){return gs.map(g=>{const gi=g.genres.filter(x=>t.genres.includes(x)).length;const c=(ok)=>ok===true?'🟩':ok==='part'?'🟨':'⬛';
+  return g.id===t.id?'🟩🟩🟩🟩🟩':c(g.year===t.year)+c(gi&&gi===t.genres.length&&g.genres.length===t.genres.length?true:gi?'part':false)+c(g.seasons===t.seasons)+c(g.country===t.country)+c(!!g.net&&g.net===t.net)}).join('<br>')}
+let sdT=null;
+function sdleSuggest(q){clearTimeout(sdT);const box=$('#sdSug');if(!box)return;if(q.trim().length<2){box.innerHTML='';return}
+  sdT=setTimeout(async()=>{try{const r=await api('/search/tv',{query:q.trim(),page:1});const b=$('#sdSug');if(!b)return;
+    b.innerHTML=(r.results||[]).slice(0,6).map(x=>`<button class="sdsug" data-sdg="${x.id}">${x.poster_path?`<img src="${pimg(x.poster_path)}" alt="">`:''}<span>${esc(x.name)} <span class="small">${(x.first_air_date||'').slice(0,4)}</span></span></button>`).join('')}catch(e){}},300)}
+async function sdleGuess(id){const d=today(),st=me.sdle[d];if(!SDLE||st.done||st.g.includes(+id))return;
+  try{const g=await tvBrief(+id);st.g.push(g.id);SDLE.gs.push(g);
+    if(g.id===SDLE.t.id){st.done=true;st.won=true;me.bonus=me.bonus||{};me.bonus['sdle_'+d]=sdlePrize(st.g.length);toast('🎉 Indovinata! +'+sdlePrize(st.g.length)+' monete')}
+    else if(st.g.length>=SDLE_MAX){st.done=true}
+    logAct(1);afterChange();drawSdle()}catch(e){toast('Non riesco a controllare, riprova')}}
+async function sdleShare(){const d=today(),st=me.sdle[d];if(!SDLE)return;
+  const grid=sdleGrid(st,SDLE.gs,SDLE.t).replace(/<br>/g,'\n');const txt=`Seriedle #${sdleNum(d)} ${st.won?st.g.length:'X'}/${SDLE_MAX} 📺\n${grid}\nGioca anche tu su Divano 🛋️`;
+  const url=location.origin+location.pathname+(uid()?'?ref='+uid():'');
+  try{if(navigator.share){await navigator.share({text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+'\n'+url);toast('Risultato copiato: incollalo dove vuoi!')}catch(e){prompt('Copia il risultato',txt+'\n'+url)}}
+// --- Più o meno ---
+const HL_CAP=30;
+async function hlPool(){if(HL&&HL.pool&&HL.pool.length>=40)return HL.pool;const pages=[1,2,3,4,5];
+  const rs=await Promise.all([...pages.map(p=>api('/tv/popular',{page:p}).catch(()=>({results:[]}))),...pages.map(p=>api('/movie/popular',{page:p}).catch(()=>({results:[]})))]);
+  const all=[];rs.forEach((r,i)=>(r.results||[]).forEach(x=>{if(x.poster_path&&(x.vote_count===undefined||x.vote_count>=150)&&x.vote_average)all.push({id:x.id,kind:i<5?'tv':'movie',title:x.title||x.name,poster:x.poster_path,v:Math.round(x.vote_average*10)/10})}));
+  const seen=new Set();return all.filter(x=>{const k=x.kind+x.id;if(seen.has(k))return false;seen.add(k);return true})}
+const hlPick=(pool,not)=>{let x;for(let i=0;i<30;i++){x=pool[Math.floor(Math.random()*pool.length)];if(!not||(x.id!==not.id&&x.v!==not.v))break}return x};
+async function drawHL(){const m=$('#main');
+  if(!HL||!HL.a){m.innerHTML='<button class="back" data-game="hub">← Giochi</button><div class="msg">Preparo le sfide…</div>';
+    try{const pool=await hlPool();const a=hlPick(pool);HL={pool,a,b:hlPick(pool,a),score:0,over:false,rev:false}}catch(e){m.innerHTML='<button class="back" data-game="hub">← Giochi</button><div class="msg">Non riesco a caricare il gioco. Riprova tra poco.</div>';return}}
+  const{a,b,score,over,rev}=HL;const best=(me.hl||{}).best||0,todayC=((me.hl||{}).c||{})[today()]||0;
+  const card=(x,show,side)=>`<div class="hlc"><img src="${pimg(x.poster)}" alt=""><div class="hlo"><div class="hlt">${esc(x.title)}</div><div class="small">${x.kind==='tv'?'Serie':'Film'}</div>
+    ${show?`<div class="hlv">⭐ ${x.v.toFixed(1)}</div>`:side?`<div class="row" style="justify-content:center;margin:8px 0 0"><button class="btn gold" data-hl="up">⬆ Più alto</button><button class="btn" data-hl="down">⬇ Più basso</button></div>`:''}</div></div>`;
+  m.innerHTML=`<button class="back" data-game="hub">← Giochi</button><h2 style="margin-top:6px">Più o meno</h2>
+   <div class="row" style="justify-content:space-between;margin:-4px 0 10px"><span>Punti: <b>${score}</b></span><span class="small">Record: ${best} · monete oggi ${todayC}/${HL_CAP}</span></div>
+   <div class="small" style="margin-bottom:8px">Il secondo titolo ha un voto più alto o più basso del primo?</div>
+   <div class="hlwrap">${card(a,true)}<div class="hlvs">VS</div>${card(b,rev,!over&&!rev)}</div>
+   ${over?`<div class="card" style="text-align:center;margin-top:12px"><h2 style="margin:0 0 4px">${score>=best&&score>0?'🏆 Nuovo record!':'Fine partita'}</h2><div>Hai fatto <b>${score}</b> ${score===1?'punto':'punti'}</div>
+     <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" data-hl="again">Gioca ancora</button><button class="btn ghost" id="hlShare">Sfida un amico</button></div></div>`:''}`}
+function hlAnswer(dir){if(!HL||HL.over||HL.rev)return;const{a,b}=HL;const ok=dir==='up'?b.v>=a.v:b.v<=a.v;HL.rev=true;me.hl=me.hl||{best:0,c:{}};me.hl.c=me.hl.c||{};
+  if(ok){HL.score++;const d=today(),c=me.hl.c[d]||0;if(c<HL_CAP){me.hl.c[d]=c+1;me.bonus=me.bonus||{};me.bonus['hl_'+d]=c+1}}
+  else{HL.over=true}
+  if(HL.score>(me.hl.best||0))me.hl.best=HL.score;afterChange();drawHL();
+  if(ok)setTimeout(()=>{if(!HL||HL.over)return;HL.a=HL.b;HL.b=hlPick(HL.pool,HL.a);HL.rev=false;if(gameView==='hl'&&view==='games')drawHL()},1100)}
+async function hlShare(){const txt=`Ho fatto ${HL?HL.score:0} punti a "Più o meno" su Divano 🎬 Indovina quale serie o film ha il voto più alto. Riesci a battermi?`;const url=location.origin+location.pathname+(uid()?'?ref='+uid():'');
+  try{if(navigator.share){await navigator.share({text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+' '+url);toast('Messaggio copiato!')}catch(e){prompt('Copia il messaggio',txt+' '+url)}}
+
 // ---------- serie di giorni ----------
 function streakHtml(t){const n=t.dayRun,on=!!me.log[today()];if(!n&&!Object.keys(me.log||{}).length)return '';
   const nx=n%7===0&&n&&on?7:7-(n%7);
@@ -1856,16 +1986,31 @@ function drawTonight(){const el=$('#tonight');if(!el)return;if(!NEXTEPS.length){
   el.innerHTML=`<div class="card tonight"><div class="row" style="justify-content:space-between;margin:0"><div class="ct" style="margin:0">📅 Stasera esce</div>${NEXTEPS.some(x=>x.dd===0)?`<span class="small" style="color:var(--yellow)">oggi · mancano ${left} ${left===1?'ora':'ore'} a mezzanotte</span>`:''}</div>
    <div class="lists" style="margin-top:10px">${NEXTEPS.map(({f,ne,dd})=>`<button class="calr" data-cal="tv:${f.id}">${f.e.poster?`<img src="${pimg(f.e.poster)}" alt="" style="width:40px;height:60px;object-fit:cover;border-radius:6px">`:''}
     <div style="flex:1;text-align:left"><div style="font-weight:600">${esc(f.e.title)}</div><div class="small">S${ne.season_number} E${ne.episode_number}${ne.name?' · '+esc(ne.name):''}</div></div><span class="tnw ${dd===0?'on':''}">${dd===0?'Oggi':dd===1?'Domani':'Dopodomani'}</span></button>`).join('')}</div></div>`}
+function hsec(id,title,body,def){if(!body)return '';me.hs=me.hs||{};const open=me.hs[id]===undefined?def:me.hs[id];
+  return `<details class="hfold" data-hs="${id}" ${open?'open':''}><summary>${title}</summary><div class="hfb">${body}</div></details>`}
+function contHtml(){const list=Object.entries(lib).filter(([k,e])=>e.kind==='tv'&&Object.keys(e.eps||{}).length).map(([k,e])=>({id:k.split(':')[1],e,n:nextEpId(e)})).filter(x=>x.n).sort((a,b)=>lastAct(b.e)-lastAct(a.e)).slice(0,10);
+  if(!list.length)return '';
+  return `<div class="hsec"><div class="hh">▶️ Continua a guardare</div><div class="hcont">${list.map(({id,e,n})=>{const[s2,ep]=n.split('x');
+    return `<div class="hct"><button class="hcp" data-k="tv" data-id="${id}">${e.poster?`<img loading="lazy" src="${pimg(e.poster)}" alt="">`:''}</button><div class="hctt">${esc(e.title)}</div><div class="small">S${s2} E${ep}</div><button class="btn hcv" data-quick="${id}:${n}">✓ Visto</button></div>`}).join('')}</div></div>`}
 async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[today()];const qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5;
   let inc=0;if(uid()){try{inc=(await myFriends(true)).inc.length}catch(e){}}
   if(view!=='home')return;
-  m.innerHTML=`${qDone?'':`<button class="qbanner" data-go="quiz"><span class="qcoin">🪙</span><span style="flex:1"><b>Fai il quiz del giorno!</b><span class="small" style="display:block;color:var(--ink)">5 domande su serie, anime e film: vinci fino a ${5*C_QUIZ+C_PERFECT} monete da spendere nel Negozio.</span></span><span class="btn gold" style="display:inline-flex;align-items:center">Gioca</span></button>`}
-   <div class="quick"><button class="qc" data-go="quiz"><b>Quiz di oggi</b><span class="small">${qDone?'Fatto ✓ · torna domani':'5 domande · fino a '+(5*C_QUIZ+C_PERFECT)+' monete'}</span></button>
-    <button class="qc" data-go="shop"><b>Negozio</b><span class="small">${t.coins} monete da spendere</span></button>
-    <button class="qc" id="openFriends"><b>Amici${inc?` <span class="badge">${inc}</span>`:''}</b><span class="small">${inc?inc+' '+(inc===1?'richiesta':'richieste')+' in attesa':'Cerca e aggiungi amici'}</span></button></div>
-   ${advHome()}${installHtml()}${streakHtml(t)}<div id="tonight"></div><div id="newEps"></div>
-   ${challengesHtml()}
-   ${uid()&&myProf?'<div id="wkBox"></div><div id="actBox"></div>':''}
+  const sd=(me.sdle||{})[today()],adv=advHome(),ins=installHtml(),stk=streakHtml(t),cont=contHtml();
+  m.innerHTML=`${cont}<div id="tonight"></div>
+   <div class="hsec"><div class="hh">🎮 Giochi di oggi</div><div class="hchips">
+    <button class="hchip ${qDone?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qDone?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
+    <button class="hchip ${sd&&sd.done?'done':'hot'}" data-game="sdle"><span class="hci">🟩</span><b>Seriedle</b><span class="small">${sd&&sd.done?(sd.won?'Fatto ✓':'Domani'):'#'+sdleNum()}</span></button>
+    <button class="hchip" data-game="hl"><span class="hci">⬆️</span><b>Più o meno</b><span class="small">record ${(me.hl||{}).best||0}</span></button></div></div>
+   ${adv}
+   <div class="hchips h2">
+    <button class="hchip sm" data-go="shop"><span class="hci">🛒</span><b>Negozio</b><span class="small">${t.coins} 🪙</span></button>
+    <button class="hchip sm" id="openFriends"><span class="hci">👥</span><b>Amici${inc?` <span class="badge">${inc}</span>`:''}</b><span class="small">${inc?inc+' '+(inc===1?'richiesta':'richieste'):'cerca'}</span></button>
+    ${t.dayRun?`<button class="hchip sm" data-hsec="streak"><span class="hci">🔥</span><b>${t.dayRun} ${t.dayRun===1?'giorno':'giorni'}</b><span class="small">${me.log[today()]?'oggi ✓':'non perderli!'}</span></button>`:''}</div>
+   ${ins}<div id="newEps"></div>
+   ${hsec('streak','🔥 Giorni di fila',stk,false)}
+   ${uid()&&myProf?hsec('friends','👥 Amici: classifica e attività','<div id="wkBox"></div><div id="actBox"></div>',true):''}
+   ${hsec('chal','🎯 Sfide della settimana',challengesHtml(),false)}
+   <div class="hh" style="margin:18px 0 10px">💬 Community</div>
    ${uid()&&myProf?`<button class="composer" id="openComposer">${avatarHtml(me.avatar,me.frame,'sm')}<span>A cosa stai pensando, ${esc(myProf.username)}?</span></button>`
      :`<div class="msg" style="margin-bottom:14px">Per pubblicare e aggiungere amici entra nella community dal <b>Profilo</b>.</div>`}
    <div class="tabs" style="margin:6px 0 14px"><button data-feed="all" class="${feedTab==='all'?'on':''}">Tutti</button><button data-feed="friends" class="${feedTab==='friends'?'on':''}">Amici</button></div>
@@ -1971,14 +2116,14 @@ async function wrappedCanvas(w,withPics){const W=1080,H=1920,c=document.createEl
       x.font='400 34px Outfit,sans-serif';x.fillStyle='#b9b4c9';x.fillText(sh.n+' episodi',tx+80,yy+160)}
     y+=Math.min(3,w.shows.length)*250+40}
   if(w.gen.length){T('Generi: '+w.gen.map(a=>a[0]).join(' · '),Math.min(y+20,1680),38,'#5ee7ff','Outfit',600)}
-  T('Traccia le tue serie su',1790,36,'#b9b4c9','Outfit',400);T('divano-app.netlify.app',1850,44,'#ffffff','Outfit',600);
+  T('Traccia le tue serie su',1790,36,'#b9b4c9','Outfit',400);T('divano.app',1850,44,'#ffffff','Outfit',600);
   return c}
 async function shareWrappedImg(btn){const w=wrapped();btn.disabled=true;const old=btn.textContent;btn.textContent='Preparo l\'immagine…';
   try{await document.fonts.ready}catch(e){}
   let blob=null;for(const pics of[true,false]){try{const c=await wrappedCanvas(w,pics);blob=await new Promise((r,j)=>{try{c.toBlob(b=>b?r(b):j(),'image/png')}catch(e){j(e)}});break}catch(e){}}
   btn.disabled=false;btn.textContent=old;if(!blob){toast('Non riesco a creare l\'immagine');return}
   const f=new File([blob],'divano-'+w.y+'.png',{type:'image/png'});
-  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Il mio '+w.y+' su Divano 🛋️ divano-app.netlify.app'});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:'Il mio '+w.y+' su Divano 🛋️ divano.app'});return}}catch(e){if(e&&e.name==='AbortError')return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=f.name;document.body.appendChild(a);a.click();a.remove();toast('Immagine salvata: caricala nelle storie')}
 function openWrapped(){const w=wrapped();sheetKind='wrapped';
   const rx=w.topR&&REAC.find(r=>r[0]===w.topR[0]);
@@ -2164,7 +2309,14 @@ document.addEventListener('click',async ev=>{
   if(t.id==='tutInst'){if(instEv){instEv.prompt();instEv.userChoice.then(r=>{instEv=null;if(r.outcome==='accepted')endTutorial();else showTutorial()})}return}
   if(t.id==='newsOk'){me.news=NEWS_V;persistLocal();const n=$('#news');if(n)n.remove();if(!me.tut&&!isStandalone()){me.onb2=1;setTimeout(showTutorial,300)}return}
   if(t.closest('#openAdv')){openAdv();return}
+  if(t.closest('#goHome')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));for(const id of['#advRv','#lvM','#chlM','#giftM'])$(id)?.remove();if(view==='home')window.scrollTo({top:0,behavior:'smooth'});else go('home');return}
   if(t.id==='advRvOk'||t.id==='advRv'){$('#advRv')?.remove();return}
+  const hsb=t.closest('[data-hsec]');if(hsb){const d=document.querySelector('details[data-hs="'+hsb.dataset.hsec+'"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
+  const gm=t.closest('[data-game]');if(gm){gameView=gm.dataset.game;if(gameView==='hl')HL=HL&&HL.pool?{pool:HL.pool}:null;if(view!=='games'){go._keep=true;go('games')}else{window.scrollTo(0,0);drawGames()}return}
+  const sdg=t.closest('[data-sdg]');if(sdg){const b=$('#sdSug');if(b)b.innerHTML='<div class="small">Controllo…</div>';sdleGuess(+sdg.dataset.sdg);return}
+  if(t.id==='sdShare'){sdleShare();return}
+  if(t.id==='hlShare'){hlShare();return}
+  const hlb=t.closest('[data-hl]');if(hlb){const v=hlb.dataset.hl;if(v==='again'){HL={pool:HL.pool};drawHL()}else hlAnswer(v);return}
   if(t.id==='lvOk'||t.id==='lvM'){$('#lvM')?.remove();return}
   const flst=t.closest('[data-flist]');if(flst){openFriendList(flst.dataset.flist,flst.dataset.fname||'');return}
   if(t.closest('[data-chl]')){makeChallenge(t.closest('[data-chl]'));return}
@@ -2188,6 +2340,8 @@ document.addEventListener('click',async ev=>{
   if(t.id==='giftOpen'){claimGifts();return}
   if(t.closest('#openImport')){openImport();return}
   if(t.id==='instNo'){me.instNo=1;persistLocal();const c=$('#instCard');if(c)c.remove();return}
+  if(t.id==='instMGo'){if(instEv){instEv.prompt();instEv.userChoice.then(r=>{instEv=null;if(r.outcome==='accepted'){me.instNo=1;persistLocal();$('#instM')?.remove();toast('Divano è sulla tua schermata Home! 🛋️')}})}return}
+  if(t.id==='instMNo'||t.id==='instM'){$('#instM')?.remove();return}
   if(t.id==='instGo'){if(instEv){instEv.prompt();instEv.userChoice.then(r=>{instEv=null;if(r.outcome==='accepted'){me.instNo=1;persistLocal()}if(view==='home')drawHome()})}return}
   if(t.id==='shareWr'){shareWrappedImg(t);return}
   if(t.id==='impGo'){if(IMP.busy)return;runImport(parsePaste($('#impTxt').value,$('#impSt').value));return}
@@ -2208,7 +2362,7 @@ document.addEventListener('click',async ev=>{
   if(t.id==='film'){const[k,e]=ensure();e.seen=!e.seen;if(e.seen){logAct(1);logType('fi');e.fd=today();actPush('film',k,e.title,e.poster,1,null)}cleanup(k);t.className='btn '+(e.seen?'done':'');t.textContent=e.seen?'Visto ✓':'Visto (+'+XP_FILM+' XP)';if(e.seen)toast('+'+XP_FILM+' XP · +'+C_FILM+' monete');afterChange();drawFilmNotes();return}
   const sh=t.closest('.sh');if(sh){openSeason(sh.parentElement);return}
   const oe=t.closest('[data-open]');if(oe){openEp(oe.dataset.open);return}
-  if(t.closest('#epClose')){$('#epSheet').classList.remove('open');epOpen=null;return}
+  if(t.closest('#epClose')){$('#epSheet').classList.remove('open');epOpen=null;if(!$('#sheet').classList.contains('open')){if(view==='home')drawHome();else if(view==='mine')drawMine()}return}
   if(t.id==='epSeen'){const e=lib['tv:'+cur.id],was=e&&e.eps[epOpen];epToggle(epOpen,!was);$('#epSheet')._draw();if(!was)setTimeout(()=>{const v=document.querySelector('#epSheet .votec');if(v){v.scrollIntoView({behavior:'smooth',block:'center'});v.classList.add('glow')}},700);return}
   const rc=t.closest('[data-reac]');if(rc){const e=lib['tv:'+cur.id];const curR=e&&e.notes&&e.notes[epOpen]&&e.notes[epOpen].r;const r=rc.dataset.reac;
     setNote(epOpen,{r:curR===r?null:r});$$('[data-reac]').forEach(b=>b.classList.toggle('on',curR!==r&&b===rc));return}
@@ -2239,13 +2393,14 @@ document.addEventListener('click',async ev=>{
 });
 let txTimer;
 let sT;
-document.addEventListener('input',ev=>{const t=ev.target;
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='sdQ'){sdleSuggest(t.value);return}
   if(t.id==='sIn'){const c=$('#sClr');if(c)c.hidden=!t.value;clearTimeout(sT);sT=setTimeout(()=>{const v=t.value.trim();if(v.length>=2||(!v&&query)){query=v;if(view!=='explore')go('explore');else loadList(true)}},450);return}
   if(t.dataset.tx){clearTimeout(txTimer);txTimer=setTimeout(()=>setNote(t.dataset.tx,{c:t.value.trim()}),400);return}
   if(t.id==='nmIn'){me.name=t.value.trim();persist()}
   if(t.id==='vetQ'){vetQ=t.value;const g=$('#vetGrid');if(g)g.innerHTML=vetGrid();return}
   if(t.id==='bioIn'){me.bio=t.value;persist()}
 });
+document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.hs){me.hs=me.hs||{};me.hs[d.dataset.hs]=d.open;persistLocal()}},true);
 document.addEventListener('change',async ev=>{const c=ev.target;if(c.id==='mCh'){setChapters(c.value);return}
   if(c.id==='hideSeen'){me.hideSeen=c.checked;persistLocal();renderList();return}
   if(c.id==='impFile'){const fs=[...c.files];if(!fs.length||IMP.busy)return;let all=[];for(const f of fs){try{all=all.concat(parseImport(f.name,await f.text()))}catch(e){}}runImport(mergeItems(all));return}
@@ -2287,10 +2442,29 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
     try{await api('/configuration');st.textContent='Funziona! Vai su Scopri.';st.style.color='var(--cyan)'}
     catch(e){st.textContent=e.message==='badkey'?'Chiave rifiutata da TMDB':e.message==='nokey'?'Il campo è vuoto: incolla la chiave e riprova':'TMDB non raggiungibile';st.style.color='var(--pink)'}}
 });
-function go(v){view=v;$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));show()}
+function go(v){if(v==='games'&&!go._keep)gameView='hub';go._keep=false;if(!go._pop&&v!==view)try{history.pushState({dv:'view',v},'')}catch(e){}go._pop=false;view=v;$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));show()}
 function show(){$('#exploreBar').style.display=view==='explore'?'':'none';window.scrollTo(0,0);
-  ({home:drawHome,explore:()=>loadList(true),mine:drawMine,quiz:drawQuiz,top:drawTop,shop:drawShop,profile:drawProfile})[view]()}
+  ({home:drawHome,explore:()=>loadList(true),mine:drawMine,quiz:drawQuiz,games:drawGames,top:drawTop,shop:drawShop,profile:drawProfile})[view]()}
 
+
+// tasto "indietro" del browser / gesto indietro: chiude la scheda aperta o torna alla pagina precedente
+{let nOpen=0,ignorePop=0,fromPop=false;
+ const ORDER=[['#lSheet','#lClose'],['#pSheet','#pClose'],['#epSheet','#epClose'],['#sheet','#close']];
+ const openCount=()=>document.querySelectorAll('.sheet.open').length;
+ try{history.replaceState({dv:'view',v:view},'')}catch(e){}
+ new MutationObserver(()=>{const n=openCount();
+   if(n>nOpen){for(let i=nOpen;i<n;i++)try{history.pushState({dv:'sheet'},'')}catch(e){}}
+   else if(n<nOpen&&!fromPop&&history.state&&history.state.dv==='sheet'){ignorePop++;try{history.go(-(nOpen-n))}catch(e){ignorePop--}}
+   nOpen=n}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
+ addEventListener('popstate',e=>{if(ignorePop>0){ignorePop--;return}
+   fromPop=true;
+   try{const top=ORDER.find(([sel])=>{const el=document.querySelector(sel);return el&&el.classList.contains('open')});
+     if(top){const sh=document.querySelector(top[0]),b=sh.querySelector(top[1])||document.querySelector(top[1]);if(b&&b.offsetParent!==null)b.click();else sh.classList.remove('open')}
+     else{const md=document.querySelector('#advRv,#lvM,#chlM');if(md)md.remove();
+       const v=e.state&&e.state.dv==='view'?e.state.v:null;if(v&&v!==view){go._pop=true;go(v)}}}
+   catch(err){}
+   setTimeout(()=>{fromPop=false;nOpen=openCount()},0)});
+}
 // blocca lo scorrimento della pagina sotto quando è aperta una scheda (senza position:fixed sul body: su iPhone spostava la barra in basso)
 {const sync=()=>{const open=!!document.querySelector('.sheet.open,.modal');document.documentElement.classList.toggle('locked',open);document.body.classList.remove('locked');document.body.style.top=''};
  new MutationObserver(sync).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
