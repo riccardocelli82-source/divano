@@ -558,7 +558,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.7.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.7.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -1151,6 +1151,38 @@ async function markWholeShow(btn){btn.disabled=true;btn.textContent='Segno tutto
     $$('.season').forEach(box=>{const l=box.querySelector('.eps');if(l&&l.dataset.ok)box.querySelectorAll('.ep').forEach(refreshEp);refreshCount(box)});
     refreshProg();afterChange();if(n&&!e.finAct){e.finAct=1;actPush('fin','tv:'+cur.id,e.title,e.poster,Object.keys(e.eps).length,null)}btn.textContent='Serie completata ✓';btn.className='btn done';toast(n?'+'+n+' episodi segnati · +'+n*XP_EP+' XP':'Avevi già segnato tutto')}
   catch(err){btn.disabled=false;btn.textContent='Ho visto tutta la serie';toast('Non riesco, riprova')}}
+// notifiche sul telefono (web push)
+const VAPID_PUB='BFmhY00_l0HjBgKI5IqR4pXZSXyQPlRy2pDxTjyuHiovWurNWfHKxIfMaTx9VBD2n2A3xPWduxPjtv4-WzVCGrU';
+const isIOSdev=/iPhone|iPad|iPod/.test(navigator.userAgent);
+const pushOk=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+let swReg=null;if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').then(r=>{swReg=r}).catch(()=>{});
+const b64u=s=>{const p='='.repeat((4-s.length%4)%4);const r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+const swReady=()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,r)=>setTimeout(()=>r(new Error('sw')),8000))]);
+const pushActive=()=>pushOk()&&Notification.permission==='granted'&&!!me.push;
+function pushCardHtml(){let st,btn='';
+  if(!pushOk()){if(isIOSdev&&!isStandalone()){st='Su iPhone le notifiche funzionano solo se Divano è nella schermata Home. Aggiungilo e poi attivale da qui.';btn='<button class="btn ghost" id="pushHow">Come aggiungerlo</button>'}else st='Questo browser non supporta le notifiche.'}
+  else if(Notification.permission==='denied')st='Hai bloccato le notifiche. Per riattivarle: impostazioni del telefono → Notifiche → Divano.';
+  else if(pushActive()){st='Attive ✅ Ti avviso per richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn ghost" id="pushOff">Disattiva</button>'}
+  else{st='Ricevi un avviso anche ad app chiusa per richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn" id="pushOn">🔔 Attiva le notifiche</button>'}
+  return `<div class="card" id="pushCard"><div class="ct">🔔 Notifiche sul telefono</div><div class="small">${st}</div>${btn?`<div class="row" style="margin-top:10px">${btn}</div>`:''}</div>`}
+function pushRefresh(){const c=$('#pushCard');if(c)c.outerHTML=pushCardHtml();const h=$('#pushAsk');if(h&&!pushAskShow())h.remove()}
+async function pushOn(){if(!uid()){toast('Accedi per attivare le notifiche');return}
+  if(!pushOk()){if(isIOSdev&&!isStandalone())showInstallModal();else toast('Questo browser non supporta le notifiche');return}
+  try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Notifiche non permesse');pushRefresh();return}
+    const reg=swReg||await swReady();let s=await reg.pushManager.getSubscription();
+    if(!s)s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID_PUB)});
+    const j=s.toJSON();await sb('rpc/save_push',{method:'POST',body:{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}});
+    me.push=1;persistLocal();toast('🔔 Notifiche attivate!')}
+  catch(e){toast('Non sono riuscito ad attivarle, riprova tra poco')}
+  pushRefresh()}
+async function pushOff(){try{const reg=swReg||await swReady();const s=await reg.pushManager.getSubscription();
+    if(s){try{await sb('rpc/del_push',{method:'POST',body:{p_endpoint:s.endpoint}})}catch(e){}await s.unsubscribe()}}catch(e){}
+  me.push=0;persistLocal();toast('Notifiche disattivate');pushRefresh()}
+async function pushResync(){if(!uid()||!pushActive())return;try{const reg=swReg||await swReady();const s=await reg.pushManager.getSubscription();if(!s)return;const j=s.toJSON();
+  await sb('rpc/save_push',{method:'POST',body:{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}})}catch(e){}}
+const pushAskShow=()=>uid()&&isStandalone()&&pushOk()&&Notification.permission==='default'&&!me.pushNo;
+const pushAskHtml=()=>pushAskShow()?`<div class="card" id="pushAsk" style="border-color:var(--pink)"><div class="ct">🔔 Vuoi le notifiche?</div><div class="small">Ti avviso quando un amico ti scrive, ti sfida o ti fa un regalo.</div><div class="row" style="margin-top:10px"><button class="btn" id="pushOn">Attiva</button><button class="btn ghost" id="pushNo">No grazie</button></div></div>`:'';
+
 // cosa hai già visto (dopo la registrazione e dalla Libreria)
 let pickSel=new Map(),pickTab='serie',pickThen=null,pickItems=[],pickQ='',pickT;
 function openSeenPicker(then){pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';
@@ -1239,7 +1271,7 @@ function showTutorial(){const st=tutSteps();if(!st.length){me.tut=1;me.onb2=1;pe
   if(!el.parentNode)document.body.appendChild(el)}
 function endTutorial(){me.tut=1;me.onb2=1;me.onb=1;persistLocal();const o=$('#tut');if(o)o.remove();tutStep=0}
 // ---------- cosa c'è di nuovo ----------
-const NEWS_V='6.7',NEWS=[['📺','Livelli per categoria','Serie TV, Anime, Film e Manga hanno ora un livello e soprannomi tutti loro: li trovi nel Profilo'],['🏆','Leghe in classifica','Bronzo, Argento, Oro e Diamante: sfidi chi ha un livello simile al tuo. E arriva la classifica dei Manga'],['🏅','Quasi 100 medaglie','Divise per categoria: Serie TV, Anime, Film, Manga, Quiz'],['➕','Aggiungi quello che hai già visto','Dalla Libreria scegli in un colpo le serie e i film che hai finito'],['▶️','Prossimo episodio','Nella pagina della serie trovi subito il prossimo da guardare e dove vederlo'],['🔎','Ricerca più comoda','Cerca nella tua Libreria, ricerche recenti e filtri per tipo'],['🔗','Il tuo link','divano.app/@tuonome: condividi il tuo profilo con chi vuoi'],['⚠️','Post con spoiler','Il testo resta nascosto finché non lo tocchi'],['👀','Prova nel Negozio','Guarda come ti sta un oggetto prima di comprarlo']];
+const NEWS_V='6.7.1',NEWS=[['🔔','Notifiche sul telefono','Richieste di amicizia, like, commenti, regali e sfide arrivano anche ad app chiusa. Attivale in Impostazioni (su iPhone serve Divano nella schermata Home)'],['📺','Livelli per categoria','Serie TV, Anime, Film e Manga hanno ora un livello e soprannomi tutti loro: li trovi nel Profilo'],['🏆','Leghe in classifica','Bronzo, Argento, Oro e Diamante: sfidi chi ha un livello simile al tuo. E arriva la classifica dei Manga'],['🏅','Quasi 100 medaglie','Divise per categoria: Serie TV, Anime, Film, Manga, Quiz'],['➕','Aggiungi quello che hai già visto','Dalla Libreria scegli in un colpo le serie e i film che hai finito'],['▶️','Prossimo episodio','Nella pagina della serie trovi subito il prossimo da guardare e dove vederlo'],['🔎','Ricerca più comoda','Cerca nella tua Libreria, ricerche recenti e filtri per tipo'],['🔗','Il tuo link','divano.app/@tuonome: condividi il tuo profilo con chi vuoi'],['⚠️','Post con spoiler','Il testo resta nascosto finché non lo tocchi'],['👀','Prova nel Negozio','Guarda come ti sta un oggetto prima di comprarlo']];
 function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=document.createElement('div');el.id='news';el.className='modal';
   el.innerHTML=`<div style="position:relative"><button id="newsX" aria-label="Chiudi" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer">✕</button><div style="font-size:44px">✨</div><h2 style="margin:6px 0 12px">Novità di Divano ${NEWS_V}</h2><div class="newsl">${NEWS.map(([i,t,d])=>`<div><span>${i}</span><p><b>${t}</b><br><span class="small">${d}</span></p></div>`).join('')}</div>
    <button class="btn" id="newsOk" style="width:100%;margin-top:14px">Fantastico!</button></div>`;el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#newsX'))$('#newsOk').click()});document.body.appendChild(el)}
@@ -1354,6 +1386,7 @@ function openChangePw(){$('#moreModal')?.remove();const el=document.createElemen
 function openSettings(){sheetKind='settings';setTimeout(refreshSheetAdm,0);
   const prov=(((sess||{}).user||{}).app_metadata||{}).provider||'',provs=(((sess||{}).user||{}).app_metadata||{}).providers||[];
   sheet('Impostazioni',`
+  ${uid()?pushCardHtml():''}
   ${uid()?`<div class="card"><div class="ct">🔑 Account</div>${prov==='google'&&!provs.includes('email')?'<div class="small">Entri con Google: la password è quella del tuo account Google, non serve cambiarla qui.</div>':`<div class="small">Puoi cambiare la password con cui entri in Divano.</div><div class="row"><button class="btn ghost" id="chPw">Cambia password</button></div>`}</div>`:''}
   <div class="card"><div class="ct">Backup dei progressi</div>
     <div class="small">${uid()?'Sei nella community: i progressi si salvano già online in automatico. Il codice qui sotto è una copia in più.':'Copia questo codice e tienilo da parte (per esempio in una nota). Incollandolo su un altro dispositivo ritrovi tutto.'}</div>
@@ -2196,7 +2229,7 @@ async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[to
   let inc=0;if(uid()){try{inc=(await myFriends(true)).inc.length}catch(e){}}
   if(view!=='home')return;
   const sd=(me.sdle||{})[today()],adv=advHome(),ins=installHtml(),stk=streakHtml(t),cont=contHtml();
-  m.innerHTML=`${cont}<div id="tonight"></div>
+  m.innerHTML=`${pushAskHtml()}${cont}<div id="tonight"></div>
    <div class="hsec"><div class="hh">🎮 Giochi di oggi</div><div class="hchips">
     <button class="hchip ${qDone?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qDone?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
     <button class="hchip ${sd&&sd.done?'done':'hot'}" data-game="sdle"><span class="hci">🟩</span><b>Seriedle</b><span class="small">${sd&&sd.done?(sd.won?'Fatto ✓':'Domani'):'#'+sdleNum()}</span></button>
@@ -2494,6 +2527,10 @@ document.addEventListener('click',async ev=>{
   if(t.closest('#pClose')){$('#pSheet').classList.remove('open');delete $('#pSheet').dataset.uid;return}
   if(t.closest('#lClose')){$('#lSheet').classList.remove('open');return}
   if(t.closest('#pkSkip')){closePick();return}
+  if(t.closest('#pushOn')){pushOn();return}
+  if(t.closest('#pushOff')){pushOff();return}
+  if(t.closest('#pushHow')){showInstallModal();return}
+  if(t.closest('#pushNo')){me.pushNo=1;persistLocal();$('#pushAsk')?.remove();toast('Ok! Puoi attivarle quando vuoi da Impostazioni');return}
   if(t.closest('[data-joinapp]')){$('#pSheet').classList.remove('open');go('profile');return}
   if(t.closest('#openPick')){openSeenPicker();return}
   if(t.id==='pkDone'){pickDone();return}
@@ -2701,7 +2738,8 @@ try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf
 var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(un&&/^[A-Za-z0-9_.]{3,20}$/.test(un)){VIAPROF=un;window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);
   setTimeout(async()=>{try{const r=await sb('profiles?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
 const oldUser=!!me.onb&&Object.keys(lib).length>0;if(!sess&&!me.guest&&!location.hash&&!VIAPROF)showWelcome();else if(oldUser&&me.news!==NEWS_V&&!location.hash){setTimeout(showNews,800)}else if(sess&&!me.tut&&!location.hash)setTimeout(showTutorial,900);if(!oldUser)me.news=NEWS_V;if(!me.onb){me.onb=1;persistLocal()}
-setTimeout(quizPrompt,900);setTimeout(checkChallenge,2200);
+setTimeout(quizPrompt,900);setTimeout(checkChallenge,2200);setTimeout(pushResync,4000);
+try{if(new URLSearchParams(location.search).get('n')==='1'){window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(uid())openNotif()},1800)}}catch(e){}
 setTimeout(checkUpdate,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 handleAuthHash().then(()=>{if(sess){loadMyProf().then(async()=>{await loadSafety();cloudLoad();checkNotif();if(view==='profile')drawProfile();if(view==='home')drawHome()})}});
 setInterval(()=>{if(document.visibilityState==='visible')checkNotif()},60000);
