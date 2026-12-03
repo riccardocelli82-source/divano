@@ -492,6 +492,7 @@ html.locked,html.locked body{overflow:hidden}
 .hfb{padding:0 10px 10px}.hfb>.card,.hfb .card{margin-bottom:10px}
 .ists{display:flex;flex-direction:column;gap:10px;margin:0 0 8px}.ist{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line);text-align:left;font-size:15px}
 .isn{min-width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--pink);color:#fff;font-weight:800}
+.pwwrap{position:relative}.pwwrap .field{padding-right:48px}.pweye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:20px;padding:6px 8px;cursor:pointer;line-height:1}
 </style>
 </head>
 <body>
@@ -1606,7 +1607,7 @@ function accountHtml(){
    <div class="small" style="text-align:center;margin:10px 0 0">oppure con email</div>`:''}
    <div class="tabs" style="margin:12px 0"><button data-auth="up" class="${authMode==='up'?'on':''}">Registrati</button><button data-auth="in" class="${authMode==='in'?'on':''}">Accedi</button></div>
    <form id="authForm">${authMode==='up'?'<input class="field" id="auUser" maxlength="20" placeholder="Nome utente (es. riccardo_82)" autocomplete="off" style="margin-bottom:8px">':''}
-   <input class="field" id="auMail" type="email" placeholder="Email" autocomplete="email" style="margin-bottom:8px"><input class="field" id="auPass" type="password" placeholder="Password (almeno 6 caratteri)" autocomplete="${authMode==='up'?'new-password':'current-password'}">
+   <input class="field" id="auMail" type="email" placeholder="Email" autocomplete="email" style="margin-bottom:8px"><div class="pwwrap"><input class="field" id="auPass" type="password" placeholder="Password (almeno 6 caratteri)" autocomplete="${authMode==='up'?'new-password':'current-password'}"><button type="button" class="pweye" data-pweye aria-label="Mostra password">👁️</button></div>
    <div class="row"><button class="btn" type="submit">${authMode==='up'?'Crea account':'Accedi'}</button><span class="small" id="authSt"></span></div></form>
    ${authMode==='up'?'<div class="small">Registrandoti accetti la <button class="linkbtn" id="openPrivacy" type="button">privacy policy</button>.</div>':'<div class="small"><button class="linkbtn" id="forgot" type="button">Password dimenticata?</button></div><div id="forgotBox"></div>'}
    <div class="row"><button class="btn ghost" id="invite">Invita un amico</button></div></div>`}
@@ -2223,7 +2224,7 @@ async function handleAuthHash(){const h=location.hash.slice(1);if(!h||!/access_t
     setSess({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});await loadMyProf()}catch(e){return}
   if(q.get('type')!=='recovery'){toast(myProf?'Bentornato, '+myProf.username+'!':'Accesso fatto: scegli il tuo nome utente');me.onb=1;persistLocal();const o=$('#onb');if(o)o.remove();closeWelcome();setTimeout(()=>go('profile'),300);if(myProf)afterAuthTutorial()}
   if(q.get('type')==='recovery'){const el=document.createElement('div');el.className='modal';el.id='moreModal';
-    el.innerHTML=`<div style="text-align:left"><div class="ct">Scegli una nuova password</div><form id="newPwForm"><input class="field" id="npw" type="password" autocomplete="new-password" placeholder="Nuova password (almeno 6 caratteri)">
+    el.innerHTML=`<div style="text-align:left"><div class="ct">Scegli una nuova password</div><form id="newPwForm"><div class="pwwrap"><input class="field" id="npw" type="password" autocomplete="new-password" placeholder="Nuova password (almeno 6 caratteri)"><button type="button" class="pweye" data-pweye aria-label="Mostra password">👁️</button></div>
      <div class="row"><button class="btn" type="submit">Salva password</button></div><div class="small" id="npwSt"></div></form></div>`;document.body.appendChild(el)}}
 async function saveNewPw(){const pw=$('#npw').value,st=$('#npwSt');if(pw.length<6){st.textContent='Almeno 6 caratteri.';return}
   try{const r=await fetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SB_KEY,Authorization:'Bearer '+(await token()),'content-type':'application/json'},body:JSON.stringify({password:pw})});if(!r.ok)throw 0;closeMore();toast('Password aggiornata!');cloudLoad();if(view==='profile')drawProfile()}
@@ -2310,6 +2311,7 @@ document.addEventListener('click',async ev=>{
   if(t.id==='newsOk'){me.news=NEWS_V;persistLocal();const n=$('#news');if(n)n.remove();if(!me.tut&&!isStandalone()){me.onb2=1;setTimeout(showTutorial,300)}return}
   if(t.closest('#openAdv')){openAdv();return}
   if(t.closest('#goHome')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));for(const id of['#advRv','#lvM','#chlM','#giftM'])$(id)?.remove();if(view==='home')window.scrollTo({top:0,behavior:'smooth'});else go('home');return}
+  const pwe=t.closest('[data-pweye]');if(pwe){const i=pwe.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';pwe.textContent=show?'🙈':'👁️';pwe.setAttribute('aria-label',show?'Nascondi password':'Mostra password');i.focus();return}
   if(t.id==='advRvOk'||t.id==='advRv'){$('#advRv')?.remove();return}
   const hsb=t.closest('[data-hsec]');if(hsb){const d=document.querySelector('details[data-hs="'+hsb.dataset.hsec+'"]');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}return}
   const gm=t.closest('[data-game]');if(gm){gameView=gm.dataset.game;if(gameView==='hl')HL=HL&&HL.pool?{pool:HL.pool}:null;if(view!=='games'){go._keep=true;go('games')}else{window.scrollTo(0,0);drawGames()}return}
