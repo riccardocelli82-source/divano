@@ -1,0 +1,16 @@
+{
+  "name": "Divano – serie TV, anime e film",
+  "short_name": "Divano",
+  "description": "Tieni traccia di serie TV, anime e film, sali di livello e segui gli amici.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b0912",
+  "theme_color": "#0b0912",
+  "lang": "it",
+  "icons": [
+    { "src": "icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
