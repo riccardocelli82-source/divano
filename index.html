@@ -524,6 +524,8 @@ html.locked,html.locked body{overflow:hidden}
 .lghead{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(255,210,63,.08),transparent);margin:4px 0 14px}.lgic{font-size:30px}
 .toptabs{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none}.toptabs button{white-space:nowrap}
 .plink{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line)}.plink .small{width:100%;margin-bottom:-6px}.plink b{flex:1;color:var(--cyan);word-break:break-all}
+.inapp{border:1px solid var(--yellow);background:rgba(255,210,63,.08);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left}.inapp-t{font-weight:700;margin-bottom:4px}.inapp .btn{width:100%;margin-top:10px}
+.funrow{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin:4px 0;border-radius:10px;overflow:hidden;font-size:13px}.funrow span,.funrow b{position:relative;z-index:1}.funrow i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,229,255,.14);border-radius:10px}
 </style>
 </head>
 <body>
@@ -558,7 +560,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.7.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.7.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -853,6 +855,7 @@ function afterChange(){
   else if(nm.length){const m=MEDALS.find(x=>x.id===nm[0]);toast('Medaglia: '+m.n+'! +'+C_MEDAL+' monete')}
   const cl=catLvs(t);if(!(t.L.l>lastLevel)&&!nm.length){const i=cl.findIndex((v,j)=>v>lastCL[j]);if(i>=0){const[c,n,ic]=KCATS[i];const nt=cTitle(c,cl[i])!==cTitle(c,lastCL[i]);toast(ic+' '+n+' livello '+cl[i]+(nt?' · nuovo soprannome: '+cTitle(c,cl[i]):''))}}
   lastLevel=t.L.l;lastMedals=new Set(t.medals);lastCL=cl;drawHud();
+  if(!uid()&&t.eps>=3&&!me.nudgeEps){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici, classifica e il Calendario dell’Avvento.','nudge_eps'),1200)}
 }
 function drawHud(){const t=totals();$('#hud').innerHTML=`${typeof uid==='function'&&uid()&&myProf?`<button class="bell" id="bell" aria-label="Notifiche">🔔${nUnread?`<span class="badge">${nUnread>9?'9+':nUnread}</span>`:''}</button>`:''}${t.dayRun>=2?`<span class="fire" title="Giorni di fila">🔥${t.dayRun}</span>`:''}<span class="coin">🪙 ${t.coins}<span class="cw"> monete</span></span><span class="lvb">LV ${t.L.l}</span>`}
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -1235,7 +1238,29 @@ function showOnb(){const el=$('#onb')||Object.assign(document.createElement('div
   if(!el.parentNode)document.body.appendChild(el)}
 function endOnb(){me.onb=1;persistLocal();const o=$('#onb');if(o)o.remove()}
 // ---------- schermata di benvenuto ----------
-function showWelcome(){if($('#welcome'))return;const el=document.createElement('div');el.id='welcome';const ref=localStorage.divano_ref;
+// browser dentro le app (Instagram, TikTok, Facebook…): Google non permette l'accesso da lì
+const UA=navigator.userAgent||'';const INAPP=/Instagram|FBAN|FBAV|FB_IAB|FBIOS|TikTok|musical_ly|Bytedance|Snapchat|Threads/i.test(UA);const isAndroidDev=/Android/i.test(UA);
+const inappName=()=>/TikTok|musical_ly|Bytedance/i.test(UA)?'TikTok':/Instagram/i.test(UA)?'Instagram':/Threads/i.test(UA)?'Threads':/Snapchat/i.test(UA)?'Snapchat':'Facebook';
+function openExternal(){const path=location.pathname+location.search;
+  if(isAndroidDev){location.href='intent://'+location.host+path+'#Intent;scheme=https;end';return}
+  location.href='x-safari-https://'+location.host+path;setTimeout(()=>toast('Se non si apre: tocca ••• in alto a destra → Apri nel browser'),1500)}
+const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dentro ${inappName()}</div><div class="small">Qui l'accesso con Google non funziona. Puoi <b>registrarti con email</b> qui sotto, oppure aprire Divano nel browser.</div>
+  <button class="btn ghost" data-ext="1" type="button">Apri nel browser</button><div class="small" style="margin-top:6px">Se non si apre: tocca <b>•••</b> in alto a destra → <b>Apri nel browser</b>.</div></div>`:'';
+// contatore anonimo (nessun dato personale: solo un codice casuale del dispositivo)
+const EVS=['open','welcome','signup_tap','login_tap','google_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go'];
+const SID=(()=>{try{let v=localStorage.divano_sid;if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4);localStorage.divano_sid=v}return v}catch(e){return 'x'}})();
+const ESRC=(()=>{try{const p=new URLSearchParams(location.search);let v=(p.get('src')||p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
+  if(!v&&INAPP)v=inappName().toLowerCase();if(!v&&document.referrer){try{const h=new URL(document.referrer).hostname;if(!/divano\.app$/.test(h))v=h.replace(/^www\./,'').slice(0,20)}catch(e){}}
+  if(v){if(!localStorage.divano_src)localStorage.divano_src=v}return localStorage.divano_src||v||'diretto'}catch(e){return 'diretto'}})();
+function track(ev){try{if(!EVS.includes(ev))return;const k='divano_ev_'+ev+'_'+today();if(localStorage[k])return;localStorage[k]=1;
+  fetch(SB_URL+'/rest/v1/ev',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,src:ESRC,sid:SID}),keepalive:true}).catch(()=>{})}catch(e){}}
+// richiesta di iscrizione per gli ospiti, al momento giusto
+function signupNudge(icon,title,msg,ev){if(uid()||$('#nudgeM'))return;if(ev)track(ev);const el=document.createElement('div');el.id='nudgeM';el.className='modal';
+  el.innerHTML=`<div style="text-align:center"><div style="font-size:46px">${icon}</div><h2 style="margin:6px 0 8px">${title}</h2><div class="small" style="margin-bottom:14px">${msg}</div>
+   <button class="btn" id="nudgeGo" style="width:100%">Registrati gratis · 20 secondi</button><button class="btn ghost" id="nudgeNo" style="width:100%;margin-top:8px">Più tardi</button></div>`;
+  el.addEventListener('click',ev2=>{if(ev2.target===el||ev2.target.closest('#nudgeNo'))el.remove();else if(ev2.target.closest('#nudgeGo')){el.remove();track('nudge_go');track('signup_tap');authMode='up';$$('.sheet.open').forEach(x=>x.classList.remove('open'));go('profile');setTimeout(()=>{const f=$('#auUser');if(f){f.scrollIntoView({block:'center'});f.focus()}},250)}});
+  document.body.appendChild(el)}
+function showWelcome(){track('welcome');if($('#welcome'))return;const el=document.createElement('div');el.id='welcome';const ref=localStorage.divano_ref;
   el.innerHTML=`<div class="wl"><img class="wlogo" src="icon-512.png" alt=""><h1>Divano</h1><p class="wsub">La community italiana per chi ama<br>serie TV, anime e film</p>
    ${ref?'<div class="wref">🎁 Un amico ti ha invitato: registrati e ricevete <b>100 monete</b> a testa!</div>':''}
    <div class="wfeat"><div><span>✅</span><p><b>Segna ogni episodio</b> e ritrova sempre il punto dove eri rimasto</p></div>
@@ -1243,8 +1268,8 @@ function showWelcome(){if($('#welcome'))return;const el=document.createElement('
     <div><span>💬</span><p><b>Commenta ogni episodio</b> con chi l'ha appena visto, senza spoiler</p></div>
     <div><span>🏆</span><p><b>Sali di livello</b>, vinci monete, fai il quiz e sfida gli amici</p></div></div>
    <div class="wcount" id="ucWel"></div>
-   <div class="wbtns">${GOOGLE?'<button class="gbtn" data-wel="google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>':''}
-    <button class="btn" data-wel="up">Registrati con email</button><button class="btn ghost" data-wel="in">Ho già un account · Accedi</button>
+   <div class="wbtns">${GOOGLE&&!INAPP?'<button class="gbtn" data-wel="google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>':''}
+    <button class="btn" data-wel="up">Registrati con email</button>${inappHtml()}<button class="btn ghost" data-wel="in">Ho già un account · Accedi</button>
     <button class="linkbtn wguest" data-wel="guest">Dai un'occhiata senza account</button></div>
    <div class="small" style="text-align:center;margin-top:14px">Gratis, senza pubblicità · <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></div></div>`;
   document.body.appendChild(el);showUserCount('#ucWel')}
@@ -1633,14 +1658,14 @@ const tmb=(s)=>encodeURIComponent(s);
 async function loadMyProf(){if(!uid()){myProf=null;return null}try{const r=await sb('profiles?id=eq.'+uid()+'&select=*');myProf=r&&r[0]||null}catch(e){}return myProf}
 async function signUp(email,pass,username){
   const j=await authCall('signup',{email,password:pass});
-  if(!j.access_token)throw new Error('Controlla la tua email per confermare l\'account, poi accedi.');
+  if(!j.access_token)throw new Error('Quasi fatto! Ti abbiamo mandato una email: aprila e tocca il link di conferma, così l\'account è attivo.'+(INAPP?' Il link si aprirà nel browser: lì ritrovi Divano con il tuo account.':''));
   setSess(j);await createProfile(username)}
 async function signIn(email,pass){setSess(await authCall('token?grant_type=password',{email,password:pass}));await loadMyProf();await cloudLoad()}
 async function createProfile(username){
   if(!isClean(String(username).replace(/[_.0-9]+/g,' '))){toast('⚠️ Nome utente non consentito: scegline un altro');throw Object.assign(new Error('Nome utente non consentito'),{code:'bad'})}
   const ref=localStorage.divano_ref;const body={id:uid(),username};if(ref&&ref!==uid())body.invited_by=ref;
   try{let r;try{r=await sb('profiles',{method:'POST',body,prefer:'return=representation'})}catch(e){if(body.invited_by&&e.code!=='23505'&&e.code!=='23514'){delete body.invited_by;r=await sb('profiles',{method:'POST',body,prefer:'return=representation'})}else throw e}
-    myProf=r[0];if(myProf&&myProf.invited_by){me.bonus=me.bonus||{};me.bonus.ref=100;persistLocal();setTimeout(()=>toast('Benvenuto! +100 monete per l’invito 🎁'),800)}try{delete localStorage.divano_ref}catch(e){}}
+    myProf=r[0];track('signup_ok');if(myProf&&myProf.invited_by){me.bonus=me.bonus||{};me.bonus.ref=100;persistLocal();setTimeout(()=>toast('Benvenuto! +100 monete per l’invito 🎁'),800)}try{delete localStorage.divano_ref}catch(e){}}
   catch(e){if(e.code==='23505')throw new Error('Questo nome utente è già preso: scegline un altro.');if(e.code==='23514')throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');throw e}
   await cloudLoad();if(!isStandalone())setTimeout(showInstallModal,1500);
   if(Object.values(lib).filter(e=>e.kind!=='manga').length<3)setTimeout(()=>{if(!$('#lSheet').classList.contains('open'))openSeenPicker()},1200)}
@@ -1778,7 +1803,16 @@ async function loadAdmin(){if(!uid()||!isAdm)return;try{const el=$('#adminBox');
   const[tot,act7,act1,new7,priv]=await Promise.all([cnt(''),cnt('&updated_at=gte.'+d7),cnt('&updated_at=gte.'+d1),cnt('&created_at=gte.'+d7),cnt('&private=is.true').catch(()=>'?')]);
   const box=$('#adminBox');if(!box)return;
   box.innerHTML=`<div class="card adm"><div class="ct">📊 Statistiche (solo admin)</div><div class="stats"><div><b>${tot}</b><span class="small">iscritti</span></div><div><b>${act7}</b><span class="small">attivi 7 giorni</span></div><div><b>${act1}</b><span class="small">attivi oggi</span></div><div><b>${new7}</b><span class="small">nuovi in 7 gg</span></div></div>
-   <div class="small" style="margin-top:8px">Attivi = hanno aperto Divano col proprio account. Account privati: ${priv}.</div></div>`}catch(e){}}
+   <div class="small" style="margin-top:8px">Attivi = hanno aperto Divano col proprio account. Account privati: ${priv}.</div></div><div id="funnelBox"></div>`;loadFunnel(7)}catch(e){}}
+let funDays=7;
+async function loadFunnel(days){funDays=days;const box=$('#funnelBox');if(!box)return;
+  try{const r=await sb('rpc/funnel',{method:'POST',body:{p_days:days}});const by={},src={};for(const x of r){by[x.ev]=(by[x.ev]||0)+Number(x.n);if(x.ev==='open')src[x.src]=(src[x.src]||0)+Number(x.n)}
+    const L=[['open','Hanno aperto il sito'],['welcome','Hanno visto la schermata iniziale'],['inapp','Aperto dentro Instagram/TikTok'],['guest','Entrati come ospite'],['signup_tap','Hanno toccato Registrati'],['google_tap','Hanno toccato Google'],['ext_tap','Hanno toccato Apri nel browser'],['adv_gate','Ospiti fermati al regalo'],['nudge_eps','Ospiti con 3 episodi'],['nudge_go','Hanno accettato di iscriversi'],['signup_ok','Iscrizioni completate']];
+    const mx=Math.max(1,by.open||0);
+    box.innerHTML=`<div class="card adm"><div class="ct">🧭 Dove si fermano (persone diverse)</div><div class="sfilt">${[1,7,30].map(d=>`<button class="rchip ${d===days?'on':''}" data-fun="${d}">${d===1?'Oggi':d+' giorni'}</button>`).join('')}</div>
+     ${L.map(([k,l])=>`<div class="funrow"><span>${l}</span><b>${by[k]||0}</b><i style="width:${Math.round((by[k]||0)/mx*100)}%"></i></div>`).join('')}
+     <div class="small" style="margin-top:10px">Da dove arrivano: ${Object.entries(src).sort((a,b)=>b[1]-a[1]).map(([k,v])=>esc(k)+' '+v).join(' · ')||'—'}</div></div>`}
+  catch(e){box.innerHTML='<div class="card adm"><div class="small">Il contatore si attiva dopo aver lanciato il file SQL 13 su Supabase.</div></div>'}}
 // ---------- regali tra amici ----------
 let GIFT={to:null,name:'',kind:'coins',amount:100,item:null};
 const giftItems=()=>SHOP.filter(s=>s.k!=='box'&&s.p>0&&!s.lv&&!s.tm&&!s.x).sort((a,b)=>a.p-b.p);
@@ -1835,7 +1869,7 @@ function accountHtml(){
     <div class="plink"><span class="small">Il tuo link</span><b>divano.app/@${esc(myProf.username)}</b><button class="btn" id="shareProf">🔗 Condividi</button></div></div>`;
   if(uid()&&!myProf)return `<div class="card"><div class="ct">Scegli il tuo nome utente</div><form id="unForm"><input class="field" id="unIn" maxlength="20" placeholder="es. riccardo_82" autocomplete="off"><div class="row"><button class="btn" type="submit">Conferma</button><span class="small" id="authSt"></span></div></form></div>`;
   return `<div class="card"><div class="ucount" id="ucAuth"></div><div class="ct">Entra nella community</div><div class="small">Commenti di tutti, percentuali delle reazioni, classifica e progressi salvati online.</div>
-   ${GOOGLE?`<button class="gbtn" id="gLogin" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>
+   ${inappHtml()}${GOOGLE&&!INAPP?`<button class="gbtn" id="gLogin" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>
    <div class="small" style="text-align:center;margin:10px 0 0">oppure con email</div>`:''}
    <div class="tabs" style="margin:12px 0"><button data-auth="up" class="${authMode==='up'?'on':''}">Registrati</button><button data-auth="in" class="${authMode==='in'?'on':''}">Accedi</button></div>
    <form id="authForm">${authMode==='up'?'<input class="field" id="auUser" maxlength="20" placeholder="Nome utente (es. riccardo_82)" autocomplete="off" style="margin-bottom:8px">':''}
@@ -1941,7 +1975,8 @@ function advReveal(icon,title,msg,sub,btn){$('#advRv')?.remove();const el=docume
   const conf=Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff2bd6','#22e3ff','#ffd23f','#3ee58a'][i%4]};animation-delay:${(i%9)*60}ms;--dx:${((i*53)%120)-60}px"></i>`).join('');
   el.innerHTML=`<div class="advrv"><div class="advbox">🎁</div><div class="advprize"><div class="conf">${conf}</div><div class="advic">${icon}</div><h2 style="margin:6px 0 4px">${title}</h2><div>${msg}</div>${sub?`<div class="small" style="margin-top:6px">${sub}</div>`:''}<button class="btn" id="advRvOk" style="width:100%;margin-top:16px">${btn||'Evviva! 🎄'}</button></div></div>`;
   document.body.appendChild(el);jingle(1.05);setTimeout(()=>el.classList.add('pop'),1100)}
-function openAdvDay(d){const a=advNow();if(a.phase!=='on'||d!==a.d||advOpened()[d])return;const out=$('#advOut');
+function openAdvDay(d){const a=advNow();if(a.phase!=='on'||d!==a.d||advOpened()[d])return;
+  if(!uid()){signupNudge('🎁','Il tuo regalo ti aspetta!','Registrati gratis per aprire la casella di oggi: monete, oggetti di Natale e il regalo finale del 24 dicembre. I tuoi progressi restano salvati.','adv_gate');return}const out=$('#advOut');
   if(ADV_QUIZ[d]){const[q,opts]=ADV_QUIZ[d];out.innerHTML=`<div class="card advq" style="margin-top:14px"><b>❓ Domanda di Natale (casella ${d})</b><div style="margin:8px 0">${q}</div>${opts.map((o,i)=>`<button class="btn ghost" data-advq="${d}:${i}">${o}</button>`).join('')}</div>`;out.scrollIntoView({behavior:'smooth'});return}
   let icon='🪙',extra='';const it=ADV_ITEM[d];if(it&&!me.owned.includes(it)){me.owned.push(it);const s=item(it);icon=s.k==='avatar'||s.k==='emblem'?s.v:'🎁';extra=` · nuovo oggetto: <b>${esc(s.n)}</b> (lo trovi nel Negozio)`}
   const msg=advGive(d,it?20:advCoins(d),icon,extra);openAdv();$('#advOut').innerHTML=`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">${icon}</div><b>Casella ${d}</b><div>${msg}</div></div>`;advReveal(icon,'Casella '+d+' aperta!',msg)}
@@ -2472,7 +2507,7 @@ document.addEventListener('click',async ev=>{
   const tb=t.closest('#tabs button');if(tb){tab=tb.dataset.t;query='';$('#sIn').value='';$('#sClr').hidden=true;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));loadList(true);return}
   if(t.id==='more'){page++;t.textContent='Carico…';loadList(false);return}
   if(t.closest('#bell')){openNotif();return}
-  if(t.closest('#gLogin')){location.href=SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
+  if(t.closest('#gLogin')){track('google_tap');location.href=SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
   if(t.id==='allShow'){markWholeShow(t);return}
   if(t.id==='epNext'){goNextEp();return}
   if(t.closest('#updBar')){location.replace(location.pathname+'?v='+(newVer||Date.now()));return}
@@ -2537,6 +2572,7 @@ document.addEventListener('click',async ev=>{
   const pkb=t.closest('[data-pk]');if(pkb){pickTab=pkb.dataset.pk;pickQ='';const q=$('#pkQ');if(q)q.value='';$$('#pkTabs button').forEach(b=>b.classList.toggle('on',b===pkb));drawPick();return}
   const pki=t.closest('[data-pki]');if(pki){pickToggle(pki.dataset.pki);return}
   const mtb=t.closest('[data-mt]');if(mtb){medTab=mtb.dataset.mt;const c=$('#medCard');if(c)c.outerHTML=medalsHtml(totals());return}
+  const fnb=t.closest('[data-fun]');if(fnb){loadFunnel(+fnb.dataset.fun);return}
   const lgb=t.closest('[data-lg]');if(lgb){topLg=lgb.dataset.lg;drawTop();return}
   if(t.closest('#shareProf')&&myProf){const url='https://divano.app/@'+myProf.username;
     if(navigator.share)navigator.share({title:'Il mio profilo su Divano',text:'Seguimi su Divano 🛋️ serie TV, anime, film e manga',url}).catch(()=>{});
@@ -2552,7 +2588,8 @@ document.addEventListener('click',async ev=>{
   if(t.closest('#sClr')){const i=$('#sIn');i.value='';t.closest('#sClr').hidden=true;clearTimeout(sT);if(query){query='';loadList(true)}i.focus();return}
   const flb=t.closest('[data-flib]');if(flb){openFriendLib(flb.dataset.flib,flb.dataset.fname);return}
   const flo=t.closest('[data-flopen]');if(flo){const l=$('#lSheet')._fl[+flo.dataset.flopen];if(l)openList(l,true);return}
-  const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
+  if(t.closest('[data-ext]')){track('ext_tap');openExternal();return}
+  const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;track(a==='google'?'google_tap':a==='guest'?'guest':a==='in'?'login_tap':'signup_tap');if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
     if(a==='guest'){me.guest=1;persistLocal();closeWelcome();if(!me.tut)setTimeout(showTutorial,400);return}
     authMode=a==='in'?'in':'up';closeWelcome();go('profile');setTimeout(()=>{const f=$(a==='in'?'#auMail':'#auUser');if(f){f.scrollIntoView({block:'center'});f.focus()}},250);return}
   const tutb=t.closest('[data-tut]');if(tutb){if(tutb.dataset.tut==='next'){tutStep++;showTutorial()}else endTutorial();return}
@@ -2737,6 +2774,10 @@ go('home');
 try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf&&/^\d+$/.test(sf)){save('divano_sfida',sf);history.replaceState(null,'',location.pathname)}const rf=sp.get('ref');if(rf&&/^[0-9a-f-]{36}$/i.test(rf))localStorage.divano_ref=rf;if(sp.has('v')||sp.has('check')||rf)history.replaceState(null,'',location.pathname)}catch(e){}
 var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(un&&/^[A-Za-z0-9_.]{3,20}$/.test(un)){VIAPROF=un;window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);
   setTimeout(async()=>{try{const r=await sb('profiles?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
+track('open');if(INAPP)track('inapp');
+const FROMAD=(()=>{try{const p=new URLSearchParams(location.search);return !!(p.get('src')||p.get('utm_source'))}catch(e){return false}})();
+if(FROMAD&&!sess&&!me.guest&&!location.hash&&!VIAPROF){me.guest=1;track('guest');me.tut=1;persistLocal();window.VIAPROF_SKIP=1;try{history.replaceState(null,'',location.pathname)}catch(e){}
+  setTimeout(()=>{try{if(advNow().phase==='on')openAdv()}catch(e){}},900)}
 const oldUser=!!me.onb&&Object.keys(lib).length>0;if(!sess&&!me.guest&&!location.hash&&!VIAPROF)showWelcome();else if(oldUser&&me.news!==NEWS_V&&!location.hash){setTimeout(showNews,800)}else if(sess&&!me.tut&&!location.hash)setTimeout(showTutorial,900);if(!oldUser)me.news=NEWS_V;if(!me.onb){me.onb=1;persistLocal()}
 setTimeout(quizPrompt,900);setTimeout(checkChallenge,2200);setTimeout(pushResync,4000);
 try{if(new URLSearchParams(location.search).get('n')==='1'){window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(uid())openNotif()},1800)}}catch(e){}
