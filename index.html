@@ -560,7 +560,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.7.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.7.4';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -922,7 +922,7 @@ async function loadList(reset){
   }catch(e){m.innerHTML=`<div class="msg">${e.message==='empty'?'Segna qualche episodio o film che hai visto: qui troverai consigli in base ai tuoi gusti.':errMsg(e)}</div>`}
 }
 let sFilt='all';
-function saveRecent(q){q=(q||'').trim();if(q.length<2)return;me.rs=(me.rs||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());me.rs.unshift(q);me.rs=me.rs.slice(0,8);persistLocal()}
+function saveRecent(q){q=(q||'').trim();if(q.length<2)return;track('search');me.rs=(me.rs||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());me.rs.unshift(q);me.rs=me.rs.slice(0,8);persistLocal()}
 const recentHtml=()=>(me.rs||[]).length?`<div class="recent"><span class="small">Ricerche recenti</span>${me.rs.map(q=>`<button class="rchip" data-rs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="rchip x" id="rsClear" aria-label="Cancella le ricerche recenti">✕</button></div>`:'';
 function renderList(){const m=$('#main');
     const title=query?'Risultati per “'+esc(query)+'”':{trend:'In tendenza questa settimana',foryou:'Ti potrebbero piacere',serie:'Serie TV popolari',anime:'Anime popolari',film:'Film popolari',manga:'Manga popolari',divano:'🛋️ I più seguiti su Divano questa settimana'}[tab];
@@ -1187,10 +1187,10 @@ const pushAskShow=()=>uid()&&isStandalone()&&pushOk()&&Notification.permission==
 const pushAskHtml=()=>pushAskShow()?`<div class="card" id="pushAsk" style="border-color:var(--pink)"><div class="ct">🔔 Vuoi le notifiche?</div><div class="small">Ti avviso quando un amico ti scrive, ti sfida o ti fa un regalo.</div><div class="row" style="margin-top:10px"><button class="btn" id="pushOn">Attiva</button><button class="btn ghost" id="pushNo">No grazie</button></div></div>`:'';
 
 // cosa hai già visto (dopo la registrazione e dalla Libreria)
-let pickSel=new Map(),pickTab='serie',pickThen=null,pickItems=[],pickQ='',pickT;
-function openSeenPicker(then){pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';
+let pickSel=new Map(),pickTab='serie',pickThen=null,pickItems=[],pickQ='',pickT,pickAdded=0;
+function openSeenPicker(then){pickAdded=0;track('pick_open');pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';
   const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
-  s.innerHTML=`<button class="back" id="pkSkip">← Salta</button><div class="body"><h2 style="margin-top:16px">Cosa hai già visto?</h2><div class="small" style="margin:-4px 0 12px">Tocca le serie, gli anime e i film che hai già finito: li segno tutti come visti e parti subito con livello, medaglie e monete.</div>
+  s.innerHTML=`<button class="back" id="pkSkip">← Salta</button><div class="body"><h2 style="margin-top:16px">${uid()?'Cosa hai già visto?':'Benvenuto su Divano! 🛋️'}</h2><div class="small" style="margin:-4px 0 12px">${uid()?'Tocca le serie, gli anime e i film che hai già finito: li segno tutti come visti e parti subito con livello, medaglie e monete.':'Per iniziare, tocca le serie, gli anime e i film che hai già visto: li segno come visti e sali subito di livello. Ci vogliono 10 secondi!'}</div>
    <div class="tabs" id="pkTabs">${[['serie','📺 Serie TV'],['anime','🗾 Anime'],['film','🎬 Film']].map(([k,l])=>`<button data-pk="${k}" class="${k===pickTab?'on':''}">${l}</button>`).join('')}</div>
    <input class="field" id="pkQ" type="search" placeholder="Non lo trovi? Cercalo qui…" autocomplete="off" style="margin:10px 0">
    <div id="pkGrid" class="pkgrid"><div class="msg">Carico…</div></div><div style="height:90px"></div></div>
@@ -1213,8 +1213,11 @@ async function markShowById(it){const d=await api('/tv/'+it.id);const seasons=(d
   const k='tv:'+it.id;const e=lib[k]||(lib[k]={title:it.title,poster:it.poster,kind:'tv',cat:it.cat,eps:{},seen:false});e.eps=e.eps||{};e.notes=e.notes||{};e.seasons=seasons;e.g=(d.genres||[]).map(g=>g.name);e.want=false;
   const td=today();let n=0;for(const[s,eps]of res){if(!eps)continue;for(const ep of eps){if(ep.air_date&&ep.air_date>td)continue;const id=s+'x'+ep.episode_number;if(!e.eps[id])n++;e.eps[id]=ep.runtime||e.eps[id]||40}}
   return n}
+function guestAfterPick(){const n=pickAdded;
+  if(uid())return;if(n){const t=totals();setTimeout(()=>signupNudge('🎉','Hai aggiunto '+n+(n===1?' titolo':' titoli')+' · livello '+t.lv+'!','Registrati gratis per salvarli: senza account restano solo su questo telefono. Poi segna gli episodi nuovi, sfida gli amici al quiz e apri il regalo di oggi 🎁','nudge_pick'),900)}
+  else{try{if(advNow().phase==='on')setTimeout(openAdv,400)}catch(e){}}}
 function closePick(){$('#lSheet').classList.remove('open');sheetKind='';const f=pickThen;pickThen=null;if(f)f();if(view==='mine')drawMine();else if(view==='home')drawHome()}
-async function pickDone(){const items=[...pickSel.values()];if(!items.length)return closePick();const btn=$('#pkDone');btn.disabled=true;let i=0,eps=0,films=0;
+async function pickDone(){const items=[...pickSel.values()];if(!items.length)return closePick();pickAdded=items.length;track('pick_done');const btn=$('#pkDone');btn.disabled=true;let i=0,eps=0,films=0;
   for(const it of items){i++;btn.textContent=`Segno ${i} di ${items.length}…`;
     try{if(it.kind==='movie'){const k='movie:'+it.id;const e=lib[k]||(lib[k]={title:it.title,poster:it.poster,kind:'movie',cat:'film',eps:{},seen:false});if(!e.seen){e.seen=true;e.want=false;films++}}
       else eps+=await markShowById(it)}catch(e){}}
@@ -1247,7 +1250,7 @@ function openExternal(){const path=location.pathname+location.search;
 const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dentro ${inappName()}</div><div class="small">Qui l'accesso con Google non funziona. Puoi <b>registrarti con email</b> qui sotto, oppure aprire Divano nel browser.</div>
   <button class="btn ghost" data-ext="1" type="button">Apri nel browser</button><div class="small" style="margin-top:6px">Se non si apre: tocca <b>•••</b> in alto a destra → <b>Apri nel browser</b>.</div></div>`:'';
 // contatore anonimo (nessun dato personale: solo un codice casuale del dispositivo)
-const EVS=['open','welcome','signup_tap','login_tap','google_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go'];
+const EVS=['open','welcome','signup_tap','login_tap','google_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go','pick_open','pick_done','nudge_pick','adv_open','search','detail'];
 const SID=(()=>{try{let v=localStorage.divano_sid;if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4);localStorage.divano_sid=v}return v}catch(e){return 'x'}})();
 const ESRC=(()=>{try{const p=new URLSearchParams(location.search);let v=(p.get('src')||p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
   if(!v&&INAPP)v=inappName().toLowerCase();if(!v&&document.referrer){try{const h=new URL(document.referrer).hostname;if(!/divano\.app$/.test(h))v=h.replace(/^www\./,'').slice(0,20)}catch(e){}}
@@ -1524,7 +1527,7 @@ function openList(l,incoming){const s=$('#lSheet');s.classList.add('open');s.scr
 async function share(l){const url=shareUrl(l);
   try{if(navigator.share){await navigator.share({title:'Divano · '+l.n,url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Link copiato: incollalo dove vuoi')}catch(e){toast('Non riesco a copiare il link')}}
-async function openDetail(kind,id){if(kind==='manga')return openManga(id);
+async function openDetail(kind,id){track('detail');if(kind==='manga')return openManga(id);
   const sh=$('#sheet');sh.classList.add('open');sh.scrollTop=0;seasonCache={};
   sh.innerHTML='<button class="back" id="close">← Indietro</button><div class="bdhero sk"></div><div class="hero"><div class="p sk"></div><div><div class="sk" style="height:26px;width:70%;border-radius:8px;margin:8px 0"></div><div class="sk" style="height:14px;width:50%;border-radius:6px"></div></div></div>';
   try{const d=await api('/'+kind+'/'+id);const x=norm(d,kind);cur=x;
@@ -1807,7 +1810,7 @@ async function loadAdmin(){if(!uid()||!isAdm)return;try{const el=$('#adminBox');
 let funDays=7;
 async function loadFunnel(days){funDays=days;const box=$('#funnelBox');if(!box)return;
   try{const r=await sb('rpc/funnel',{method:'POST',body:{p_days:days}});const by={},src={};for(const x of r){by[x.ev]=(by[x.ev]||0)+Number(x.n);if(x.ev==='open')src[x.src]=(src[x.src]||0)+Number(x.n)}
-    const L=[['open','Hanno aperto il sito'],['welcome','Hanno visto la schermata iniziale'],['inapp','Aperto dentro Instagram/TikTok'],['guest','Entrati come ospite'],['signup_tap','Hanno toccato Registrati'],['google_tap','Hanno toccato Google'],['ext_tap','Hanno toccato Apri nel browser'],['adv_gate','Ospiti fermati al regalo'],['nudge_eps','Ospiti con 3 episodi'],['nudge_go','Hanno accettato di iscriversi'],['signup_ok','Iscrizioni completate']];
+    const L=[['open','Hanno aperto il sito'],['welcome','Hanno visto la schermata iniziale'],['inapp','Aperto dentro Instagram/TikTok'],['guest','Entrati come ospite'],['pick_open','Hanno visto "scegli cosa hai visto"'],['pick_done','Hanno aggiunto dei titoli'],['search','Hanno cercato un titolo'],['detail','Hanno aperto una scheda'],['signup_tap','Hanno toccato Registrati'],['google_tap','Hanno toccato Google'],['ext_tap','Hanno toccato Apri nel browser'],['adv_gate','Ospiti che toccano il regalo'],['adv_open','Ospiti che aprono il regalo'],['nudge_pick','Invito dopo la scelta'],['nudge_eps','Ospiti con 3 episodi'],['nudge_go','Hanno accettato di iscriversi'],['signup_ok','Iscrizioni completate']];
     const mx=Math.max(1,by.open||0);
     box.innerHTML=`<div class="card adm"><div class="ct">🧭 Dove si fermano (persone diverse)</div><div class="sfilt">${[1,7,30].map(d=>`<button class="rchip ${d===days?'on':''}" data-fun="${d}">${d===1?'Oggi':d+' giorni'}</button>`).join('')}</div>
      ${L.map(([k,l])=>`<div class="funrow"><span>${l}</span><b>${by[k]||0}</b><i style="width:${Math.round((by[k]||0)/mx*100)}%"></i></div>`).join('')}
@@ -1957,7 +1960,8 @@ function openAdv(){const a=advNow(),op=advOpened();sheetKind='';
    <div class="adv">${cells}</div>
    <div class="card" style="margin-top:14px"><b>🎁 Regalo finale</b><div class="small">${th?'Hai vinto il tema Natale! Lo trovi nel Negozio.':`Apri almeno ${ADV_THEME_MIN} caselle e il 24 dicembre vinci il tema <b>Natale</b> per tutta l'app. Sei a ${n}/${ADV_THEME_MIN}.`}</div></div>
    <div id="advOut"></div>`)}
-function advGive(d,coins,icon,extra){me.adv=me.adv||{};me.adv[ADV_Y]=me.adv[ADV_Y]||{};me.adv[ADV_Y][d]=icon;me.bonus=me.bonus||{};me.bonus['adv'+ADV_Y+'_'+d]=coins;
+function advGive(d,coins,icon,extra){if(!uid()){track('adv_open');setTimeout(()=>{$('#advRv')?.remove();signupNudge('🎁','Il regalo è tuo… per ora!','Registrati gratis per tenerlo: senza account monete e oggetti restano solo su questo telefono e puoi perderli. Domani c’è un’altra casella!','')},2600)}
+me.adv=me.adv||{};me.adv[ADV_Y]=me.adv[ADV_Y]||{};me.adv[ADV_Y][d]=icon;me.bonus=me.bonus||{};me.bonus['adv'+ADV_Y+'_'+d]=coins;
   let msg=`+${coins} monete`;if(extra)msg+=extra;
   if(d===24&&Object.keys(me.adv[ADV_Y]).length>=ADV_THEME_MIN&&!me.owned.includes('xm6')){me.owned.push('xm6');msg+=' · 🎁 e il tema <b>Natale</b>!'}
   afterChange();return msg}
@@ -1976,7 +1980,7 @@ function advReveal(icon,title,msg,sub,btn){$('#advRv')?.remove();const el=docume
   el.innerHTML=`<div class="advrv"><div class="advbox">🎁</div><div class="advprize"><div class="conf">${conf}</div><div class="advic">${icon}</div><h2 style="margin:6px 0 4px">${title}</h2><div>${msg}</div>${sub?`<div class="small" style="margin-top:6px">${sub}</div>`:''}<button class="btn" id="advRvOk" style="width:100%;margin-top:16px">${btn||'Evviva! 🎄'}</button></div></div>`;
   document.body.appendChild(el);jingle(1.05);setTimeout(()=>el.classList.add('pop'),1100)}
 function openAdvDay(d){const a=advNow();if(a.phase!=='on'||d!==a.d||advOpened()[d])return;
-  if(!uid()){signupNudge('🎁','Il tuo regalo ti aspetta!','Registrati gratis per aprire la casella di oggi: monete, oggetti di Natale e il regalo finale del 24 dicembre. I tuoi progressi restano salvati.','adv_gate');return}const out=$('#advOut');
+  if(!uid())track('adv_gate');const out=$('#advOut');
   if(ADV_QUIZ[d]){const[q,opts]=ADV_QUIZ[d];out.innerHTML=`<div class="card advq" style="margin-top:14px"><b>❓ Domanda di Natale (casella ${d})</b><div style="margin:8px 0">${q}</div>${opts.map((o,i)=>`<button class="btn ghost" data-advq="${d}:${i}">${o}</button>`).join('')}</div>`;out.scrollIntoView({behavior:'smooth'});return}
   let icon='🪙',extra='';const it=ADV_ITEM[d];if(it&&!me.owned.includes(it)){me.owned.push(it);const s=item(it);icon=s.k==='avatar'||s.k==='emblem'?s.v:'🎁';extra=` · nuovo oggetto: <b>${esc(s.n)}</b> (lo trovi nel Negozio)`}
   const msg=advGive(d,it?20:advCoins(d),icon,extra);openAdv();$('#advOut').innerHTML=`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">${icon}</div><b>Casella ${d}</b><div>${msg}</div></div>`;advReveal(icon,'Casella '+d+' aperta!',msg)}
@@ -2590,7 +2594,7 @@ document.addEventListener('click',async ev=>{
   const flo=t.closest('[data-flopen]');if(flo){const l=$('#lSheet')._fl[+flo.dataset.flopen];if(l)openList(l,true);return}
   if(t.closest('[data-ext]')){track('ext_tap');openExternal();return}
   const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;track(a==='google'?'google_tap':a==='guest'?'guest':a==='in'?'login_tap':'signup_tap');if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
-    if(a==='guest'){me.guest=1;persistLocal();closeWelcome();if(!me.tut)setTimeout(showTutorial,400);return}
+    if(a==='guest'){me.guest=1;me.tut=1;persistLocal();closeWelcome();setTimeout(()=>openSeenPicker(guestAfterPick),400);return}
     authMode=a==='in'?'in':'up';closeWelcome();go('profile');setTimeout(()=>{const f=$(a==='in'?'#auMail':'#auUser');if(f){f.scrollIntoView({block:'center'});f.focus()}},250);return}
   const tutb=t.closest('[data-tut]');if(tutb){if(tutb.dataset.tut==='next'){tutStep++;showTutorial()}else endTutorial();return}
   const tpf=t.closest('[data-tpf]');if(tpf){tutPf=tpf.dataset.tpf;showTutorial();return}
@@ -2777,7 +2781,7 @@ var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(u
 track('open');if(INAPP)track('inapp');
 const FROMAD=(()=>{try{const p=new URLSearchParams(location.search);return !!(p.get('src')||p.get('utm_source'))}catch(e){return false}})();
 if(FROMAD&&!sess&&!me.guest&&!location.hash&&!VIAPROF){me.guest=1;track('guest');me.tut=1;persistLocal();window.VIAPROF_SKIP=1;try{history.replaceState(null,'',location.pathname)}catch(e){}
-  setTimeout(()=>{try{if(advNow().phase==='on')openAdv()}catch(e){}},900)}
+  setTimeout(()=>openSeenPicker(guestAfterPick),900)}
 const oldUser=!!me.onb&&Object.keys(lib).length>0;if(!sess&&!me.guest&&!location.hash&&!VIAPROF)showWelcome();else if(oldUser&&me.news!==NEWS_V&&!location.hash){setTimeout(showNews,800)}else if(sess&&!me.tut&&!location.hash)setTimeout(showTutorial,900);if(!oldUser)me.news=NEWS_V;if(!me.onb){me.onb=1;persistLocal()}
 setTimeout(quizPrompt,900);setTimeout(checkChallenge,2200);setTimeout(pushResync,4000);
 try{if(new URLSearchParams(location.search).get('n')==='1'){window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(uid())openNotif()},1800)}}catch(e){}
