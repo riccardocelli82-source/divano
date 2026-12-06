@@ -526,6 +526,9 @@ html.locked,html.locked body{overflow:hidden}
 .plink{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:14px;border:1px solid var(--line)}.plink .small{width:100%;margin-bottom:-6px}.plink b{flex:1;color:var(--cyan);word-break:break-all}
 .inapp{border:1px solid var(--yellow);background:rgba(255,210,63,.08);border-radius:16px;padding:12px 14px;margin:10px 0;text-align:left}.inapp-t{font-weight:700;margin-bottom:4px}.inapp .btn{width:100%;margin-top:10px}
 .funrow{position:relative;display:flex;justify-content:space-between;gap:10px;padding:7px 10px;margin:4px 0;border-radius:10px;overflow:hidden;font-size:13px}.funrow span,.funrow b{position:relative;z-index:1}.funrow i{position:absolute;left:0;top:0;bottom:0;background:rgba(0,229,255,.14);border-radius:10px}
+.f-amb{border-color:#ffd23f;animation:ambglow 2.4s ease-in-out infinite}@keyframes ambglow{0%,100%{box-shadow:0 0 14px #ffd23f,0 0 0 2px rgba(255,43,214,.4)}50%{box-shadow:0 0 22px #ff2bd6,0 0 0 3px rgba(255,210,63,.7)}}
+.nc-amb{background:linear-gradient(90deg,#ffd23f,#fff4b8,#ffb800,#ffd23f);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvmove 3s linear infinite;text-shadow:none}
+.invb{display:flex;gap:12px;align-items:center;margin-top:14px;border-color:var(--yellow);background:linear-gradient(90deg,rgba(255,210,63,.1),transparent)}.invb-ic{font-size:34px}
 </style>
 </head>
 <body>
@@ -560,7 +563,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.7.4';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.7.5';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -581,6 +584,11 @@ const persist=()=>{me.ts=Date.now();persistLocal();if(typeof scheduleSync==='fun
 
 // ---------- negozio ----------
 const SHOP=[
+ {id:'iv0',k:'avatar',c:'amici',n:'Ospite VIP',v:'🎟️',p:0,x:1,invw:1},
+ {id:'iv1',k:'emblem',c:'amici',n:'Stretta di mano',v:'🤝',p:0,x:1,inv:1},
+ {id:'iv2',k:'frame',c:'amici',n:'Ambasciatore',v:'f-amb',p:0,x:1,inv:3},
+ {id:'iv3',k:'namec',c:'amici',n:'Oro vivo',v:'nc-amb',p:0,x:1,inv:5},
+ {id:'iv4',k:'avatar',c:'amici',n:'Re del Divano',v:'🫅',p:0,x:1,inv:10},
  {id:'av0',k:'avatar',c:'base',n:'Divano',v:'🛋️',p:0},{id:'av1',k:'avatar',c:'base',n:'Popcorn',v:'🍿',p:50},{id:'av3',k:'avatar',c:'base',n:'Vecchia TV',v:'📺',p:80},
  {id:'av4',k:'avatar',c:'base',n:'Alieno',v:'👾',p:150},{id:'av5',k:'avatar',c:'base',n:'Drago',v:'🐉',p:150},
  {id:'fr0',k:'frame',c:'base',n:'Nessuna cornice',v:'',p:0},{id:'fr1',k:'frame',c:'base',n:'Neon azzurro',v:'f-cyan',p:100},{id:'fr2',k:'frame',c:'base',n:'Neon rosa',v:'f-pink',p:100},
@@ -653,7 +661,7 @@ SHOP.push(
  {id:'xm4',k:'frame',c:'natale',n:'Ghirlanda',v:'f-xmas',p:0,x:1},{id:'xm5',k:'cover',c:'natale',n:'Notte di Natale',v:'xmas',p:0,x:1},{id:'xm6',k:'theme',c:'natale',n:'Natale',v:{p:'#ff3b4e',c:'#3ddc84',b:'#0a1410',t:'#0a1410'},p:0,x:1},
  {id:'lx18',k:'theme',c:'lusso',n:'Nero e oro',v:{p:'#d4af37',c:'#fff1b8',b:'#050505',t:'#050505'},p:3000},{id:'lx19',k:'theme',c:'lusso',n:'Olografico',v:{p:'#c084fc',c:'#67e8f9',b:'#0a0716'},p:4000}
 );
-const CATS={natale:'Natale · solo dal Calendario dell’Avvento',rari:'Rari · effetti animati e sorprese',lusso:'Lusso · per i veri collezionisti',base:'Classici',anime:'Anime',film:'Film',serie:'Serie TV',copertine:'Copertine animate',nomi:'Colore del nome',emblemi:'Emblemi accanto al nome',speciali:'Speciali (si sbloccano con il livello)'};
+const CATS={amici:'Amici · si ottengono solo invitando chi si iscrive',natale:'Natale · solo dal Calendario dell’Avvento',rari:'Rari · effetti animati e sorprese',lusso:'Lusso · per i veri collezionisti',base:'Classici',anime:'Anime',film:'Film',serie:'Serie TV',copertine:'Copertine animate',nomi:'Colore del nome',emblemi:'Emblemi accanto al nome',speciali:'Speciali (si sbloccano con il livello)'};
 SHOP.push(
  {id:'box1',k:'box',c:'rari',n:'Cassa misteriosa',v:'🎁',p:300},{id:'box2',k:'box',c:'rari',n:'Cassa leggendaria',v:'💠',p:800},
  {id:'r1',k:'frame',c:'rari',n:'Ologramma',v:'f-holo',p:600},{id:'r2',k:'frame',c:'rari',n:'Cuore che batte',v:'f-pulse',p:500},{id:'r3',k:'frame',c:'rari',n:'Scossa elettrica',v:'f-electric',p:700},{id:'r4',k:'frame',c:'rari',n:'Vortice',v:'f-spin',p:650},
@@ -1299,7 +1307,7 @@ function showTutorial(){const st=tutSteps();if(!st.length){me.tut=1;me.onb2=1;pe
   if(!el.parentNode)document.body.appendChild(el)}
 function endTutorial(){me.tut=1;me.onb2=1;me.onb=1;persistLocal();const o=$('#tut');if(o)o.remove();tutStep=0}
 // ---------- cosa c'è di nuovo ----------
-const NEWS_V='6.7.1',NEWS=[['🔔','Notifiche sul telefono','Richieste di amicizia, like, commenti, regali e sfide arrivano anche ad app chiusa. Attivale in Impostazioni (su iPhone serve Divano nella schermata Home)'],['📺','Livelli per categoria','Serie TV, Anime, Film e Manga hanno ora un livello e soprannomi tutti loro: li trovi nel Profilo'],['🏆','Leghe in classifica','Bronzo, Argento, Oro e Diamante: sfidi chi ha un livello simile al tuo. E arriva la classifica dei Manga'],['🏅','Quasi 100 medaglie','Divise per categoria: Serie TV, Anime, Film, Manga, Quiz'],['➕','Aggiungi quello che hai già visto','Dalla Libreria scegli in un colpo le serie e i film che hai finito'],['▶️','Prossimo episodio','Nella pagina della serie trovi subito il prossimo da guardare e dove vederlo'],['🔎','Ricerca più comoda','Cerca nella tua Libreria, ricerche recenti e filtri per tipo'],['🔗','Il tuo link','divano.app/@tuonome: condividi il tuo profilo con chi vuoi'],['⚠️','Post con spoiler','Il testo resta nascosto finché non lo tocchi'],['👀','Prova nel Negozio','Guarda come ti sta un oggetto prima di comprarlo']];
+const NEWS_V='6.7.5',NEWS=[['🤝','Invita gli amici, vinci oggetti esclusivi','Nel Negozio c’è la nuova sezione Amici: cornice Ambasciatore, nome Oro vivo e Re del Divano si ottengono solo invitando. E chi si iscrive col tuo invito riceve l’avatar Ospite VIP'],['🔔','Notifiche sul telefono','Richieste di amicizia, like, commenti, regali e sfide arrivano anche ad app chiusa. Attivale in Impostazioni (su iPhone serve Divano nella schermata Home)'],['📺','Livelli per categoria','Serie TV, Anime, Film e Manga hanno ora un livello e soprannomi tutti loro: li trovi nel Profilo'],['🏆','Leghe in classifica','Bronzo, Argento, Oro e Diamante: sfidi chi ha un livello simile al tuo. E arriva la classifica dei Manga'],['🏅','Quasi 100 medaglie','Divise per categoria: Serie TV, Anime, Film, Manga, Quiz'],['➕','Aggiungi quello che hai già visto','Dalla Libreria scegli in un colpo le serie e i film che hai finito'],['▶️','Prossimo episodio','Nella pagina della serie trovi subito il prossimo da guardare e dove vederlo'],['🔎','Ricerca più comoda','Cerca nella tua Libreria, ricerche recenti e filtri per tipo'],['🔗','Il tuo link','divano.app/@tuonome: condividi il tuo profilo con chi vuoi'],['⚠️','Post con spoiler','Il testo resta nascosto finché non lo tocchi'],['👀','Prova nel Negozio','Guarda come ti sta un oggetto prima di comprarlo']];
 function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=document.createElement('div');el.id='news';el.className='modal';
   el.innerHTML=`<div style="position:relative"><button id="newsX" aria-label="Chiudi" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer">✕</button><div style="font-size:44px">✨</div><h2 style="margin:6px 0 12px">Novità di Divano ${NEWS_V}</h2><div class="newsl">${NEWS.map(([i,t,d])=>`<div><span>${i}</span><p><b>${t}</b><br><span class="small">${d}</span></p></div>`).join('')}</div>
    <button class="btn" id="newsOk" style="width:100%;margin-top:14px">Fantastico!</button></div>`;el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#newsX'))$('#newsOk').click()});document.body.appendChild(el)}
@@ -1314,12 +1322,17 @@ function quizPrompt(){if(window.VIAPROF_SKIP||$('#instM')||$('#lvM')||$('#chlM')
 let shopK='all';
 const isOn=s=>s.k==='cover'?me.cover==='css:'+s.v:s.k==='namec'?(me.namec||'nc0')===s.id:s.k==='emblem'?(me.emblem||'em0')===s.id:me[s.k]===s.id;
 function setItem(s){if(s.k==='cover')me.cover='css:'+s.v;else if(s.k==='namec')me.namec=s.id;else if(s.k==='emblem')me.emblem=s.id;else me[s.k]=s.id}
+const INV_STEPS=()=>SHOP.filter(s=>s.inv).sort((a,b)=>a.inv-b.inv);
+function invBanner(){const n=me.invN||0,next=INV_STEPS().find(s=>s.inv>n);
+  return `<div class="card invb"><div class="invb-ic">🤝</div><div style="flex:1;min-width:0"><b>Invita gli amici, vinci oggetti esclusivi</b><div class="small">${uid()?`Hai invitato <b>${n}</b> ${n===1?'amico':'amici'}. `:''}${next?`Prossimo premio: <b>${esc(next.n)}</b> a ${next.inv} ${next.inv===1?'amico':'amici'}.`:'Hai sbloccato tutto, sei il Re del Divano! 👑'} Anche il tuo amico riceve un regalo.</div>
+   ${next&&uid()?`<div class="clbar" style="margin-top:8px"><i style="width:${Math.round(n/next.inv*100)}%;background:var(--yellow)"></i></div>`:''}</div>${uid()?'<button class="btn gold" data-invite="1">Invita</button>':''}</div>`}
 function drawShop(){
   const t=totals();
   const card=s=>{const own=s.k!=='box'&&s.p===0&&!s.lv&&!s.tm&&!s.x||me.owned.includes(s.id)||(s.lv&&t.lv>=s.lv)||(s.tm&&t.minutes>=s.tm),on=isOn(s);
     const pic=s.k==='box'?`<div class="emprev boxprev">${s.v}</div>`:s.k==='avatar'?avatarHtml(s.id,'fr0'):s.k==='frame'?avatarHtml(me.avatar,s.id):s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div>`:s.k==='emblem'?`<div class="emprev">${s.v||'—'}</div>`:`<div class="sw" style="background:radial-gradient(circle at 35% 35%,${s.v.p},${s.v.b||'#0b0912'} 75%);box-shadow:0 0 16px ${s.v.p};border:3px solid ${s.v.c||'#22e4ff'}"></div>`;
     let b;if(on)b=`<button class="btn done" disabled>In uso</button>`;
     else if(own)b=`<button class="btn ghost" data-use="${s.id}">Usa</button>`;
+    else if(s.inv||s.invw)b=`<div class="lock">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'} · ${Math.min(me.invN||0,s.inv)}/${s.inv}`}</div>${uid()&&s.inv?'<button class="btn ghost" data-invite="1">Invita</button>':''}`;
     else if(s.x)b=`<div class="lock">🎄 Si vince nel Calendario dell’Avvento</div>`;
     else if(s.lv)b=`<div class="lock">Si sblocca al livello ${s.lv}</div>`;
     else if(s.tm)b=`<div class="lock">Solo per le Leggende del tempo (5 anni di visione)</div>`;
@@ -1329,6 +1342,7 @@ function drawShop(){
     return `<div class="item">${pic}<b>${esc(s.n)}</b><div class="kind">${KIND[s.k]}</div>${b}</div>`};
   $('#main').innerHTML=`<div class="card big">${avatarHtml()}<div><div class="ct" style="font:600 18px Unbounded,sans-serif">${t.coins} monete</div>
    <div class="small">Guadagni monete con episodi (${C_EP}), film (${C_FILM}), livelli (${C_LV}), quiz (${C_QUIZ} per risposta giusta), medaglie (${C_MEDAL}) e ogni giorno in cui usi Divano (${C_DAY}).</div></div></div>`
+   +invBanner()
    +`<div class="tabs" style="margin-top:16px">${[['all','Tutto'],['avatar','Avatar'],['frame','Cornici'],['cover','Copertine'],['namec','Nomi'],['emblem','Emblemi'],['theme','Colori app']].map(([k,l])=>`<button data-shopk="${k}" class="${shopK===k?'on':''}">${l}</button>`).join('')}</div>`
    +Object.entries(CATS).map(([c,h])=>{const its=SHOP.filter(s=>s.c===c&&(shopK==='all'||s.k===shopK));return its.length?`<h2 style="margin-top:24px">${h}</h2><div class="shop">${its.map(card).join('')}</div>`:''}).join('');
 }
@@ -1345,7 +1359,7 @@ function tryItem(id){const s=item(id);if(!s)return;$('#tryM')?.remove();
   el.innerHTML=`<div><div class="ct" style="text-align:center;margin-bottom:10px">👀 Anteprima: ${esc(s.n)}</div>
    <div class="trycard"><div class="trycv ${cvCls}"></div><div class="tryav">${avatarHtml(av,fr)}</div>
     <div class="trynm ${nc}">${esc(me.name||(myProf&&myProf.username)||'Tu')} ${em?`<span>${em}</span>`:''}</div><div class="small" style="text-align:center">Così ti vedrebbero gli altri</div></div>
-   <div class="row" style="margin-top:14px">${s.x?'<div class="small" style="flex:1">🎄 Si vince nel Calendario dell’Avvento</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=s.p?`<button class="btn gold" data-buy="${s.id}" style="flex:1">Compra · ${s.p} monete</button>`:`<div class="small" style="flex:1">Ti servono ${s.p} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
+   <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.x?'<div class="small" style="flex:1">🎄 Si vince nel Calendario dell’Avvento</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=s.p?`<button class="btn gold" data-buy="${s.id}" style="flex:1">Compra · ${s.p} monete</button>`:`<div class="small" style="flex:1">Ti servono ${s.p} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
   document.body.appendChild(el)}
 function buy(id){const s=item(id),t=totals();if(s.k==='box')return openBox(s);if(t.coins<s.p)return;me.spent+=s.p;me.owned.push(id);setItem(s);applyTheme();afterChange();toast('Comprato: '+s.n);drawShop()}
 function use(id){const s=item(id);setItem(s);applyTheme();persist();drawShop()}
@@ -1689,7 +1703,11 @@ function mergeState(c){
   base.sdle={...(cm.sdle||{})};for(const[d,o]of Object.entries(me.sdle||{}))if(!base.sdle[d]||(o.g||[]).length>=(base.sdle[d].g||[]).length)base.sdle[d]=o;
   {const a=cm.hl||{},b=me.hl||{},c={...(a.c||{})};for(const[d,v]of Object.entries(b.c||{}))c[d]=Math.max(v,c[d]||0);base.hl={best:Math.max(a.best||0,b.best||0),c}}
   me=Object.assign(freshMe(),base)}
-async function checkInvites(){if(!uid())return;try{const r=await sb('profiles?invited_by=eq.'+uid()+'&select=id,username&order=created_at.asc&limit=20');me.bonus=me.bonus||{};let n=[];
+async function checkInvites(){if(!uid())return;try{const r=await sb('profiles?invited_by=eq.'+uid()+'&select=id,username&order=created_at.asc&limit=100');me.bonus=me.bonus||{};let n=[];
+  me.invN=(r||[]).length;const won=INV_STEPS().filter(s=>me.invN>=s.inv&&!me.owned.includes(s.id));
+  if(myProf&&myProf.invited_by&&!me.owned.includes('iv0'))won.unshift(item('iv0'));
+  if(won.length){for(const s of won)me.owned.push(s.id);persistLocal();scheduleSync();const s=won[won.length-1];
+    setTimeout(()=>advReveal(s.k==='avatar'||s.k==='emblem'?s.v:'🎁','Nuovo oggetto esclusivo!','Hai sbloccato: <b>'+esc(s.n)+'</b>'+(won.length>1?' (e altri '+(won.length-1)+')':''),'Lo trovi nel Negozio, nella sezione Amici: premi “Usa” per metterlo.','Fantastico! ✨'),1200)}
   for(const p of r||[])if(!me.bonus['inv_'+p.id]){me.bonus['inv_'+p.id]=100;n.push(p.username)}
   if(n.length){afterChange();toast((n.length===1?n[0]+' si è iscritto':n.length+' amici si sono iscritti')+' col tuo invito: +'+(100*n.length)+' monete 🎁')}}catch(e){}}
 function showInstallModal(force){if(isStandalone()||$('#instM'))return;if(!force&&($('#tut')||$('#welcome')||$('#news')||$('#lvM')||$('#advRv')))return setTimeout(showInstallModal,2500);
@@ -1880,7 +1898,7 @@ function accountHtml(){
    <div class="row"><button class="btn" type="submit">${authMode==='up'?'Crea account':'Accedi'}</button><span class="small" id="authSt"></span></div></form>
    ${authMode==='up'?'<div class="small">Registrandoti accetti la <button class="linkbtn" id="openPrivacy" type="button">privacy policy</button>.</div>':'<div class="small"><button class="linkbtn" id="forgot" type="button">Password dimenticata?</button></div><div id="forgotBox"></div>'}
    <div class="row"><button class="btn ghost" id="invite">Invita un amico</button></div></div>`}
-async function invite(){const url=location.origin+location.pathname+(uid()?'?ref='+uid():'');try{if(navigator.share){await navigator.share({title:'Divano',text:'Segui con me serie, anime e film su Divano! Iscriviti col mio link: 100 monete a testa 🎁',url});return}}catch(e){if(e&&e.name==='AbortError')return}
+async function invite(){const url=location.origin+location.pathname+(uid()?'?ref='+uid():'');try{if(navigator.share){await navigator.share({title:'Divano',text:'Segui con me serie, anime e film su Divano! 🛋️ Iscriviti col mio link: 100 monete e un oggetto esclusivo a testa 🎁',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Link copiato: mandalo a chi vuoi')}catch(e){toast(url)}}
 async function thumbOf(dataUrl){return new Promise(ok=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');c.width=c.height=96;c.getContext('2d').drawImage(img,0,0,96,96);ok(c.toDataURL('image/jpeg',.7))};img.onerror=()=>ok('');img.src=dataUrl})}
 
@@ -2557,7 +2575,7 @@ document.addEventListener('click',async ev=>{
   const tp=t.closest('[data-top]');if(tp){topTab=tp.dataset.top;topLg=null;drawTop();return}
   const au=t.closest('[data-auth]');if(au){authMode=au.dataset.auth;drawProfile();return}
   if(t.id==='logout'){signOut();isAdm=false;BLK=new Set();nUnread=0;drawHud();$('#lSheet').classList.remove('open');drawProfile();toast('Sei uscito. I progressi restano anche su questo telefono.');return}
-  if(t.id==='invite'){invite();return}
+  if(t.id==='invite'||t.closest('[data-invite]')){invite();return}
   const lk=t.closest('[data-like]');if(lk&&!lk.disabled){const id=+lk.dataset.like,on=lk.classList.contains('on');lk.disabled=true;
     (on?sb('comment_likes?user_id=eq.'+uid()+'&comment_id=eq.'+id,{method:'DELETE'}):sb('comment_likes',{method:'POST',body:{user_id:uid(),comment_id:id},prefer:'return=minimal'})).then(reloadComm,()=>{lk.disabled=false;toast('Non riesco, riprova')});return}
   const cd=t.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){sb('comments?id=eq.'+cd.dataset.cdel,{method:'DELETE'}).then(reloadComm,()=>toast('Non riesco a eliminarlo'))}else{cd.dataset.confirm=1;cd.textContent='Conferma eliminazione'}return}
