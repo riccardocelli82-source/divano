@@ -665,6 +665,16 @@ html.locked,html.locked body{overflow:hidden}
 .bub.me{align-self:flex-end;border-radius:16px 16px 4px 16px;background:linear-gradient(135deg,rgba(255,46,151,.35),rgba(176,77,255,.3));border-color:rgba(255,46,151,.5)}
 .bub i{display:block;font-style:normal;font-size:11px;color:var(--mute);margin-top:3px;text-align:right}.chday{align-self:center;font-size:12px;color:var(--mute);margin:8px 0 2px}
 .chform{display:flex;gap:8px;align-items:flex-end;margin-top:10px}.chform textarea{flex:1;min-height:44px;max-height:120px;resize:none;margin:0}.chform .btn{width:52px;height:44px;padding:0;font-size:18px}
+@media(max-width:360px){.fbub{width:42px;height:42px;font-size:20px}#floatB{right:4px;gap:10px}.dpanel .hchip b{font-size:12px}.dpanel .hchip .small{font-size:10.5px}.dpanel .hchip{padding-left:4px;padding-right:4px}}
+.bell.dmb{display:grid;place-items:center;color:var(--ink)}.bell.dmb svg{filter:drop-shadow(0 0 4px rgba(255,46,151,.6))}
+.chq{margin:2px 0 12px}
+.chstrip{display:flex;gap:14px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 14px;border-bottom:1px solid var(--line);margin-bottom:10px}.chstrip::-webkit-scrollbar{display:none}
+.chst{flex-shrink:0;width:68px;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font:inherit;font-size:12px;cursor:pointer}
+.chst span{max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chrow{border-bottom:0;padding:9px 2px}.chrow .chm b{font-weight:600}.chrow.unr .chm b,.chrow.unr .chl{font-weight:800;color:var(--ink)}
+.chdot{width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);flex-shrink:0}
+@media(max-width:360px){.lvb{display:none}}
+.av.md{width:56px;height:56px;font-size:28px;border-width:2px;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -1005,7 +1015,7 @@ function afterChange(){
   lastLevel=t.L.l;lastMedals=new Set(t.medals);lastCL=cl;drawHud();
   if(!uid()&&t.eps>=3&&!me.nudgeEps){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici, classifica e il Calendario dell’Avvento.','nudge_eps'),1200)}
 }
-function drawHud(){const t=totals();$('#hud').innerHTML=`${typeof uid==='function'&&uid()&&myProf?`<button class="bell" id="bell" aria-label="Notifiche">🔔${nUnread?`<span class="badge">${nUnread>9?'9+':nUnread}</span>`:''}</button>`:''}${t.dayRun>=2?`<span class="fire" title="Giorni di fila">🔥${t.dayRun}</span>`:''}<span class="coin">🪙 ${t.coins}<span class="cw"> monete</span></span><span class="lvb">LV ${t.L.l}</span><button class="hudme" id="openDrawer" aria-label="Apri il menu">${avatarHtml(me.avatar,me.frame,'xs')}<span class="mlines"><span></span><span></span><span></span></span><i id="drDot" ${drTodo()||MSGN?'':'hidden'}></i></button>`}
+function drawHud(){const t=totals();$('#hud').innerHTML=`${typeof uid==='function'&&uid()&&myProf?`<button class="bell" id="bell" aria-label="Notifiche">🔔${nUnread?`<span class="badge">${nUnread>9?'9+':nUnread}</span>`:''}</button><button class="bell dmb" data-chats="1" aria-label="Messaggi${MSGN?': '+MSGN+' non letti':''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 3 9.2 10.6"/><path d="M22 3 15 21l-5.8-10.4L2 7.6z"/></svg>${MSGN?`<span class="badge">${MSGN>9?'9+':MSGN}</span>`:''}</button>`:''}${t.dayRun>=2?`<span class="fire" title="Giorni di fila">🔥${t.dayRun}</span>`:''}<span class="coin">🪙 ${t.coins}<span class="cw"> monete</span></span><span class="lvb">LV ${t.L.l}</span><button class="hudme" id="openDrawer" aria-label="Apri il menu">${avatarHtml(me.avatar,me.frame,'xs')}<span class="mlines"><span></span><span></span><span></span></span><i id="drDot" ${drTodo()?'':'hidden'}></i></button>`}
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
 
 // ---------- TMDB ----------
@@ -2576,16 +2586,17 @@ function openFGames(){const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=n
   el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#fgNo')||ev.target.closest('[data-go],[data-game]'))setTimeout(()=>el.remove(),0)});document.body.appendChild(el)}
 // ---------- messaggi privati (solo tra amici) ----------
 let MSGN=0,chatWith=null,chatT=null,chatLast='';
-async function checkMsgs(){if(!uid()||!myProf){MSGN=0;return}try{const r=await sb('rpc/my_chats',{method:'POST',body:{}});MSGN=r.reduce((a,c)=>a+Number(c.unread||0),0)}catch(e){MSGN=0}drDot()}
+async function checkMsgs(){if(!uid()||!myProf){MSGN=0;return}const was=MSGN;try{const r=await sb('rpc/my_chats',{method:'POST',body:{}});MSGN=r.reduce((a,c)=>a+Number(c.unread||0),0)}catch(e){MSGN=0}if(was!==MSGN)drawHud()}
 async function openChats(){if(!uid()||!myProf){openAuth('up');return}sheetKind='chats';chatWith=null;
-  sheet('💬 Messaggi','<div id="chatList"><div class="small">Carico…</div></div>');
+  sheet('Messaggi',`<input class="field chq" id="chatQ" type="search" placeholder="🔎 Cerca" autocomplete="off"><div id="chatList"><div class="small">Carico…</div></div>`);
   try{const[r,f]=await Promise.all([sb('rpc/my_chats',{method:'POST',body:{}}),myFriends().catch(()=>({acc:[]}))]);
     const ids=[...new Set([...r.map(c=>c.other),...(f.acc||[])])].filter(i=>!BLK.has(i));const el=$('#chatList');if(!el)return;
-    if(!ids.length){el.innerHTML='<div class="msg">I messaggi si scambiano tra amici. Aggiungi qualche amico dal menu → 👥 Amici e scrivigli da qui.</div>';return}
+    if(!ids.length){el.innerHTML='<div class="msg">I messaggi si scambiano tra amici.<br>Aggiungi qualche amico e scrivigli da qui 💬</div><button class="btn" id="openFriends" style="width:100%;margin-top:10px">👥 Cerca amici</button>';return}
     const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');const P={};ps.forEach(p=>P[p.id]=p);
-    const fr=(f.acc||[]).filter(i=>!r.some(c=>c.other===i)&&P[i]);
-    el.innerHTML=(r.length?r.filter(c=>P[c.other]&&!BLK.has(c.other)).map(c=>{const p=P[c.other];return `<button class="chrow" data-chat="${c.other}">${pAvatar(p,'sm')}<span class="chm"><span class="row" style="margin:0;justify-content:space-between;flex-wrap:nowrap"><b>${esc(p.username||'utente')}</b><span class="small">${ago(c.last_at)}</span></span><span class="small chl ${+c.unread?'unr':''}">${c.last_mine?'Tu: ':''}${esc(c.last_body)}</span></span>${+c.unread?`<span class="chb">${c.unread}</span>`:''}</button>`}).join(''):'')
-      +(fr.length?`<div class="ct" style="margin:18px 0 8px;font-size:15px">Scrivi a un amico</div>`+fr.map(i=>`<button class="chrow" data-chat="${i}">${pAvatar(P[i],'sm')}<span class="chm"><b>${esc(P[i].username||'utente')}</b><span class="small">Inizia la chat</span></span><span class="dch">›</span></button>`).join(''):'')}
+    const fr=(f.acc||[]).filter(i=>P[i]&&!BLK.has(i));
+    const strip=fr.length?`<div class="chstrip">${fr.map(i=>`<button class="chst" data-chat="${i}" data-n="${esc((P[i].username||'').toLowerCase())}">${pAvatar(P[i],'md')}<span>${esc(P[i].username||'utente')}</span></button>`).join('')}</div>`:'';
+    const rows=r.filter(c=>P[c.other]&&!BLK.has(c.other)).map(c=>{const p=P[c.other],u=+c.unread;return `<button class="chrow ${u?'unr':''}" data-chat="${c.other}" data-n="${esc((p.username||'').toLowerCase())}">${pAvatar(p,'md')}<span class="chm"><b>${esc(p.username||'utente')}</b><span class="small chl">${u>1?u+' nuovi messaggi':(c.last_mine?'Tu: ':'')+esc(c.last_body)} · ${ago(c.last_at)}</span></span>${u?'<i class="chdot"></i>':''}</button>`}).join('');
+    el.innerHTML=strip+`<div class="ct" style="margin:6px 0 4px;font-size:15px">Chat</div>`+(rows||'<div class="small" style="padding:10px 0">Nessuna chat ancora: tocca un amico qui sopra per scrivergli.</div>')}
   catch(e){const el=$('#chatList');if(el)el.innerHTML='<div class="small">I messaggi si attivano dopo aver lanciato il file SQL 20 su Supabase.</div>'}}
 async function openChat(id){if(!uid()||!myProf){openAuth('up');return}
   let p={};try{p=(await sb('profiles?id=eq.'+id+'&select=id,username,avatar,frame,photo,style'))[0]||{}}catch(e){}
@@ -2609,7 +2620,7 @@ async function sendMsg(){const inp=$('#msgIn');if(!inp||!chatWith)return;const b
   finally{b.disabled=false;inp.focus()}}
 // ---------- menu ----------
 function drTodo(){const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()];return (!qd?1:0)+(!(sd&&sd.done)?1:0)}
-function drDot(){const d=$('#drDot');if(d)d.hidden=!(drTodo()||MSGN)}
+function drDot(){const d=$('#drDot');if(d)d.hidden=!drTodo()}
 function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals(),q=me.quiz[today()],qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()];
   const n0=me.instNo;me.instNo=false;const ins=installHtml().replace(/<button class="btn ghost" id="instNo">Non ora<\/button>/,'');me.instNo=n0;
   const row=(attr,ic,b,sub)=>`<button class="drow" ${attr}><span class="dic">${ic}</span><span style="flex:1;min-width:0;text-align:left"><b>${b}</b>${sub?`<span class="small" style="display:block">${sub}</span>`:''}</span><span class="dch">›</span></button>`;
@@ -3080,7 +3091,7 @@ document.addEventListener('click',async ev=>{
 });
 let txTimer;
 let sT;
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='sdQ'){sdleSuggest(t.value);return}if(t.id==='libQ'){libQ=t.value;drawLibRes();return}if(t.id==='admQ'){clearTimeout(admUT);admUT=setTimeout(()=>loadAdmUsers(t.value.trim()),350);return}if(t.id==='admMsg'){const c=$('#admMsgN');if(c)c.textContent=t.value.length+'/300';return}if(t.id==='pkQ'){clearTimeout(pickT);pickT=setTimeout(()=>{pickQ=t.value.trim();drawPick()},350);return}
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='sdQ'){sdleSuggest(t.value);return}if(t.id==='libQ'){libQ=t.value;drawLibRes();return}if(t.id==='chatQ'){const q=t.value.trim().toLowerCase();$$('#chatList [data-n]').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none');return}if(t.id==='admQ'){clearTimeout(admUT);admUT=setTimeout(()=>loadAdmUsers(t.value.trim()),350);return}if(t.id==='admMsg'){const c=$('#admMsgN');if(c)c.textContent=t.value.length+'/300';return}if(t.id==='pkQ'){clearTimeout(pickT);pickT=setTimeout(()=>{pickQ=t.value.trim();drawPick()},350);return}
   if(t.id==='sIn'){const c=$('#sClr');if(c)c.hidden=!t.value;clearTimeout(sT);sT=setTimeout(()=>{const v=t.value.trim();if(v.length>=2||(!v&&query)){query=v;sFilt='all';if(v)saveRecent(v);if(view!=='explore')go('explore');else loadList(true)}},450);return}
   if(t.dataset.tx){clearTimeout(txTimer);txTimer=setTimeout(()=>setNote(t.dataset.tx,{c:t.value.trim()}),400);return}
   if(t.id==='nmIn'){me.name=t.value.trim();persist()}
@@ -3187,6 +3198,7 @@ try{if(new URLSearchParams(location.search).get('n')==='1'){window.VIAPROF_SKIP=
 setTimeout(checkUpdate,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 handleAuthHash().then(()=>{if(sess){loadMyProf().then(async()=>{await loadSafety();cloudLoad();checkNotif();if(view==='profile')drawProfile();if(view==='home')drawHome()})}});
 setInterval(()=>{if(document.visibilityState==='visible')checkNotif()},60000);
+setInterval(()=>{if(document.visibilityState==='visible'&&uid()&&myProf&&!$('#chatBox'))checkMsgs()},20000);
 try{const pq=new URLSearchParams(location.search).get('post');if(pq){history.replaceState(null,'',location.pathname);if(sess)loadMyProf().then(()=>openPostLink(+pq));else openPostLink(+pq)}}catch(e){}
 try{const q=new URLSearchParams(location.search).get('lista');if(q){const o=dec(q);openList({n:o.n,by:o.by,items:o.i.map(([kind,id,title,poster,cat])=>({kind,id,title,poster,cat}))},true);history.replaceState(null,'',location.pathname)}}catch(e){}
 }
