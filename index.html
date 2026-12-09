@@ -711,7 +711,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.12.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.12.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -1214,7 +1214,7 @@ function drawMine(){
   const sec=(h,list,empty,f,key)=>{LIBSEC[key]={h,list,f};return `<div class="sech"><h2>${h} <span class="small">· ${list.length}</span></h2>${list.length>4?`<button class="linkbtn" data-libsec="${key}">Vedi tutte ›</button>`:''}</div>`+(list.length?`<div class="grid">${list.slice(0,4).map(f).join('')}</div>${list.length>4?`<button class="btn ghost more4" data-libsec="${key}">Vedi tutte (${list.length})</button>`:''}`:`<div class="msg">${empty}</div>`)};
   const follow=all.filter(e=>e.kind==='tv'&&Object.keys(e.eps||{}).length&&!nextEpId(e)).sort((a,b)=>lastAct(b)-lastAct(a)).slice(0,40);
   const now=going.map(e=>({e,n:nextEpId(e)})).filter(x=>x.n);
-  $('#main').innerHTML=`${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Scegli serie, anime e film in un colpo solo</span></span><span>›</span></button><h2>Da guardare ora</h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
+  $('#main').innerHTML=`${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Scegli serie, anime e film in un colpo solo</span></span><span>›</span></button><div id="tonight"></div><h2>Da guardare ora</h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
      <button class="tx" data-k="tv" data-id="${e.id}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}</div></button>
      <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>${now.length>4?`<button class="btn ghost more4" data-expand="now">Mostra tutti (${now.length})</button>`:''}`:'<div class="msg">Quando segui una serie, qui trovi il prossimo episodio da guardare e lo segni con un tocco.</div>'}
   <h2 style="margin-top:26px">In arrivo</h2><div class="small" style="margin:-6px 0 10px">I prossimi episodi delle serie in cui sei in pari</div><div id="cal" class="cal">${follow.length?'<div class="small">Cerco i prossimi episodi…</div>':'<div class="msg">Quando sei in pari con una serie (hai visto tutti gli episodi usciti), qui vedi quando esce il prossimo.</div>'}</div>`+sec('Stai guardando',going,'Apri una serie da Scopri e spunta gli episodi che hai visto.',t,'going')
@@ -1222,7 +1222,7 @@ function drawMine(){
    +sec('Da vedere',want,'Nessun titolo salvato. Nella scheda di una serie o di un film premi “Da vedere”.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},'Da vedere'),'want')
    +sec('Film visti',films,'Nessun film segnato come visto.',t,'films')+libMangaHtml()
    +`<h2 style="margin-top:26px">Le tue liste</h2>${listsHtml()}<button class="libcard" id="openImport" style="margin-top:22px"><span class="lci">📥</span><span><b>Importa da altre app</b><span class="small">TV Time, Letterboxd, Trakt, IMDb o un elenco di titoli</span></span><span class="lca">›</span></button></div>`;
-  if(follow.length)loadCal(follow);if(libQ)drawLibRes();
+  if(follow.length)loadCal(follow);if(libQ)drawLibRes();if(NEWEPS)drawTonight();else loadNewEps();
 }
 
 // ---------- Quiz ----------
@@ -1512,7 +1512,8 @@ function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=docu
    <button class="btn" id="newsOk" style="width:100%;margin-top:14px">Fantastico!</button></div>`;el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#newsX'))$('#newsOk').click()});document.body.appendChild(el)}
 function afterAuthTutorial(){closeWelcome();if(!me.tut)setTimeout(showTutorial,700)}
 const AUTHRET=/access_token/.test(location.hash);
-function quizPrompt(){if(window.VIAPROF_SKIP||$('#lSheet.open')||$('#instM')||$('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5))return;me.qp=d;persistLocal();
+function quizPrompt(){return; // tolto: ora c'è la bolla 🎮 in Home
+if(window.VIAPROF_SKIP||$('#lSheet.open')||$('#instM')||$('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5))return;me.qp=d;persistLocal();
   const el=document.createElement('div');el.className='modal';el.id='qModal';
   el.innerHTML=`<div><div class="qcoin" style="font-size:54px">🪙</div><h2 style="margin:10px 0 6px">Quiz del giorno</h2><p class="small" style="color:var(--ink)">5 domande su serie, anime e film. Vinci fino a <b style="color:var(--yellow)">${5*C_QUIZ+C_PERFECT} monete</b> da spendere nel Negozio in avatar, cornici e colori!</p>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn gold" data-qm="go">Gioca ora</button><button class="btn ghost" data-qm="later">Più tardi</button></div></div>`;
@@ -2526,7 +2527,7 @@ function installHtml(){if(isStandalone()||me.instNo)return '';const ua=navigator
    <div class="row" style="margin-top:8px">${instEv&&!inapp?'<button class="btn" id="instGo">Installa</button>':''}<button class="btn ghost" id="instNo">Non ora</button></div></div></div>`}
 // ---------- nuovi episodi ----------
 let NEWEPS=null,NEWEPS_T=0,NEXTEPS=[];
-async function loadNewEps(){const el=$('#newEps');if(!el)return;
+async function loadNewEps(){if(!$('#newEps')&&!$('#tonight'))return;
   const follow=Object.entries(lib).filter(([k,e])=>e.kind==='tv'&&(Object.keys(e.eps||{}).length||e.want)).map(([k,e])=>({k,e,id:+k.split(':')[1],last:Math.max(0,...Object.values(e.ed||{}).map(d=>+new Date(d)||0))})).sort((a,b)=>b.last-a.last).slice(0,25);
   if(!follow.length)return;
   if(!NEWEPS||Date.now()-NEWEPS_T>3*36e5){const t0=new Date(today()),res=[],nx=[];
@@ -2561,9 +2562,8 @@ async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[to
   let inc=0;if(uid()){try{inc=(await myFriends(true)).inc.length}catch(e){}}
   if(view!=='home')return;
   const cont=contHtml();
-  m.innerHTML=`${guestHeroHtml()}${pushAskHtml()}${cont}<div id="tonight"></div>
+  m.innerHTML=`${guestHeroHtml()}${pushAskHtml()}${cont}
    <div id="newEps"></div>
-   ${uid()&&myProf?hsec('friends','👥 Amici: classifica e attività','<div id="wkBox"></div><div id="actBox"></div>',true):''}
    <div class="hh" style="margin:18px 0 10px">💬 Community</div>
    ${uid()&&myProf?`<button class="composer" id="openComposer">${avatarHtml(me.avatar,me.frame,'sm')}<span>A cosa stai pensando, ${esc(myProf.username)}?</span></button>`
      :`<div class="msg" style="margin-bottom:14px">Per pubblicare e aggiungere amici <button class="linkbtn" data-dauth="up">registrati gratis</button>.</div>`}
@@ -2571,7 +2571,7 @@ async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[to
    <div class="rooms"><button data-room="" class="${feedRoom?'':'on'}">🌐 Tutti gli argomenti</button>${ROOMS.map(([k,i,l])=>`<button data-room="${k}" class="${feedRoom===k?'on':''}">${i} ${l}</button>`).join('')}</div>
    <div id="feed"><div class="msg">Carico i post…</div></div>
    <div class="foot"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="termini.html" target="_blank" rel="noopener">Termini</a></div>`;if(!uid())loadGuestHero();
-  loadFeed();loadNewEps();if(uid()&&myProf){loadWeekRank();loadActivity()}drDot();drawFloat()}
+  loadFeed();loadNewEps();drDot();drawFloat()}
 // ---------- bolle a destra: albero dell'Avvento e giochi di oggi (spariscono quando hai finito) ----------
 function drawFloat(){let f=$('#floatB');if(!f){f=document.createElement('div');f.id='floatB';document.body.appendChild(f)}
   if(view!=='home'||$('#welcome')){f.innerHTML='';return}
@@ -2639,6 +2639,7 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
    <div class="dsec">Tu e gli amici</div><div class="dlist">
     ${uid()&&myProf?row('data-chats="1"','💬','Messaggi'+(MSGN?` <span class="chb">${MSGN}</span>`:''),'Scrivi ai tuoi amici'):''}
     ${row('id="openFriends"','👥','Amici','Cerca amici e richieste')}
+    ${uid()&&myProf?row('data-dr="frw"','🏆','Classifica e attività amici','Chi ha guardato di più questa settimana'):''}
     ${row('data-invite="1"','💌','Invita amici',uid()?'100 monete e un oggetto esclusivo a testa':'Manda il link di Divano')}
     ${row('data-dr="stats"','📊','Le mie statistiche','Ore guardate, generi, mesi')}
     ${row('data-dr="med"','🏅','Medaglie',t.medals.length+' su '+MEDALS.length)}
@@ -2653,6 +2654,7 @@ function closeDrawer(nav){const d=$('#drawer');if(!d||!d.classList.contains('ope
 function openDrSheet(k){const t=totals();
   if(k==='stats')sheet('📊 Le mie statistiche',statsHtml(t)+catLvHtml(t)+`<div class="card"><div class="ct">Dove hai guadagnato punti</div>${[['Serie TV',t.serie,'var(--cyan)'],['Anime',t.anime,'var(--pink)'],['Film',t.film,'var(--yellow)']].map(([n,c,col])=>`<div class="row" style="justify-content:space-between;margin:12px 0 0"><span>${n}</span><span class="small">${c} XP</span></div><div class="bar"><i style="width:${Math.round(c/Math.max(t.serie,t.anime,t.film,1)*100)}%;background:${col}"></i></div>`).join('')}</div>`);
   else if(k==='med')sheet('🏅 Medaglie',medalsHtml(t));
+  else if(k==='frw'){sheet('🏆 Amici',`<div id="wkBox"><div class="small">Carico…</div></div><div id="actBox"></div>`);loadWeekRank();loadActivity();setTimeout(()=>{const w=$('#wkBox'),a=$('#actBox');if(w&&a&&!w.textContent.trim()&&!a.textContent.trim())w.innerHTML='<div class="msg">Aggiungi qualche amico per vedere la classifica della settimana e cosa stanno guardando.</div>'},2500)}
   else if(k==='streak')sheet('🔥 Giorni di fila',streakHtml(t)||'<div class="msg">Segna un episodio o fai il quiz per iniziare.</div>')}
 function openComposer(){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
   const ent=Object.entries(lib).filter(([k,e])=>e.poster);
