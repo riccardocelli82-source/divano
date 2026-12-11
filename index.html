@@ -676,6 +676,18 @@ html.locked,html.locked body{overflow:hidden}
 @media(max-width:440px){.hud .lvb{display:none!important}}
 .logo svg{flex-shrink:0}
 .av.md{width:56px;height:56px;font-size:28px;border-width:2px;flex-shrink:0}
+.revc textarea{width:100%;margin-top:10px}.revchk{display:flex;align-items:center;gap:6px;margin-top:6px}
+.revpick{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.revpick button{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--ink);font:700 15px inherit;font-family:inherit;cursor:pointer;padding:0}
+.revpick button.on{background:var(--c);color:#0b0912;border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.revn{font:800 22px Unbounded,sans-serif;color:var(--c);text-shadow:0 0 10px var(--c);white-space:nowrap}.revn small{font-size:12px;color:var(--mute);text-shadow:none}
+.revi{padding:12px 0;border-top:1px solid var(--line)}.revb{margin-top:8px;white-space:pre-wrap;word-break:break-word;line-height:1.45}
+.revsp{margin-top:8px;width:100%;padding:10px;border-radius:12px;border:1px dashed var(--line);background:rgba(255,255,255,.03);color:var(--mute);font:inherit;cursor:pointer}
+.revavg{display:inline-flex;gap:6px;align-items:center;margin-top:6px;padding:4px 10px;border-radius:999px;border:1px solid var(--c);color:var(--ink);font-size:13px}.revavg b{color:var(--c)}
+.revstrip{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin-bottom:12px}.revstrip::-webkit-scrollbar{display:none}
+.revcard{flex-shrink:0;width:112px;display:flex;flex-direction:column;gap:4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;padding:0}
+.revcard b{font-size:13px;line-height:1.2;max-height:2.4em;overflow:hidden}.rcp{position:relative;display:block;width:112px;height:168px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rcp img{width:100%;height:100%;object-fit:cover}.rcn{position:absolute;right:6px;bottom:6px;font-size:18px;background:rgba(11,9,18,.85);border:1px solid var(--c);border-radius:10px;padding:2px 8px}
+.revrow{display:flex;gap:12px;align-items:flex-start}.rrp{flex-shrink:0;width:56px;height:84px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:0}.rrp img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -697,10 +709,8 @@ html.locked,html.locked body{overflow:hidden}
 <main id="main"></main>
 <div id="drawer" aria-hidden="true"><div class="dpanel" role="dialog" aria-label="Menu"></div></div>
 <nav>
-  <button data-v="home" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Home</span></button>
-  <button data-v="explore"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Scopri</span></button>
+  <button data-v="explore" class="on"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Scopri</span></button>
   <button data-v="mine"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4v16H5zM10 4h4v16h-4z"/><path d="M15.5 5.2l3.8-1 4 15.4-3.8 1z" transform="translate(-2 0)"/></svg><span>Libreria</span></button>
-  <button data-v="top"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg><span>Top</span></button>
   <button data-v="profile"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profilo</span></button>
 </nav>
 <div class="sheet" id="sheet"></div>
@@ -711,7 +721,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.12.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.14.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -1089,7 +1099,8 @@ function renderList(){const m=$('#main');
     const FL={all:'Tutti',serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',person:'Persone'};
     if(query&&sFilt!=='all')vis=vis.filter(x=>sFilt==='person'?x.person:!x.person&&x.cat===sFilt);
     const filt=query?`<div class="sfilt">${Object.entries(FL).filter(([k])=>k==='all'||items.some(x=>k==='person'?x.person:!x.person&&x.cat===k)).map(([k,v])=>`<button class="rchip ${sFilt===k?'on':''}" data-sf="${k}">${v}</button>`).join('')}</div>`:recentHtml();
-    m.innerHTML=`${filt}<h2>${title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':'Nessun risultato.'}</div>`);
+    m.innerHTML=`${filt}${!query?'<div id="revLatest"></div>':''}<h2>${title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':'Nessun risultato.'}</div>`);
+    loadRevStrip();
 }
 
 // ---------- I miei ----------
@@ -1214,7 +1225,7 @@ function drawMine(){
   const sec=(h,list,empty,f,key)=>{LIBSEC[key]={h,list,f};return `<div class="sech"><h2>${h} <span class="small">· ${list.length}</span></h2>${list.length>4?`<button class="linkbtn" data-libsec="${key}">Vedi tutte ›</button>`:''}</div>`+(list.length?`<div class="grid">${list.slice(0,4).map(f).join('')}</div>${list.length>4?`<button class="btn ghost more4" data-libsec="${key}">Vedi tutte (${list.length})</button>`:''}`:`<div class="msg">${empty}</div>`)};
   const follow=all.filter(e=>e.kind==='tv'&&Object.keys(e.eps||{}).length&&!nextEpId(e)).sort((a,b)=>lastAct(b)-lastAct(a)).slice(0,40);
   const now=going.map(e=>({e,n:nextEpId(e)})).filter(x=>x.n);
-  $('#main').innerHTML=`${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Scegli serie, anime e film in un colpo solo</span></span><span>›</span></button><div id="tonight"></div><h2>Da guardare ora</h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
+  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Scegli serie, anime e film in un colpo solo</span></span><span>›</span></button><div id="tonight"></div><div id="newEps"></div><h2>Da guardare ora</h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
      <button class="tx" data-k="tv" data-id="${e.id}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}</div></button>
      <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>${now.length>4?`<button class="btn ghost more4" data-expand="now">Mostra tutti (${now.length})</button>`:''}`:'<div class="msg">Quando segui una serie, qui trovi il prossimo episodio da guardare e lo segni con un tocco.</div>'}
   <h2 style="margin-top:26px">In arrivo</h2><div class="small" style="margin:-6px 0 10px">I prossimi episodi delle serie in cui sei in pari</div><div id="cal" class="cal">${follow.length?'<div class="small">Cerco i prossimi episodi…</div>':'<div class="msg">Quando sei in pari con una serie (hai visto tutti gli episodi usciti), qui vedi quando esce il prossimo.</div>'}</div>`+sec('Stai guardando',going,'Apri una serie da Scopri e spunta gli episodi che hai visto.',t,'going')
@@ -1222,7 +1233,7 @@ function drawMine(){
    +sec('Da vedere',want,'Nessun titolo salvato. Nella scheda di una serie o di un film premi “Da vedere”.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},'Da vedere'),'want')
    +sec('Film visti',films,'Nessun film segnato come visto.',t,'films')+libMangaHtml()
    +`<h2 style="margin-top:26px">Le tue liste</h2>${listsHtml()}<button class="libcard" id="openImport" style="margin-top:22px"><span class="lci">📥</span><span><b>Importa da altre app</b><span class="small">TV Time, Letterboxd, Trakt, IMDb o un elenco di titoli</span></span><span class="lca">›</span></button></div>`;
-  if(follow.length)loadCal(follow);if(libQ)drawLibRes();if(NEWEPS)drawTonight();else loadNewEps();
+  if(follow.length)loadCal(follow);if(libQ)drawLibRes();loadNewEps();drawFloat();
 }
 
 // ---------- Quiz ----------
@@ -1506,7 +1517,7 @@ function showTutorial(){const st=tutSteps();if(!st.length){me.tut=1;me.onb2=1;pe
   if(!el.parentNode)document.body.appendChild(el)}
 function endTutorial(){me.tut=1;me.onb2=1;me.onb=1;persistLocal();const o=$('#tut');if(o)o.remove();tutStep=0}
 // ---------- cosa c'è di nuovo ----------
-const NEWS_V='6.12.0',NEWS=[['💬','Messaggi privati','Ora puoi scrivere ai tuoi amici: apri il loro profilo e tocca 💬 Scrivi, oppure dal menu (tocca il tuo avatar) → Messaggi'],['🏷️','Stanze nella Community','Filtra i post per Serie TV, Anime, Film o Manga e scegli la stanza quando pubblichi'],['🙈','Commenti senza spoiler','I commenti di un episodio restano nascosti finché non lo segni come visto'],['☰','Menu','Tocca il tuo avatar in alto a destra: giochi, Avvento, sfide, amici, statistiche e medaglie']];
+const NEWS_V='6.14.0',NEWS=[['🔍','Divano si apre su Scopri','Niente più Home: in basso trovi Scopri, Libreria e Profilo. Le tue serie e il prossimo episodio sono in Libreria'],['⭐','Voti e recensioni','Apri una serie o un film e dai il tuo voto da 1 a 10. Le ultime recensioni le trovi in Scopri e nel menu'],['💬','Community nel menu','Tocca il tuo avatar in alto a destra: lì trovi Community, Recensioni, Classifica, Messaggi e giochi']];
 function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=document.createElement('div');el.id='news';el.className='modal';
   el.innerHTML=`<div style="position:relative"><button id="newsX" aria-label="Chiudi" style="position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);font-size:18px;cursor:pointer">✕</button><div style="font-size:44px">✨</div><h2 style="margin:6px 0 12px">Novità di Divano ${NEWS_V}</h2><div class="newsl">${NEWS.map(([i,t,d])=>`<div><span>${i}</span><p><b>${t}</b><br><span class="small">${d}</span></p></div>`).join('')}</div>
    <button class="btn" id="newsOk" style="width:100%;margin-top:14px">Fantastico!</button></div>`;el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#newsX'))$('#newsOk').click()});document.body.appendChild(el)}
@@ -1683,7 +1694,7 @@ function drawProfile(){
    <div class="vetrina">${[0,1,2].map(i=>{const e=lib[me.show[i]];return e?`<button class="p it" data-k="${e.kind}" data-id="${me.show[i].split(':')[1]}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:esc(e.title)}</button>`:'<button class="p" data-addvet="1">+ Aggiungi</button>'}).join('')}</div></div></div>
   <button class="qbanner" id="openWrapped" style="border-color:var(--pink)"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo ${new Date().getFullYear()} su Divano</b><span class="small" style="display:block;color:var(--ink)">Il riepilogo del tuo anno: serie, ore, generi e personaggi. Da condividere!</span></span></button>
   ${accountHtml()}
-  ${uid()&&myProf?'<h2 style="margin-top:22px">I tuoi post</h2><div id="myPosts"></div>':''}
+  ${uid()&&myProf?'<div id="myRevs"></div><h2 style="margin-top:22px">I tuoi post</h2><div id="myPosts"></div>':''}
   <div class="card"><div class="big">
     <div class="ring" style="background:conic-gradient(var(--cyan) ${L.next?L.cur/L.next*360:360}deg,var(--line) 0)"><div>${L.l}</div></div>
     <div><div style="font:600 19px Unbounded,sans-serif">Livello ${L.l}</div><div class="small" style="color:var(--yellow);font-weight:600">${titleOf(L.l)}</div><div class="small">${leagueOf(L.l).ic} Lega ${leagueOf(L.l).n}</div>
@@ -1696,7 +1707,7 @@ function drawProfile(){
     ${favs.length?`<div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${FACE}${f.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div>`
     :'<div class="small">Quando segni un episodio, scegli il personaggio preferito: comparirà qui.</div>'}</div>
   ${TMDB_NOTE}`;
-  if(uid()&&myProf)loadWall('#myPosts',uid());
+  if(uid()&&myProf){loadWall('#myPosts',uid());loadProfRevs(uid(),'myRevs')}
   fillCounts($('#main'));fillFriendRows($('#main'));showUserCount('#ucAuth');
 }
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -1761,17 +1772,19 @@ async function openDetail(kind,id){track('detail');if(kind==='manga')return open
     <div class="hero"><div class="p">${x.poster?`<img src="${pimg(x.poster)}" alt="">`:''}</div>
       <div><span class="tag ${x.cat}" style="position:static">${label[x.cat]}</span><h3>${esc(x.title)}</h3>
       <div class="small">${esc(x.year)}${meta?' · '+meta:''}</div>${kind==='tv'?`<div id="showProg" data-tot="${d.number_of_episodes||0}">${progHtml(d.number_of_episodes||0)}</div>`:''}
-      <div class="small">${(d.genres||[]).map(g=>esc(g.name)).join(', ')}</div>
+      <div class="small">${(d.genres||[]).map(g=>esc(g.name)).join(', ')}</div><div id="revAvg"></div>
       <div class="row">${kind==='tv'?`<button class="btn" id="allShow">Ho visto tutta la serie</button>`:''}<button class="btn ghost" id="want">${e&&e.want?'In “Da vedere” ✓':'+ Da vedere'}</button>
       ${kind==='movie'?`<button class="btn ${e&&e.seen?'done':''}" id="film">${e&&e.seen?'Visto ✓':'Visto (+'+XP_FILM+' XP)'}</button>`:''}
       <button class="btn ghost" id="toList">+ Lista</button><span id="trl"></span></div></div></div>
     <div class="body">${kind==='tv'?'<div id="nextBar"></div>':''}<div class="ct">Dove guardarlo in Italia</div><div id="prov" style="margin-bottom:16px"><div class="small">Carico…</div></div>
     <div id="listBox"></div><p>${esc(d.overview||'Trama non disponibile in italiano.')}</p>
+    <div id="revBox"></div>
     <div class="ct">Cast</div><div class="chips" id="castRow"><div class="small">Carico…</div></div>
     ${kind==='movie'?`<div id="filmNotes"></div>`:''}
     ${kind==='tv'?(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>`<div class="season" data-s="${s.season_number}" data-n="${s.episode_count}">
       <button class="sh"><span>${esc(s.name)}</span><span class="cnt">${seenIn(k,s.season_number)} / ${s.episode_count}</span></button><div class="eps" hidden></div></div>`).join(''):''}</div>`;
     if(kind==='movie'&&e&&e.seen)drawFilmNotes();
+    loadReviews(kind,id);
     getCast().then(l=>{const el=$('#castRow');if(el)el.innerHTML=l.length?l.map(c=>`<button class="chip" data-person="${c.id}">${c.p?`<img loading="lazy" src="${FACE}${c.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(c.a)}</b><span>${esc(c.c)}</span></div></button>`).join(''):'<div class="small">Cast non disponibile.</div>'});
     loadTrailer(kind,id);loadProviders(kind,id);drawNextBar();
   }catch(err){sh.innerHTML=`<button class="back" id="close">← Indietro</button><div class="body"><div class="msg">${errMsg(err)}</div></div>`}
@@ -2129,7 +2142,8 @@ async function openUser(id){const ps=$('#pSheet');ps.classList.add('open');ps.sc
      ${!uid()?`<button class="btn" data-joinapp="1" style="width:100%;margin-top:12px">Iscriviti gratis e aggiungi ${esc(p.username||'')} agli amici</button>`:''}<div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${uid()&&myProf&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${p.id}">💬 Scrivi</button>`:''}${uid()&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-gift="${p.id}" data-gname="${esc(p.username||'')}">🎁 Regalo</button>`:''}${p.id!==uid()?userMore(p):''}</div>
      <div class="frbox" data-frow="${p.id}" data-fname="${esc(p.username||'')}"></div>${libCard(p)}
      ${(p.vetrina||[]).length?`<div class="ct" style="margin-top:14px">In vetrina</div><div class="vetrina">${p.vetrina.map(v=>`<div class="p">${v.p?`<img src="${pimg(v.p)}" alt="">`:esc(v.t)}</div>`).join('')}</div>`:''}</div></div>
-     <div class="card"><div class="ct">Ultimi commenti</div>${cs.length?cs.map(c=>`<div class="cm"><div style="flex:1"><div class="small">${esc(c.show_title||'')}${c.kind==='tv'?' · S'+c.season+' E'+c.episode:''} · ${ago(c.created_at)}</div><div class="cmb">${esc(c.body)}</div></div></div>`).join(''):'<div class="small">Nessun commento.</div>'}</div><h2 style="margin-top:22px">Post</h2><div id="uPosts"></div></div>`;loadWall('#uPosts',id);fillCounts(ps);fillFriendRows(ps)}
+     <div id="uRevs"></div>
+     <div class="card"><div class="ct">Ultimi commenti</div>${cs.length?cs.map(c=>`<div class="cm"><div style="flex:1"><div class="small">${esc(c.show_title||'')}${c.kind==='tv'?' · S'+c.season+' E'+c.episode:''} · ${ago(c.created_at)}</div><div class="cmb">${esc(c.body)}</div></div></div>`).join(''):'<div class="small">Nessun commento.</div>'}</div><h2 style="margin-top:22px">Post</h2><div id="uPosts"></div></div>`;loadWall('#uPosts',id);fillCounts(ps);fillFriendRows(ps);loadProfRevs(p.id,'uRevs')}
   catch(e){ps.innerHTML='<button class="back" id="pClose">← Indietro</button><div class="body"><div class="msg">Profilo non disponibile.</div></div>'}}
 
 // riquadro account nel Profilo
@@ -2196,7 +2210,7 @@ async function loadFeed(more){const el=$('#feed');if(!el)return;
     if(!$('#feed'))return;
     const pinH=feedTab==='all'&&!feedRoom&&feedPin?`<div class="pinwrap"><div class="pinlab">📌 In evidenza</div>${postHtml(feedPin)}</div>`:'';
     const fh=pinH+feedPosts.filter(p=>!(feedTab==='all'&&feedPin&&p.id===feedPin.id)).map(postHtml).join('');$('#feed').innerHTML=fh.trim()?fh+(got.length===20?'<button class="more" id="feedMore">Carica altri</button>':''):'<div class="msg">Ancora nessun post. Scrivi il primo!</div>'}
-  catch(e){el.innerHTML='<div class="msg">La Home non è raggiungibile in questo momento.<div class="small" style="margin-top:6px">'+esc(e.message||'')+'</div></div>'}}
+  catch(e){el.innerHTML='<div class="msg">La Community non è raggiungibile in questo momento.<div class="small" style="margin-top:6px">'+esc(e.message||'')+'</div></div>'}}
 async function loadWall(sel,id){const el=$(sel);if(!el)return;el.innerHTML='<div class="small">Carico i post…</div>';
   try{const got=await fetchPosts('posts?select='+PSEL+'&user_id=eq.'+id+'&order=created_at.desc&limit=30');const e2=$(sel);if(!e2)return;
     e2.innerHTML=got.length?got.map(postHtml).join(''):'<div class="msg">Nessun post ancora.</div>'}catch(e){const e2=$(sel);if(e2)e2.innerHTML='<div class="small">Post non disponibili.</div>'}}
@@ -2204,7 +2218,7 @@ function postUrl(id){return location.origin+location.pathname+'?post='+id}
 function openShare(id){const o=POSTS[id];const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;const pub=o&&o.visibility==='public';
   s.innerHTML=`<button class="back" id="lClose">← Annulla</button><div class="body"><h2 style="margin-top:16px">Condividi post</h2>${embedHtml(o)}
    ${uid()&&myProf&&pub?`<form id="shareForm" data-rp="${id}" style="margin-top:14px"><textarea id="shText" maxlength="2000" placeholder="Aggiungi un commento (facoltativo)"></textarea>
-     <div class="row"><select class="field" id="shVis" style="width:auto;flex:1"><option value="public">Pubblico</option><option value="friends">Solo amici</option></select><button class="btn" type="submit">Condividi nella Home</button></div></form>`:''}
+     <div class="row"><select class="field" id="shVis" style="width:auto;flex:1"><option value="public">Pubblico</option><option value="friends">Solo amici</option></select><button class="btn" type="submit">Condividi nella Community</button></div></form>`:''}
    ${o&&!pub?'<div class="small" style="margin-top:12px">Questo post è visibile solo agli amici di chi l’ha scritto: chi riceve il link lo vedrà solo se è suo amico.</div>':''}
    <div class="row" style="margin-top:14px"><button class="btn ghost" data-plink="${id}">Invia il link (WhatsApp, Instagram…)</button></div></div>`}
 async function sendPostLink(id){const url=postUrl(id);try{if(navigator.share){await navigator.share({title:'Un post su Divano',url});return}}catch(e){if(e&&e.name==='AbortError')return}
@@ -2558,23 +2572,22 @@ async function loadGuestHero(){const tr=$('#ghTrack');if(!tr)return;
   try{if(!ghCache){const r=await api('/trending/all/week');ghCache=(r.results||[]).filter(x=>x.poster_path&&(x.media_type==='tv'||x.media_type==='movie')).slice(0,14)}
     const tl=ghCache.map(x=>`<button class="gh-p" data-k="${x.media_type}" data-id="${x.id}"><img loading="eager" src="${IMG}${x.poster_path}" alt="${esc(x.title||x.name||'')}"></button>`).join('');
     const el=$('#ghTrack');if(el&&tl)el.innerHTML=tl+tl}catch(e){}}
+function startView(){return 'explore'}
 async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[today()];const qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5;
   let inc=0;if(uid()){try{inc=(await myFriends(true)).inc.length}catch(e){}}
   if(view!=='home')return;
   const cont=contHtml();
-  m.innerHTML=`${guestHeroHtml()}${pushAskHtml()}${cont}
-   <div id="newEps"></div>
-   <div class="hh" style="margin:18px 0 10px">💬 Community</div>
+  m.innerHTML=`<h2 style="margin:4px 0 12px">💬 Community</h2>
    ${uid()&&myProf?`<button class="composer" id="openComposer">${avatarHtml(me.avatar,me.frame,'sm')}<span>A cosa stai pensando, ${esc(myProf.username)}?</span></button>`
      :`<div class="msg" style="margin-bottom:14px">Per pubblicare e aggiungere amici <button class="linkbtn" data-dauth="up">registrati gratis</button>.</div>`}
    <div class="tabs" style="margin:6px 0 14px"><button data-feed="all" class="${feedTab==='all'?'on':''}">Tutti</button><button data-feed="friends" class="${feedTab==='friends'?'on':''}">Amici</button></div>
    <div class="rooms"><button data-room="" class="${feedRoom?'':'on'}">🌐 Tutti gli argomenti</button>${ROOMS.map(([k,i,l])=>`<button data-room="${k}" class="${feedRoom===k?'on':''}">${i} ${l}</button>`).join('')}</div>
    <div id="feed"><div class="msg">Carico i post…</div></div>
    <div class="foot"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="termini.html" target="_blank" rel="noopener">Termini</a></div>`;if(!uid())loadGuestHero();
-  loadFeed();loadNewEps();drDot();drawFloat()}
+  loadFeed();drDot();drawFloat()}
 // ---------- bolle a destra: albero dell'Avvento e giochi di oggi (spariscono quando hai finito) ----------
 function drawFloat(){let f=$('#floatB');if(!f){f=document.createElement('div');f.id='floatB';document.body.appendChild(f)}
-  if(view!=='home'||$('#welcome')){f.innerHTML='';return}
+  if((view!=='mine'&&view!=='explore')||$('#welcome')){f.innerHTML='';return}
   let adv=false;try{const a=advNow();adv=a.phase==='on'&&!advOpened()[a.d]&&today().slice(0,4)===ADV_Y}catch(e){}
   const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
   f.innerHTML=(adv?`<button class="fbub" id="openAdv" aria-label="Calendario dell'Avvento: apri la casella di oggi">🎄<i></i></button>`:'')+(!qd||!sdd?`<button class="fbub" id="fGames" aria-label="Giochi di oggi">🎮<i></i></button>`:'')}
@@ -2586,6 +2599,68 @@ function openFGames(){const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=n
    <button class="hchip" data-game="hl"><span class="hci">⬆️</span><b>Più o meno</b><span class="small">record ${(me.hl||{}).best||0}</span></button></div>
    <button class="btn ghost" id="fgNo" style="width:100%;margin-top:12px">Chiudi</button></div>`;
   el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#fgNo')||ev.target.closest('[data-go],[data-game]'))setTimeout(()=>el.remove(),0)});document.body.appendChild(el)}
+// ---------- voti e recensioni ----------
+let REV={kind:'',id:0,mine:null,pick:0,list:[],P:{}};
+const rcol=r=>r>=8?'#39ff88':r>=6?'var(--yellow)':r>=4?'#ff9f43':'var(--pink)';
+async function loadReviews(kind,id){REV={kind,id:+id,mine:null,pick:0,list:[],P:{}};const box=$('#revBox');if(!box)return;
+  box.innerHTML='<div class="card revc"><div class="ct">⭐ Voti e recensioni</div><div class="small">Carico…</div></div>';
+  try{const[avg,list]=await Promise.all([sb('rpc/title_rating',{method:'POST',body:{p_kind:kind,p_id:+id}}),sb(`reviews?kind=eq.${kind}&title_id=eq.${id}&select=id,user_id,rating,body,spoiler,updated_at&order=updated_at.desc&limit=40`)]);
+    if(REV.kind!==kind||REV.id!==+id)return;
+    const a=avg&&avg[0]||{};const av=$('#revAvg');if(av)av.innerHTML=+a.n?`<span class="revavg" style="--c:${rcol(+a.avg)}">⭐ <b>${String(a.avg).replace('.',',')}</b> voto di Divano <span class="small">· ${a.n} ${+a.n===1?'voto':'voti'}</span></span>`:'';
+    const L=list.filter(r=>!BLK.has(r.user_id));REV.mine=uid()?L.find(r=>r.user_id===uid())||null:null;REV.pick=REV.mine?REV.mine.rating:0;
+    const ids=[...new Set(L.map(r=>r.user_id))];if(ids.length){const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}
+    REV.list=L.filter(r=>r.user_id!==uid()).sort((x,y)=>(STAFF.has(y.user_id)-STAFF.has(x.user_id))||((y.body?1:0)-(x.body?1:0))||(new Date(y.updated_at)-new Date(x.updated_at)));
+    drawReviews(a)}
+  catch(e){box.innerHTML='<div class="card revc"><div class="ct">⭐ Voti e recensioni</div><div class="small">Le recensioni si attivano dopo aver lanciato il file SQL 21 su Supabase.</div></div>'}}
+function revItem(r,mine){const p=REV.P[r.user_id]||(mine?{...myProf,avatar:me.avatar,frame:me.frame}:{});
+  return `<div class="revi"><div class="row" style="margin:0;gap:10px;flex-wrap:nowrap;align-items:center"><button class="like" data-user="${r.user_id}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${mine?'La tua recensione':uname({...p,_uid:r.user_id})}</b><div class="small">${ago(r.updated_at)}</div></div><span class="revn" style="--c:${rcol(r.rating)}">${r.rating}<small>/10</small></span></div>
+   ${r.body?(r.spoiler&&!mine?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(r.body)}</div>`:`<div class="revb">${esc(r.body)}</div>`):''}
+   ${!mine&&isAdm?`<button class="linkbtn" data-revdel="${r.id}" style="color:var(--pink)">Elimina (admin)</button>`:''}</div>`}
+function drawReviews(a){const box=$('#revBox');if(!box)return;const m=REV.mine,ed=!m||REV.edit;
+  const form=!uid()||!myProf?`<div class="small" style="margin-bottom:8px">Dai il tuo voto da 1 a 10 e scrivi cosa ne pensi.</div><button class="btn" data-dauth="up">Registrati per votare</button>`
+   :ed?`<div class="small" style="margin-bottom:8px">${m?'Modifica il tuo voto':'Il tuo voto'}</div><div class="revpick">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rv="${n}" class="${REV.pick===n?'on':''}" style="--c:${rcol(n)}">${n}</button>`).join('')}</div>
+     <textarea id="revTx" maxlength="1500" rows="3" placeholder="Cosa ne pensi? (facoltativo)">${esc(m?m.body:'')}</textarea>
+     <label class="small revchk"><input type="checkbox" id="revSp" ${m&&m.spoiler?'checked':''}> Contiene spoiler</label>
+     <div class="row" style="margin:8px 0 0"><button class="btn" id="revSave">${m?'Salva':'Pubblica'}</button>${m?'<button class="btn ghost" id="revCancel">Annulla</button>':''}</div>`
+   :revItem(m,true)+`<div class="row" style="margin:10px 0 0"><button class="btn gold" id="revShare">📤 Condividi il mio voto</button><button class="btn ghost" id="revEdit">Modifica</button><button class="linkbtn" id="revDel" style="color:var(--pink)">Elimina</button></div>`;
+  box.innerHTML=`<div class="card revc"><div class="ct">⭐ Voti e recensioni</div>${form}
+   ${REV.list.length?`<div class="ct" style="margin:18px 0 6px;font-size:15px">Cosa ne pensano gli altri</div>`+REV.list.slice(0,20).map(r=>revItem(r,false)).join(''):`<div class="small" style="margin-top:14px">${m?'Sei il primo a votare questo titolo 🎉':'Nessuno ha ancora votato: inizia tu!'}</div>`}</div>`}
+let REVL=null,REVL_T=0;
+async function latestRevs(q='',limit=30){const r=await sb(`reviews?select=id,user_id,kind,title_id,title,poster,rating,body,spoiler,updated_at${q}&order=updated_at.desc&limit=${limit}`);
+  const L=r.filter(x=>!BLK.has(x.user_id));const ids=[...new Set(L.map(x=>x.user_id))].filter(i=>!REV.P[i]);
+  if(ids.length){const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}return L}
+const revCard=x=>`<button class="it revcard" data-k="${x.kind}" data-id="${x.title_id}"><span class="rcp">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}<span class="revn rcn" style="--c:${rcol(x.rating)}">${x.rating}</span></span><b>${esc(x.title)}</b><span class="small">${esc((REV.P[x.user_id]||{}).username||'utente')}${STAFF.has(x.user_id)?' ✔':''}</span></button>`;
+const revRow=x=>`<div class="revi revrow"><button class="it rrp" data-k="${x.kind}" data-id="${x.title_id}">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}</button><div style="flex:1;min-width:0"><div class="row" style="margin:0;justify-content:space-between;flex-wrap:nowrap;gap:8px"><b class="it" data-k="${x.kind}" data-id="${x.title_id}" style="cursor:pointer">${esc(x.title)}</b><span class="revn" style="--c:${rcol(x.rating)}">${x.rating}<small>/10</small></span></div>
+  <div class="small">${uname({...(REV.P[x.user_id]||{}),_uid:x.user_id})} · ${ago(x.updated_at)}</div>${x.body?(x.spoiler?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(x.body)}</div>`:`<div class="revb">${esc(x.body.length>280?x.body.slice(0,280)+'…':x.body)}</div>`):''}</div></div>`;
+async function loadRevStrip(){const el=$('#revLatest');if(!el)return;
+  try{if(!REVL||Date.now()-REVL_T>5*6e4){REVL=await latestRevs('',12);REVL_T=Date.now()}const el2=$('#revLatest');if(!el2)return;
+    el2.innerHTML=REVL.length?`<div class="sech"><h2>⭐ Ultime recensioni</h2><button class="linkbtn" data-dr="revs">Vedi tutte ›</button></div><div class="revstrip">${REVL.map(revCard).join('')}</div>`:''}catch(e){el.innerHTML=''}}
+async function openRevs(){sheetKind='revs';sheet('⭐ Recensioni','<div class="small" style="margin-bottom:6px">Gli ultimi voti della community. Per votare apri una serie o un film.</div><div id="revAll"><div class="small">Carico…</div></div>');
+  try{const L=await latestRevs('',40);const el=$('#revAll');if(el)el.innerHTML=L.length?L.map(revRow).join(''):'<div class="msg">Ancora nessuna recensione: apri una serie che hai visto e dai il primo voto ⭐</div>'}
+  catch(e){const el=$('#revAll');if(el)el.innerHTML='<div class="small">Le recensioni si attivano dopo aver lanciato il file SQL 21 su Supabase.</div>'}}
+async function loadProfRevs(userId,elId){const el=$('#'+elId);if(!el)return;
+  try{const L=await latestRevs('&user_id=eq.'+userId,20);const e2=$('#'+elId);if(!e2)return;
+    e2.innerHTML=L.length?`<div class="card"><div class="ct">⭐ ${userId===uid()?'Le mie recensioni':'Recensioni'} <span class="small">· ${L.length}</span></div><div class="revstrip">${L.map(revCard).join('')}</div></div>`:''}catch(e){el.innerHTML=''}}
+async function saveReview(){if(!REV.pick){toast('Scegli un voto da 1 a 10');return}const b=$('#revSave');b.disabled=true;
+  const body=($('#revTx').value||'').trim(),sp=$('#revSp').checked;
+  try{if(REV.mine)await sb(`reviews?id=eq.${REV.mine.id}`,{method:'PATCH',body:{rating:REV.pick,body,spoiler:sp},prefer:'return=minimal'});
+    else{await sb('reviews',{method:'POST',body:{user_id:uid(),kind:REV.kind,title_id:REV.id,title:(cur&&cur.title||'').slice(0,200),poster:cur&&cur.poster||null,rating:REV.pick,body,spoiler:sp},prefer:'return=minimal'});track('review')}
+    REV.edit=false;toast(REV.mine?'Recensione aggiornata':'⭐ Voto pubblicato!');loadReviews(REV.kind,REV.id)}
+  catch(e){b.disabled=false;const m=String(e&&e.message||'');if(m==='bad'||m==='banned')return;toast(/troppe/.test(m)?'⏳ Aspetta qualche minuto':'Non salvato, riprova')}}
+async function shareReview(){const m=REV.mine;if(!m)return;track('share');const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2a0f3d');bg.addColorStop(1,'#0b0912');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const img=await new Promise(r=>{if(!cur||!cur.poster)return r(null);const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src='https://image.tmdb.org/t/p/w500'+cur.poster});
+  if(img){g.save();g.shadowColor='rgba(255,46,151,.7)';g.shadowBlur=60;const pw=460,ph=690,px=(W-pw)/2,py=110;g.beginPath();g.roundRect(px,py,pw,ph,28);g.clip();g.drawImage(img,px,py,pw,ph);g.restore()}
+  g.textAlign='center';g.fillStyle='#fff';g.font='700 58px Outfit, Poppins, sans-serif';const t=(cur&&cur.title||'').slice(0,34);g.fillText(t,W/2,img?880:420);
+  g.font='600 44px Outfit, sans-serif';g.fillStyle='#cfc7e0';g.fillText('Il mio voto',W/2,img?960:520);
+  const col=m.rating>=8?'#39ff88':m.rating>=6?'#ffd23f':m.rating>=4?'#ff9f43':'#ff2e97';g.shadowColor=col;g.shadowBlur=40;g.fillStyle=col;g.font='800 170px Outfit, sans-serif';g.fillText(m.rating+'/10',W/2,img?1130:720);g.shadowBlur=0;
+  g.fillStyle='#ff2e97';g.beginPath();g.roundRect(W/2-230,H-150,460,96,48);g.fill();g.fillStyle='#fff';g.font='700 50px Outfit, sans-serif';g.fillText('divano.app',W/2,H-86);
+  let blob;try{blob=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){blob=null}
+  const txt=`Il mio voto a ${cur.title}: ${m.rating}/10 ⭐\nE tu? Vota anche tu su Divano 🛋️`,url=gameUrl('rev');
+  try{if(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'voto.png',{type:'image/png'})]})){await navigator.share({files:[new File([blob],'divano-voto.png',{type:'image/png'})],text:txt+'\n'+url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=blob?URL.createObjectURL(blob):c.toDataURL();const el=document.createElement('div');el.className='modal';
+  el.innerHTML=`<div><div class="ct">📤 Il tuo voto</div><img src="${u}" alt="" style="width:100%;border-radius:14px;margin:8px 0"><div class="small" style="margin-bottom:10px">Tieni premuto sull'immagine per salvarla e pubblicala nelle storie.</div><a class="btn" download="divano-voto.png" href="${u}" style="text-decoration:none;display:block;text-align:center">⬇️ Scarica</a><button class="btn ghost" style="width:100%;margin-top:8px" data-x="1">Chiudi</button></div>`;
+  el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('[data-x]'))el.remove()});document.body.appendChild(el)}
 // ---------- messaggi privati (solo tra amici) ----------
 let MSGN=0,chatWith=null,chatT=null,chatLast='';
 async function checkMsgs(){if(!uid()||!myProf){MSGN=0;return}const was=MSGN;try{const r=await sb('rpc/my_chats',{method:'POST',body:{}});MSGN=r.reduce((a,c)=>a+Number(c.unread||0),0)}catch(e){MSGN=0}if(was!==MSGN)drawHud()}
@@ -2630,6 +2705,7 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
    ${uid()&&myProf?`<button class="drow dme" data-dme="1">${avatarHtml(me.avatar,me.frame,'sm')}<span style="flex:1;min-width:0;text-align:left"><b>${esc(myProf.username)}</b><span class="small" style="display:block">Livello ${t.L.l} · vai al profilo</span></span><span class="dch">›</span></button>`
      :`<div class="dauth"><div class="small" style="margin-bottom:10px">Salva i tuoi progressi, aggiungi amici e scrivi nella Community.</div><div class="row" style="margin:0;gap:8px"><button class="btn" data-dauth="up" style="flex:1">Registrati</button><button class="btn ghost" data-dauth="in" style="flex:1">Accedi</button></div></div>`}
    ${ins?'<div class="dsec">📲 App</div>'+ins:''}
+   <div class="dlist" style="margin-top:12px">${row('data-go="home"','💬','Community','Post, stanze e discussioni')}${row('data-dr="revs"','⭐','Recensioni','Gli ultimi voti della community')}</div>
    <div class="dsec">🎮 Giochi di oggi</div><div class="hchips">
     <button class="hchip ${qDone?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qDone?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
     <button class="hchip ${sd&&sd.done?'done':'hot'}" data-game="sdle"><span class="hci">🟩</span><b>Seriedle</b><span class="small">${sd&&sd.done?(sd.won?'Fatto ✓':'Domani'):'#'+sdleNum()}</span></button>
@@ -2637,7 +2713,8 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
    ${advHome()}
    <div class="dsec">🎯 Sfide</div>${challengesHtml()}
    <div class="dsec">Tu e gli amici</div><div class="dlist">
-    ${uid()&&myProf?row('data-chats="1"','💬','Messaggi'+(MSGN?` <span class="chb">${MSGN}</span>`:''),'Scrivi ai tuoi amici'):''}
+    ${row('data-go="top"','🏆','Classifica','I giocatori con più punti')}
+    ${uid()&&myProf?row('data-chats="1"','✉️','Messaggi'+(MSGN?` <span class="chb">${MSGN}</span>`:''),'Scrivi ai tuoi amici'):''}
     ${row('id="openFriends"','👥','Amici','Cerca amici e richieste')}
     ${uid()&&myProf?row('data-dr="frw"','🏆','Classifica e attività amici','Chi ha guardato di più questa settimana'):''}
     ${row('data-invite="1"','💌','Invita amici',uid()?'100 monete e un oggetto esclusivo a testa':'Manda il link di Divano')}
@@ -2654,6 +2731,7 @@ function closeDrawer(nav){const d=$('#drawer');if(!d||!d.classList.contains('ope
 function openDrSheet(k){const t=totals();
   if(k==='stats')sheet('📊 Le mie statistiche',statsHtml(t)+catLvHtml(t)+`<div class="card"><div class="ct">Dove hai guadagnato punti</div>${[['Serie TV',t.serie,'var(--cyan)'],['Anime',t.anime,'var(--pink)'],['Film',t.film,'var(--yellow)']].map(([n,c,col])=>`<div class="row" style="justify-content:space-between;margin:12px 0 0"><span>${n}</span><span class="small">${c} XP</span></div><div class="bar"><i style="width:${Math.round(c/Math.max(t.serie,t.anime,t.film,1)*100)}%;background:${col}"></i></div>`).join('')}</div>`);
   else if(k==='med')sheet('🏅 Medaglie',medalsHtml(t));
+  else if(k==='revs'){openRevs()}
   else if(k==='frw'){sheet('🏆 Amici',`<div id="wkBox"><div class="small">Carico…</div></div><div id="actBox"></div>`);loadWeekRank();loadActivity();setTimeout(()=>{const w=$('#wkBox'),a=$('#actBox');if(w&&a&&!w.textContent.trim()&&!a.textContent.trim())w.innerHTML='<div class="msg">Aggiungi qualche amico per vedere la classifica della settimana e cosa stanno guardando.</div>'},2500)}
   else if(k==='streak')sheet('🔥 Giorni di fila',streakHtml(t)||'<div class="msg">Segna un episodio o fai il quiz per iniziare.</div>')}
 function openComposer(){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
@@ -2885,6 +2963,14 @@ document.addEventListener('click',async ev=>{
   if(t.closest('#drawer [data-claim]'))setTimeout(()=>{if($('#drawer.open'))drawDrawer();drDot()},60);
   if(t.closest('#fGames')){openFGames();return}
   if(t.closest('[data-chats]')){openChats();return}
+  const rv=t.closest('[data-rv]');if(rv){REV.pick=+rv.dataset.rv;$$('[data-rv]').forEach(b=>b.classList.toggle('on',b===rv));return}
+  if(t.id==='revSave'){saveReview();return}
+  if(t.id==='revEdit'){REV.edit=true;REV.pick=REV.mine.rating;drawReviews();return}
+  if(t.id==='revCancel'){REV.edit=false;drawReviews();return}
+  if(t.id==='revShare'){shareReview();return}
+  if(t.id==='revDel'){if(confirm('Eliminare il tuo voto e la recensione?'))sb('reviews?id=eq.'+REV.mine.id,{method:'DELETE'}).then(()=>{toast('Recensione eliminata');loadReviews(REV.kind,REV.id)}).catch(()=>toast('Non riesco'));return}
+  const rvd=t.closest('[data-revdel]');if(rvd){if(confirm('Eliminare questa recensione?'))sb('reviews?id=eq.'+rvd.dataset.revdel,{method:'DELETE'}).then(()=>{toast('Eliminata');loadReviews(REV.kind,REV.id)}).catch(()=>toast('Non riesco'));return}
+  const rsp=t.closest('[data-revsp]');if(rsp){rsp.nextElementSibling.hidden=false;rsp.remove();return}
   const cht=t.closest('[data-chat]');if(cht){openChat(cht.dataset.chat);return}
   if(t.closest('[data-dset]')){openSettings();return}
   if(t.id==='cpMail'){(navigator.clipboard?navigator.clipboard.writeText(CONTACT):Promise.reject()).then(()=>toast('Indirizzo copiato: '+CONTACT)).catch(()=>toast(CONTACT));return}
@@ -2999,7 +3085,7 @@ document.addEventListener('click',async ev=>{
   if(t.id==='tutInst'){if(instEv){instEv.prompt();instEv.userChoice.then(r=>{instEv=null;if(r.outcome==='accepted')endTutorial();else showTutorial()})}return}
   if(t.id==='newsOk'){me.news=NEWS_V;persistLocal();const n=$('#news');if(n)n.remove();if(!me.tut&&!isStandalone()){me.onb2=1;setTimeout(showTutorial,300)}return}
   if(t.closest('#openAdv')){openAdv();return}
-  if(t.closest('#goHome')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));for(const id of['#advRv','#lvM','#chlM','#giftM'])$(id)?.remove();if(view==='home')window.scrollTo({top:0,behavior:'smooth'});else go('home');return}
+  if(t.closest('#goHome')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));for(const id of['#advRv','#lvM','#chlM','#giftM'])$(id)?.remove();{const sv=startView();if(view===sv)window.scrollTo({top:0,behavior:'smooth'});else go(sv)}return}
   const pwe=t.closest('[data-pweye]');if(pwe){const i=pwe.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';pwe.textContent=show?'🙈':'👁️';pwe.setAttribute('aria-label',show?'Nascondi password':'Mostra password');i.focus();return}
   if(t.id==='chPw'){openChangePw();return}
   if(t.id==='chPwNo'){$('#moreModal')?.remove();return}
@@ -3121,7 +3207,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
   if(ev.target.id==='forgotForm'){const st=$('#fgSt'),m=$('#fgMail').value.trim();if(!m){st.textContent='Scrivi la tua email.';return}st.textContent='Invio…';try{await sendRecovery(m);st.textContent='Fatto! Se l\'email è registrata, riceverai un link per scegliere una nuova password (controlla anche lo spam).'}catch(e){st.textContent='Non riesco a inviare l\'email, riprova tra qualche minuto.'}return}
   if(ev.target.id==='shareForm'){const b=ev.target.querySelector('[type=submit]');b.disabled=true;
     try{await sb('posts',{method:'POST',body:{user_id:uid(),body:$('#shText').value.trim()||null,tag:{rp:+ev.target.dataset.rp},visibility:$('#shVis').value},prefer:'return=minimal'});
-      $('#lSheet').classList.remove('open');toast('Post condiviso nella Home');if(view==='home')drawHome();else if(view==='profile')drawProfile()}catch(e){toast('Non riesco a condividere, riprova');b.disabled=false}return}
+      $('#lSheet').classList.remove('open');toast('Post condiviso nella Community');if(view==='home')drawHome();else if(view==='profile')drawProfile()}catch(e){toast('Non riesco a condividere, riprova');b.disabled=false}return}
   if(ev.target.id==='msgForm'){ev.preventDefault();sendMsg();return}
   if(ev.target.id==='postForm'){const body=$('#pText').value.trim(),st=$('#pSt');if(!body&&!draft.img){st.textContent='Scrivi qualcosa o aggiungi una foto.';return}
     const b=ev.target.querySelector('[type=submit]');b.disabled=true;st.textContent='Pubblico…';
@@ -3188,7 +3274,7 @@ function show(){$('#exploreBar').style.display=view==='explore'?'':'none';window
  document.addEventListener('focusout',e=>{if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||''))setTimeout(()=>{if(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))window.scrollTo(window.scrollX,window.scrollY)},80)});
  addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
 applyTheme();drawHud();
-go('home');
+go(startView());
 try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf&&/^\d+$/.test(sf)){save('divano_sfida',sf);history.replaceState(null,'',location.pathname)}const rf=sp.get('ref');if(rf&&/^[0-9a-f-]{36}$/i.test(rf))localStorage.divano_ref=rf;if(sp.has('v')||sp.has('check')||rf)history.replaceState(null,'',location.pathname)}catch(e){}
 var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(un&&/^[A-Za-z0-9_.]{3,20}$/.test(un)){VIAPROF=un;window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);
   setTimeout(async()=>{try{const r=await sb('profiles?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
