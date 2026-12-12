@@ -693,6 +693,13 @@ html.locked,html.locked body{overflow:hidden}
 .rcm{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}.rcm:last-of-type{border-bottom:0}
 .rcform{display:flex;gap:6px;margin-top:8px}.rcform .field{margin:0;flex:1}.rcform .btn{width:48px;padding:0}
 .nwb{color:var(--cyan);font-weight:700}
+.igbtn{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid rgba(255,46,151,.55);background:linear-gradient(135deg,rgba(255,46,151,.14),rgba(176,77,255,.12));color:var(--ink);text-decoration:none;font-size:14px;box-shadow:0 0 12px rgba(255,46,151,.18)}
+.igbtn svg{color:#ff5fb0;flex-shrink:0}.igbtn b{color:#ff8fca}.igbtn.wide{display:flex;justify-content:center;width:100%}
+.socrow{display:inline-flex;gap:8px;flex-wrap:wrap;justify-content:center}.socrow.wide{display:flex}.socrow.wide .igbtn{flex:1;justify-content:center}
+.igbtn.tt{border-color:rgba(37,244,238,.5);background:linear-gradient(135deg,rgba(37,244,238,.12),rgba(255,46,151,.10));box-shadow:0 0 12px rgba(37,244,238,.16)}.igbtn.tt svg{color:#4ff6f0}
+.igbtn.fb{border-color:rgba(80,140,255,.55);background:linear-gradient(135deg,rgba(60,120,255,.16),rgba(176,77,255,.10));box-shadow:0 0 12px rgba(60,120,255,.18)}.igbtn.fb svg{color:#6ea2ff}
+.socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
+.fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 </style>
 </head>
 <body>
@@ -726,7 +733,8 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.15.2';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.16.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
@@ -1435,7 +1443,7 @@ const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dent
   <button class="btn ghost" data-ext="1" type="button">Apri nel browser</button><div class="small" style="margin-top:6px">Se non si apre: tocca <b>•••</b> in alto a destra → <b>Apri nel browser</b>.</div></div>`:'';
 document.addEventListener('error',ev=>{const im=ev.target;if(!im||im.tagName!=='IMG'||im.dataset.r)return;im.dataset.r=1;const u=im.src;setTimeout(()=>{im.src=u+(u.includes('?')?'&':'?')+'r=1'},700)},true);
 // contatore anonimo (nessun dato personale: solo un codice casuale del dispositivo)
-const EVS=['ab_a','ab_b','share','wl_3','wl_10','wl_30','wl_60','wel_scroll','open','welcome','signup_tap','login_tap','google_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go','pick_open','pick_done','nudge_pick','adv_open','search','detail'];
+const EVS=['ab_a','ab_b','share','wl_3','wl_10','wl_30','wl_60','wel_scroll','open','welcome','signup_tap','login_tap','google_tap','fb_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go','pick_open','pick_done','nudge_pick','adv_open','search','detail'];
 const SID=(()=>{try{let v=localStorage.divano_sid;if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4);localStorage.divano_sid=v}return v}catch(e){return 'x'}})();
 const ESRC=(()=>{try{const p=new URLSearchParams(location.search);let v=(p.get('src')||p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
   if(!v&&INAPP)v=inappName().toLowerCase();if(!v&&document.referrer){try{const h=new URL(document.referrer).hostname;if(!/divano\.app$/.test(h))v=h.replace(/^www\./,'').slice(0,20)}catch(e){}}
@@ -1476,6 +1484,7 @@ function showWelcome(){track('welcome');if($('#welcome'))return;const el=documen
     <div class="ln-f"><span>✅</span><div><b>Sai sempre a che episodio sei</b><p>Un tocco e l'episodio è segnato. Ti diciamo noi qual è il prossimo.</p></div></div>
     <div class="ln-f"><span>📺</span><div><b>Scopri dove guardarlo</b><p>Netflix, Prime Video, Disney+ e le altre: lo vedi subito.</p></div></div>
     <div class="ln-f"><span>🏆</span><div><b>Livelli, medaglie e sfide</b><p>Sali di livello, vinci monete, sfida gli amici al quiz del giorno.</p></div></div>
+    <div class="ln-f"><span>📥</span><div><b>Arrivi da TV Time?</b><p>Importi tutte le tue serie in un minuto, anche da Letterboxd e Trakt.</p></div></div>
    </div>
    <div class="ln-count" id="ucWel"></div>
    <div class="ln-h3">🔥 In tendenza questa settimana</div>
@@ -1483,8 +1492,9 @@ function showWelcome(){track('welcome');if($('#welcome'))return;const el=documen
    <button class="ln-cta" data-wel="guest">Inizia gratis</button>
    ${inappHtml()}
    <div class="ln-alt">Hai già un account? <button data-wel="in">Accedi</button> · <button data-wel="up">Registrati con email</button></div>
-   <div class="ln-g">${GOOGLE&&!INAPP?'<button class="gbtn" data-wel="google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>':''}</div>
-   <div class="small" style="text-align:center;margin-top:18px"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="termini.html" target="_blank" rel="noopener">Termini</a></div></div>`;
+   <div class="ln-g">${GOOGLE&&!INAPP?'<button class="gbtn" data-wel="google" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>':''}${FACEBOOK&&!INAPP?'<button class="fbbtn" data-wel="facebook" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#1877F2" d="M13.4 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.2-1.4 1.4-1.4h1.6V5.8c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5v7.4c.9.1 2 .1 2.9 0z"/></svg>Continua con Facebook</button>':''}</div>
+   <div style="text-align:center;margin-top:20px">${socialBtns()}</div>
+   <div class="small" style="text-align:center;margin-top:14px"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="termini.html" target="_blank" rel="noopener">Termini</a></div></div>`;
   document.body.appendChild(el);showUserCount('#ucWel');
   welTimer(el);
   trendList().then(l=>{if(!l.length||!$('#welcome'))return;const img=x=>`<img src="https://image.tmdb.org/t/p/w185${x.p}" alt="" decoding="async">`;
@@ -1645,6 +1655,7 @@ function helpHtml(){const sub=encodeURIComponent('Divano – assistenza'),bd=enc
   return `<div class="card" id="helpCard"><div class="ct">💬 Assistenza</div><div class="small" style="margin-bottom:10px">Hai un problema, hai trovato un errore o hai un'idea? Scrivimi: leggo tutto io e ti rispondo.</div>
    <div class="row" style="margin:0;gap:8px;flex-wrap:wrap"><a class="btn" href="mailto:${CONTACT}?subject=${sub}&body=${bd}" style="text-decoration:none;display:inline-flex;align-items:center">✉️ Scrivimi un'email</a><button class="btn ghost" id="cpMail" type="button">📋 Copia indirizzo</button></div>
    <div class="small" style="margin-top:8px">${esc(CONTACT)}</div>
+   <div style="margin-top:10px">${socialBtns()}</div>
    <div class="ct" style="margin-top:16px;font-size:15px">Domande frequenti</div>
    ${q('Non vedo più le mie serie','Entra con lo stesso account che usavi prima (stessa email o Google): i progressi sono salvati online e tornano subito. Se usavi Divano da ospite, recuperali con il codice di backup qui sotto.')}
    ${q('Le notifiche non arrivano sul telefono','Su iPhone arrivano solo se hai messo Divano sulla schermata Home e lo apri da lì. Poi attivale qui in alto, in Notifiche sul telefono.')}
@@ -1655,7 +1666,7 @@ function openSettings(){sheetKind='settings';setTimeout(refreshSheetAdm,0);
   const prov=(((sess||{}).user||{}).app_metadata||{}).provider||'',provs=(((sess||{}).user||{}).app_metadata||{}).providers||[];
   sheet('Impostazioni',`
   ${uid()?pushCardHtml():''}
-  ${uid()?`<div class="card"><div class="ct">🔑 Account</div>${prov==='google'&&!provs.includes('email')?'<div class="small">Entri con Google: la password è quella del tuo account Google, non serve cambiarla qui.</div>':`<div class="small">Puoi cambiare la password con cui entri in Divano.</div><div class="row"><button class="btn ghost" id="chPw">Cambia password</button></div>`}</div>`:''}
+  ${uid()?`<div class="card"><div class="ct">🔑 Account</div>${(prov==='google'||prov==='facebook')&&!provs.includes('email')?`<div class="small">Entri con ${prov==='google'?'Google':'Facebook'}: la password è quella del tuo account ${prov==='google'?'Google':'Facebook'}, non serve cambiarla qui.</div>`:`<div class="small">Puoi cambiare la password con cui entri in Divano.</div><div class="row"><button class="btn ghost" id="chPw">Cambia password</button></div>`}</div>`:''}
   ${helpHtml()}
   <div class="card"><div class="ct">Backup dei progressi</div>
     <div class="small">${uid()?'Sei nella community: i progressi si salvano già online in automatico. Il codice qui sotto è una copia in più.':'Copia questo codice e tienilo da parte (per esempio in una nota). Incollandolo su un altro dispositivo ritrovi tutto.'}</div>
@@ -2049,7 +2060,13 @@ async function fillCounts(root){const els=[...(root||document).querySelectorAll(
 let USERS_N=null,USERS_T=0;
 async function userCount(){if(USERS_N&&Date.now()-USERS_T<60000)return USERS_N;try{const r=await fetch(SB_URL+'/rest/v1/profiles?select=id',{method:'HEAD',headers:{apikey:SB_KEY,Prefer:'count=exact',Range:'0-0'}});
   const m=(r.headers.get('content-range')||'').match(/\/(\d+)/);if(m){USERS_N=+m[1];USERS_T=Date.now()}}catch(e){}return USERS_N}
-async function showUserCount(sel){if(!$(sel))return;const n=await userCount();const el=$(sel);if(el&&n)el.innerHTML=`🛋️ <b>${n}</b> ${n===1?'persona':'persone'} su Divano`}
+const SOCIAL_IG='https://www.instagram.com/divano.app';
+const igBtn=(cls='')=>`<a class="igbtn ${cls}" href="${SOCIAL_IG}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Seguici su Instagram <b>@divano.app</b></span></a>`;
+// il numero di iscritti si mostra solo quando è abbastanza grande da fare buona impressione
+const SOCIAL_TT='https://www.tiktok.com/@divano.app';
+const SOCIAL_FB='https://www.facebook.com/share/1E6H54D2S3/';
+const socialBtns=(cls='')=>`<div class="socrow ${cls}"><a class="igbtn" href="${SOCIAL_IG}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="igbtn tt" href="${SOCIAL_TT}" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v3.1c-1.4.1-2.6-.3-3.9-1.1v5.9c0 3.9-3.3 6.3-6.6 5.2-3.6-1.2-4.4-6-1.4-8.3 1.1-.9 2.6-1.2 4-1v3.2c-.4-.1-.8-.2-1.2-.1-1.5.2-2.2 2.1-1.1 3.2 1 1 2.9.5 3.1-1.1V3h3.2z"/></svg><span>TikTok</span></a><a class="igbtn fb" href="${SOCIAL_FB}" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21h3.1z"/></svg><span>Facebook</span></a></div>`;
+async function showUserCount(sel){if(!$(sel))return;const n=await userCount();const el=$(sel);if(el&&n>=100)el.innerHTML=`🛋️ <b>${n}</b> persone su Divano`}
 async function loadAdmin(){if(!uid()||!isAdm)return;try{const el=$('#adminBox');if(!el)return;
   el.innerHTML='<div class="card adm"><div class="ct">📊 Statistiche (solo admin)</div><div class="small">Carico…</div></div>';
   const cnt=async q=>{const r=await fetch(SB_URL+'/rest/v1/profiles?select=id'+q,{method:'HEAD',headers:{apikey:SB_KEY,Authorization:'Bearer '+(await token()),Prefer:'count=exact',Range:'0-0'}});const m=(r.headers.get('content-range')||'').match(/\/(\d+)/);return m?+m[1]:'?'};
@@ -2103,7 +2120,7 @@ async function loadAB(days,tr=0){const el=$('#abBox');if(!el){if(tr<20&&$('#funn
   catch(e){el.innerHTML='<div class="small" style="margin-top:12px">🧪 Per la prova A/B lancia il file SQL 19 su Supabase.</div>'}}
 async function loadFunnel(days){funDays=days;const box=$('#funnelBox');if(!box)return;
   try{const r=await sb('rpc/funnel',{method:'POST',body:{p_days:days}});const by={},src={};for(const x of r){by[x.ev]=(by[x.ev]||0)+Number(x.n);if(x.ev==='open')src[x.src]=(src[x.src]||0)+Number(x.n)}
-    const L=[['open','Hanno aperto il sito'],['welcome','Hanno visto la schermata iniziale'],['inapp','Aperto dentro Instagram/TikTok'],['guest','Entrati come ospite'],['pick_open','Hanno visto "scegli cosa hai visto"'],['pick_done','Hanno aggiunto dei titoli'],['search','Hanno cercato un titolo'],['detail','Hanno aperto una scheda'],['signup_tap','Hanno toccato Registrati'],['google_tap','Hanno toccato Google'],['ext_tap','Hanno toccato Apri nel browser'],['adv_gate','Ospiti che toccano il regalo'],['adv_open','Ospiti che aprono il regalo'],['nudge_pick','Invito dopo la scelta'],['nudge_eps','Ospiti con 3 episodi'],['nudge_go','Hanno accettato di iscriversi'],['signup_ok','Iscrizioni completate']];
+    const L=[['open','Hanno aperto il sito'],['welcome','Hanno visto la schermata iniziale'],['inapp','Aperto dentro Instagram/TikTok'],['guest','Entrati come ospite'],['pick_open','Hanno visto "scegli cosa hai visto"'],['pick_done','Hanno aggiunto dei titoli'],['search','Hanno cercato un titolo'],['detail','Hanno aperto una scheda'],['signup_tap','Hanno toccato Registrati'],['google_tap','Hanno toccato Google'],['fb_tap','Hanno toccato Facebook'],['ext_tap','Hanno toccato Apri nel browser'],['adv_gate','Ospiti che toccano il regalo'],['adv_open','Ospiti che aprono il regalo'],['nudge_pick','Invito dopo la scelta'],['nudge_eps','Ospiti con 3 episodi'],['nudge_go','Hanno accettato di iscriversi'],['signup_ok','Iscrizioni completate']];
     const mx=Math.max(1,by.open||0);
     box.innerHTML=`<div class="card adm"><div class="ct">🧭 Dove si fermano (persone diverse)</div><div class="sfilt">${[1,7,30].map(d=>`<button class="rchip ${d===days?'on':''}" data-fun="${d}">${d===1?'Oggi':d+' giorni'}</button>`).join('')}</div>
      ${L.map(([k,l])=>`<div class="funrow"><span>${l}</span><b>${by[k]||0}</b><i style="width:${Math.round((by[k]||0)/mx*100)}%"></i></div>`).join('')}
@@ -2175,7 +2192,7 @@ function accountHtml(){
   return '';}
 function authCardHtml(){
   return `<div class="card" id="acct"><div class="ucount" id="ucAuth"></div><div class="ct">Entra nella community</div><div class="small">Commenti di tutti, percentuali delle reazioni, classifica e progressi salvati online.</div>
-   ${inappHtml()}${GOOGLE&&!INAPP?`<button class="gbtn" id="gLogin" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>
+   ${inappHtml()}${GOOGLE&&!INAPP?`<button class="gbtn" id="gLogin" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>Continua con Google</button>${FACEBOOK?`<button class="fbbtn" id="fLogin" type="button"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff"/><path fill="#1877F2" d="M13.4 21.9v-7.4h2.5l.4-2.9h-2.9V9.8c0-.8.2-1.4 1.4-1.4h1.6V5.8c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5v7.4c.9.1 2 .1 2.9 0z"/></svg>Continua con Facebook</button>`:""}
    <div class="small" style="text-align:center;margin:10px 0 0">oppure con email</div>`:''}
    <div class="tabs" style="margin:12px 0"><button data-auth="up" class="${authMode==='up'?'on':''}">Registrati</button><button data-auth="in" class="${authMode==='in'?'on':''}">Accedi</button></div>
    <form id="authForm">${authMode==='up'?'<input class="field" id="auUser" maxlength="20" placeholder="Nome utente (es. riccardo_82)" autocomplete="off" style="margin-bottom:8px">':''}
@@ -2754,6 +2771,7 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
     ${row('data-go="shop"','🛒','Negozio',t.coins+' monete')}
     ${row('data-go="top"','🏆','Classifica generale','I giocatori con più punti')}</div>
    <div class="dsec">⚙️ Altro</div><div class="dlist">${row('data-dset="1"','⚙️','Impostazioni','Notifiche, account, aiuto')}</div>
+   <div style="margin-top:14px"><div class="small" style="text-align:center;margin-bottom:6px">Seguici <b>@divano.app</b></div>${socialBtns('wide')}</div>
    <div class="foot" style="margin-top:18px"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="termini.html" target="_blank" rel="noopener">Termini</a></div>`}
 function openDrawer(){const d=$('#drawer');if(!d||d.classList.contains('open'))return;drawDrawer();d.classList.add('open');d.setAttribute('aria-hidden','false');$('#drawer .dpanel').scrollTop=0;try{history.pushState({dv:'drawer'},'')}catch(e){}}
 function closeDrawer(nav){const d=$('#drawer');if(!d||!d.classList.contains('open'))return;
@@ -3021,6 +3039,7 @@ document.addEventListener('click',async ev=>{
   const tb=t.closest('#tabs button');if(tb){tab=tb.dataset.t;query='';$('#sIn').value='';$('#sClr').hidden=true;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));loadList(true);return}
   if(t.id==='more'){page++;t.textContent='Carico…';loadList(false);return}
   if(t.closest('#bell')){openNotif();return}
+  if(t.closest('#fLogin')){track('fb_tap');location.href=SB_URL+'/auth/v1/authorize?provider=facebook&scopes=email&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
   if(t.closest('#gLogin')){track('google_tap');location.href=SB_URL+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
   if(t.id==='allShow'){markWholeShow(t);return}
   if(t.id==='epNext'){goNextEp();return}
@@ -3117,7 +3136,8 @@ document.addEventListener('click',async ev=>{
   const flb=t.closest('[data-flib]');if(flb){openFriendLib(flb.dataset.flib,flb.dataset.fname);return}
   const flo=t.closest('[data-flopen]');if(flo){const l=$('#lSheet')._fl[+flo.dataset.flopen];if(l)openList(l,true);return}
   if(t.closest('[data-ext]')){track('ext_tap');openExternal();return}
-  const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;track(a==='google'?'google_tap':a==='guest'?'guest':a==='in'?'login_tap':'signup_tap');if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
+  const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;track(a==='google'?'google_tap':a==='guest'?'guest':a==='in'?'login_tap':'signup_tap');if(a==='facebook'){track('fb_tap');location.href=SB_URL+'/auth/v1/authorize?provider=facebook&scopes=email&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
+if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
     if(a==='guest'){me.guest=1;me.tut=1;persistLocal();closeWelcome();setTimeout(()=>openSeenPicker(guestAfterPick),400);return}
     closeWelcome();openAuth(a==='in'?'in':'up');return}
   const tutb=t.closest('[data-tut]');if(tutb){if(tutb.dataset.tut==='next'){tutStep++;showTutorial()}else endTutorial();return}
