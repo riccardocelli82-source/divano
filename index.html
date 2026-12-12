@@ -1930,6 +1930,16 @@ async function createProfile(username){
   catch(e){if(e.code==='23505')throw new Error('Questo nome utente è già preso: scegline un altro.');if(e.code==='23514')throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');throw e}
   await cloudLoad();if(!isStandalone())setTimeout(showInstallModal,1500);
   if(Object.values(lib).filter(e=>e.kind!=='manga').length<3)setTimeout(()=>{if(!$('#lSheet').classList.contains('open'))openSeenPicker()},1200)}
+// uscita: salva online, poi svuota la copia su questo dispositivo (così non si mescola con altri account)
+async function doLogout(){if(doLogout.busy)return;doLogout.busy=true;
+  try{if(myProf){clearTimeout(syncT);let ok=true;try{await sb('progress?on_conflict=user_id',{method:'POST',body:{user_id:uid(),data:{lib,me},updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'})}catch(e){ok=false}
+      if(!ok){toast('Non riesco a salvare online: controlla la connessione e riprova.');return}}
+    signOut();isAdm=false;BLK=new Set();nUnread=0;
+    const keep={};['onb','tut','news','instNo','guest','qp'].forEach(k=>{if(me[k]!==undefined)keep[k]=me[k]});
+    lib={};me=Object.assign(freshMe(),keep,{guest:1});persistLocal();applyTheme();lastLevel=totals().L.l;lastMedals=new Set(totals().medals);lastCL=catLvs(totals());
+    $$('.sheet.open').forEach(x=>x.classList.remove('open'));closeDrawer();drawHud();go('profile');drawProfile();
+    toast('Sei uscito. I tuoi progressi sono salvati: li ritrovi quando rientri.')}
+  finally{doLogout.busy=false}}
 function signOut(){try{fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(sess&&sess.access_token)}})}catch(e){}setSess(null);myProf=null}
 const authErr=m=>({'Invalid login credentials':'Email o password sbagliate.','User already registered':'Esiste già un account con questa email: usa Accedi.','Password should be at least 6 characters.':'La password deve avere almeno 6 caratteri.','Email not confirmed':'Email non ancora confermata: controlla la posta.'}[m]||m);
 
@@ -3087,7 +3097,7 @@ document.addEventListener('click',async ev=>{
   const us2=t.closest('[data-user]');if(us2){openUser(us2.dataset.user);return}
   const tp=t.closest('[data-top]');if(tp){topTab=tp.dataset.top;topLg=null;drawTop();return}
   const au=t.closest('[data-auth]');if(au){openAuth(au.dataset.auth);return}
-  if(t.id==='logout'){signOut();isAdm=false;BLK=new Set();nUnread=0;drawHud();$('#lSheet').classList.remove('open');drawProfile();toast('Sei uscito. I progressi restano anche su questo telefono.');return}
+  if(t.id==='logout'){doLogout();return}
   if(t.id==='invite'||t.closest('[data-invite]')){invite();return}
   const lk=t.closest('[data-like]');if(lk&&!lk.disabled){const id=+lk.dataset.like,on=lk.classList.contains('on');lk.disabled=true;
     (on?sb('comment_likes?user_id=eq.'+uid()+'&comment_id=eq.'+id,{method:'DELETE'}):sb('comment_likes',{method:'POST',body:{user_id:uid(),comment_id:id},prefer:'return=minimal'})).then(reloadComm,()=>{lk.disabled=false;toast('Non riesco, riprova')});return}
@@ -3136,7 +3146,7 @@ document.addEventListener('click',async ev=>{
   const flb=t.closest('[data-flib]');if(flb){openFriendLib(flb.dataset.flib,flb.dataset.fname);return}
   const flo=t.closest('[data-flopen]');if(flo){const l=$('#lSheet')._fl[+flo.dataset.flopen];if(l)openList(l,true);return}
   if(t.closest('[data-ext]')){track('ext_tap');openExternal();return}
-  if(t.closest('[data-dout]')){closeDrawer();signOut();isAdm=false;BLK=new Set();nUnread=0;drawHud();go('profile');drawProfile();toast('Sei uscito. Ora puoi accedere con il tuo account.');return}
+  if(t.closest('[data-dout]')){doLogout();return}
   if(t.closest('[data-dname]')){closeDrawer();go('profile');setTimeout(()=>{const f=$('#unIn');if(f){f.scrollIntoView({block:'center',behavior:'smooth'});f.focus({preventScroll:true})}},300);return}
   const wl=t.closest('[data-wel]');if(wl){const a=wl.dataset.wel;track(a==='google'?'google_tap':a==='guest'?'guest':a==='in'?'login_tap':'signup_tap');if(a==='facebook'){track('fb_tap');location.href=SB_URL+'/auth/v1/authorize?provider=facebook&scopes=email&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
 if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('profile');setTimeout(()=>{const g2=$('#gLogin');if(g2)g2.click()},200)}return}
