@@ -1937,8 +1937,8 @@ async function doLogout(){if(doLogout.busy)return;doLogout.busy=true;
     signOut();isAdm=false;BLK=new Set();nUnread=0;
     const keep={};['onb','tut','news','instNo','guest','qp'].forEach(k=>{if(me[k]!==undefined)keep[k]=me[k]});
     lib={};me=Object.assign(freshMe(),keep,{guest:1});persistLocal();applyTheme();lastLevel=totals().L.l;lastMedals=new Set(totals().medals);lastCL=catLvs(totals());
-    $$('.sheet.open').forEach(x=>x.classList.remove('open'));closeDrawer();drawHud();go('profile');drawProfile();
-    toast('Sei uscito. I tuoi progressi sono salvati: li ritrovi quando rientri.')}
+    $$('.sheet.open').forEach(x=>x.classList.remove('open'));closeDrawer();drawHud();go('explore');drawProfile();showWelcome();
+    setTimeout(()=>toast('Sei uscito. I tuoi progressi sono salvati: li ritrovi quando rientri.'),400)}
   finally{doLogout.busy=false}}
 function signOut(){try{fetch(SB_URL+'/auth/v1/logout',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+(sess&&sess.access_token)}})}catch(e){}setSess(null);myProf=null}
 const authErr=m=>({'Invalid login credentials':'Email o password sbagliate.','User already registered':'Esiste già un account con questa email: usa Accedi.','Password should be at least 6 characters.':'La password deve avere almeno 6 caratteri.','Email not confirmed':'Email non ancora confermata: controlla la posta.'}[m]||m);
