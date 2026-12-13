@@ -700,6 +700,12 @@ html.locked,html.locked body{overflow:hidden}
 .igbtn.fb{border-color:rgba(80,140,255,.55);background:linear-gradient(135deg,rgba(60,120,255,.16),rgba(176,77,255,.10));box-shadow:0 0 12px rgba(60,120,255,.18)}.igbtn.fb svg{color:#6ea2ff}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
+.pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
+.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0}.t10tabs{display:flex;gap:6px}
+.t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
+.t10c{flex:0 0 auto;display:flex;align-items:flex-end;scroll-snap-align:start}
+.t10n{font-size:92px;font-weight:800;line-height:.8;color:transparent;-webkit-text-stroke:2px #ff3fa4;text-shadow:0 0 18px rgba(255,46,151,.45);margin-right:-14px;z-index:1;min-width:44px;text-align:right;font-family:inherit;letter-spacing:-6px}
+.t10c .it{width:104px;background:none;border:0;padding:0}.t10c .it .p{aspect-ratio:2/3;border-radius:12px;overflow:hidden;position:relative}.t10c .it .p img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -733,7 +739,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.16.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.17.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1112,9 +1118,23 @@ function renderList(){const m=$('#main');
     const FL={all:'Tutti',serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',person:'Persone'};
     if(query&&sFilt!=='all')vis=vis.filter(x=>sFilt==='person'?x.person:!x.person&&x.cat===sFilt);
     const filt=query?`<div class="sfilt">${Object.entries(FL).filter(([k])=>k==='all'||items.some(x=>k==='person'?x.person:!x.person&&x.cat===k)).map(([k,v])=>`<button class="rchip ${sFilt===k?'on':''}" data-sf="${k}">${v}</button>`).join('')}</div>`:recentHtml();
-    m.innerHTML=`${filt}${!query?'<div id="revLatest"></div>':''}<h2>${title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':'Nessun risultato.'}</div>`);
-    loadRevStrip();
+    m.innerHTML=`${filt}${!query&&tab==='trend'?'<div id="top10"></div>':''}${!query?'<div id="revLatest"></div>':''}<h2>${title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':'Nessun risultato.'}</div>`);
+    loadRevStrip();if(!query&&tab==='trend')loadTop10();
 }
+
+// ---------- Top 10 della settimana ----------
+let T10K='serie';const T10C={};
+async function top10Data(k){if(T10C[k])return T10C[k];let list=[];
+  if(k==='film'){const r=await api('/trending/movie/week');list=(r.results||[]).map(x=>norm(x,'movie'))}
+  else if(k==='anime'){const r=await api('/discover/tv',{with_genres:16,with_original_language:'ja',sort_by:'popularity.desc','vote_count.gte':50});list=(r.results||[]).map(x=>Object.assign(norm(x,'tv'),{cat:'anime'}))}
+  else{const[a,b]=await Promise.all([api('/trending/tv/week'),api('/trending/tv/week',{page:2})]);list=[...(a.results||[]),...(b.results||[])].map(x=>norm(x,'tv')).filter(x=>x.cat!=='anime')}
+  return T10C[k]=list.filter(x=>x.poster).slice(0,10)}
+async function loadTop10(){const box=$('#top10');if(!box)return;
+  const head=`<div class="t10h"><h2>🏆 Top 10 della settimana</h2><div class="t10tabs">${[['serie','Serie TV'],['film','Film'],['anime','Anime']].map(([k,l])=>`<button class="rchip ${T10K===k?'on':''}" data-t10="${k}">${l}</button>`).join('')}</div></div>`;
+  box.innerHTML=head+`<div class="t10row">${Array.from({length:5},()=>'<div class="t10c"><span class="t10n"></span><div class="it"><div class="p sk"></div></div></div>').join('')}</div>`;
+  try{const L=await top10Data(T10K);if(!$('#top10'))return;
+    box.innerHTML=head+`<div class="t10row">${L.map((x,i)=>`<div class="t10c"><span class="t10n">${i+1}</span><button class="it" data-k="${x.kind}" data-id="${x.id}" aria-label="${esc(x.title)}"><div class="p"><img loading="lazy" src="${pimg(x.poster)}" alt="">${libBadge(x)}</div></button></div>`).join('')}</div>`}
+  catch(e){box.innerHTML=''}}
 
 // ---------- I miei ----------
 function nextEpId(e){
@@ -1238,13 +1258,13 @@ function drawMine(){
   const sec=(h,list,empty,f,key)=>{LIBSEC[key]={h,list,f};return `<div class="sech"><h2>${h} <span class="small">· ${list.length}</span></h2>${list.length>4?`<button class="linkbtn" data-libsec="${key}">Vedi tutte ›</button>`:''}</div>`+(list.length?`<div class="grid">${list.slice(0,4).map(f).join('')}</div>${list.length>4?`<button class="btn ghost more4" data-libsec="${key}">Vedi tutte (${list.length})</button>`:''}`:`<div class="msg">${empty}</div>`)};
   const follow=all.filter(e=>e.kind==='tv'&&Object.keys(e.eps||{}).length&&!nextEpId(e)).sort((a,b)=>lastAct(b)-lastAct(a)).slice(0,40);
   const now=going.map(e=>({e,n:nextEpId(e)})).filter(x=>x.n);
-  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Scegli serie, anime e film in un colpo solo</span></span><span>›</span></button><div id="tonight"></div><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
+  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Tocca le locandine o importa da altre app</span></span><span>›</span></button><div id="tonight"></div><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
      <button class="tx" data-k="tv" data-id="${e.id}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}<span class="nwb" data-nw="${e.id}"></span></div></button>
      <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>${now.length>4?`<button class="btn ghost more4" data-expand="now">Mostra tutti (${now.length})</button>`:''}`:'<div class="msg">Apri una serie da Scopri e spunta gli episodi che hai visto: qui trovi sempre il prossimo da guardare e lo segni con un tocco.</div>'}
   <h2 style="margin-top:26px">In arrivo</h2><div class="small" style="margin:-6px 0 10px">I prossimi episodi delle serie in cui sei in pari</div><div id="cal" class="cal">${follow.length?'<div class="small">Cerco i prossimi episodi…</div>':'<div class="msg">Quando sei in pari con una serie (hai visto tutti gli episodi usciti), qui vedi quando esce il prossimo.</div>'}</div>`+sec('Serie finite',done,'Quando completi tutti gli episodi usciti di una serie, la trovi qui.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},(n=>'✓ '+n+(n===1?' episodio':' episodi'))(Object.keys(e.eps).length)),'done')
    +sec('Da vedere',want,'Nessun titolo salvato. Nella scheda di una serie o di un film premi “Da vedere”.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},'Da vedere'),'want')
    +sec('Film visti',films,'Nessun film segnato come visto.',t,'films')+libMangaHtml()
-   +`<h2 style="margin-top:26px">Le tue liste</h2>${listsHtml()}<button class="libcard" id="openImport" style="margin-top:22px"><span class="lci">📥</span><span><b>Importa da altre app</b><span class="small">TV Time, Letterboxd, Trakt, IMDb o un elenco di titoli</span></span><span class="lca">›</span></button></div>`;
+   +`<h2 style="margin-top:26px">Le tue liste</h2>${listsHtml()}</div>`;
   if(follow.length)loadCal(follow);if(libQ)drawLibRes();loadNewEps();drawFloat();
 }
 
@@ -1376,6 +1396,7 @@ function openSeenPicker(then){pickAdded=0;track('pick_open');pickSel=new Map();p
   s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i></i></div><button class="pk-skip" id="pkSkip">Salta</button></div>
    <h2 class="pk-h">Cosa hai già visto?</h2>
    <p class="pk-sub">Tocca le locandine che conosci 👆<br>Le segno come viste e sali subito di livello.</p>
+   <button class="pk-imp" id="openImport" type="button">📥 Hai una lista o un backup? <b>Importa da altre app</b></button>
    <div class="pk-tabs" id="pkTabs">${[['serie','📺 Serie TV'],['anime','🗾 Anime'],['film','🎬 Film']].map(([k,l])=>`<button data-pk="${k}" class="${k===pickTab?'on':''}">${l}</button>`).join('')}<button class="pk-find" id="pkFind" aria-label="Cerca">🔍</button></div>
    <input class="field pk-q" id="pkQ" type="search" placeholder="Scrivi il titolo…" autocomplete="off">
    <div id="pkGrid" class="pkgrid">${'<div class="pk-sk"></div>'.repeat(12)}</div><div style="height:120px"></div></div>
@@ -1484,7 +1505,7 @@ function showWelcome(){track('welcome');if($('#welcome'))return;const el=documen
     <div class="ln-f"><span>✅</span><div><b>Sai sempre a che episodio sei</b><p>Un tocco e l'episodio è segnato. Ti diciamo noi qual è il prossimo.</p></div></div>
     <div class="ln-f"><span>📺</span><div><b>Scopri dove guardarlo</b><p>Netflix, Prime Video, Disney+ e le altre: lo vedi subito.</p></div></div>
     <div class="ln-f"><span>🏆</span><div><b>Livelli, medaglie e sfide</b><p>Sali di livello, vinci monete, sfida gli amici al quiz del giorno.</p></div></div>
-    <div class="ln-f"><span>📥</span><div><b>Arrivi da TV Time?</b><p>Importi tutte le tue serie in un minuto, anche da Letterboxd e Trakt.</p></div></div>
+    <div class="ln-f"><span>📥</span><div><b>Importa da altre app</b><p>Porta le tue serie da Letterboxd, Trakt, IMDb o dal backup di TV Time, oppure incolla un elenco di titoli.</p></div></div>
    </div>
    <div class="ln-count" id="ucWel"></div>
    <div class="ln-h3">🔥 In tendenza questa settimana</div>
@@ -3102,6 +3123,7 @@ document.addEventListener('click',async ev=>{
   const lk=t.closest('[data-like]');if(lk&&!lk.disabled){const id=+lk.dataset.like,on=lk.classList.contains('on');lk.disabled=true;
     (on?sb('comment_likes?user_id=eq.'+uid()+'&comment_id=eq.'+id,{method:'DELETE'}):sb('comment_likes',{method:'POST',body:{user_id:uid(),comment_id:id},prefer:'return=minimal'})).then(reloadComm,()=>{lk.disabled=false;toast('Non riesco, riprova')});return}
   const cd=t.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){sb('comments?id=eq.'+cd.dataset.cdel,{method:'DELETE'}).then(reloadComm,()=>toast('Non riesco a eliminarlo'))}else{cd.dataset.confirm=1;cd.textContent='Conferma eliminazione'}return}
+  const t10=t.closest('[data-t10]');if(t10){T10K=t10.dataset.t10;loadTop10();return}
   const it=t.closest('.it');if(it){if(!t.closest('.sheet'))['#pSheet','#lSheet','#epSheet'].forEach(s=>$(s).classList.remove('open'));else if(t.closest('#lSheet')&&sheetKind==='notif')$('#lSheet').classList.remove('open');$('#sheet').dataset.ord='';openDetail(it.dataset.k,it.dataset.id);return}
   const qk=t.closest('[data-quick]');if(qk){const[tv,id]=qk.dataset.quick.split(':');qk.disabled=true;openEpDirect(tv,id,true);return}
   if(t.closest('#pClose')){$('#pSheet').classList.remove('open');delete $('#pSheet').dataset.uid;return}
