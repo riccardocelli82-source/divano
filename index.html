@@ -701,7 +701,7 @@ html.locked,html.locked body{overflow:hidden}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
-.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0}.t10tabs{display:flex;gap:6px}
+.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1}.t10sh{flex:0 0 auto}.t10tabs{display:flex;gap:6px}
 .t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
 .t10c{flex:0 0 auto;display:flex;align-items:flex-end;scroll-snap-align:start}
 .t10n{font-size:92px;font-weight:800;line-height:.8;color:transparent;-webkit-text-stroke:2px #ff3fa4;text-shadow:0 0 18px rgba(255,46,151,.45);margin-right:-14px;z-index:1;min-width:44px;text-align:right;font-family:inherit;letter-spacing:-6px}
@@ -739,9 +739,9 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.17.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.18.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
-const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB.</div>';
+const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati dei manga da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
 const pimg=p=>p&&/^https?:/.test(p)?p:IMG+(p||'');const XP_CH=2;const XP_EP=10, XP_FILM=30, C_EP=2, C_FILM=5, C_LV=50, C_QUIZ=10;
@@ -1110,8 +1110,9 @@ async function loadList(reset){
   }catch(e){m.innerHTML=`<div class="msg">${e.message==='empty'?'Segna qualche episodio o film che hai visto: qui troverai consigli in base ai tuoi gusti.':errMsg(e)}</div>`}
 }
 let sFilt='all';
-function saveRecent(q){q=(q||'').trim();if(q.length<2)return;track('search');me.rs=(me.rs||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());me.rs.unshift(q);me.rs=me.rs.slice(0,8);persistLocal()}
-const recentHtml=()=>(me.rs||[]).length?`<div class="recent"><span class="small">Ricerche recenti</span>${me.rs.map(q=>`<button class="rchip" data-rs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="rchip x" id="rsClear" aria-label="Cancella le ricerche recenti">✕</button></div>`:'';
+function saveRecent(q){q=(q||'').trim();if(q.length<2)return;track('search');const ql=q.toLowerCase();const old=me.rs||[];if(old.some(x=>x.toLowerCase()!==ql&&x.toLowerCase().startsWith(ql)))return;me.rs=old.filter(x=>!ql.startsWith(x.toLowerCase()));me.rs.unshift(q);me.rs=me.rs.slice(0,8);persistLocal()}
+const tidyRs=()=>{const a=me.rs||[];me.rs=a.filter(x=>!a.some(y=>y!==x&&y.toLowerCase().startsWith(x.toLowerCase())))};
+const recentHtml=()=>(tidyRs(),(me.rs||[]).length)?`<div class="recent"><span class="small">Ricerche recenti</span>${me.rs.map(q=>`<button class="rchip" data-rs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="rchip x" id="rsClear" aria-label="Cancella le ricerche recenti">✕</button></div>`:'';
 function renderList(){const m=$('#main');
     const title=query?'Risultati per “'+esc(query)+'”':{trend:'In tendenza questa settimana',foryou:'Ti potrebbero piacere',serie:'Serie TV popolari',anime:'Anime popolari',film:'Film popolari',manga:'Manga popolari',divano:'🛋️ I più seguiti su Divano questa settimana'}[tab];
     const dv=tab==='divano'&&!query;const hide=!query&&!dv&&me.hideSeen!==false;let vis=hide?items.filter(x=>!libState(x)):items;const nh=items.length-vis.length;
@@ -1130,11 +1131,34 @@ async function top10Data(k){if(T10C[k])return T10C[k];let list=[];
   else{const[a,b]=await Promise.all([api('/trending/tv/week'),api('/trending/tv/week',{page:2})]);list=[...(a.results||[]),...(b.results||[])].map(x=>norm(x,'tv')).filter(x=>x.cat!=='anime')}
   return T10C[k]=list.filter(x=>x.poster).slice(0,10)}
 async function loadTop10(){const box=$('#top10');if(!box)return;
-  const head=`<div class="t10h"><h2>🏆 Top 10 della settimana</h2><div class="t10tabs">${[['serie','Serie TV'],['film','Film'],['anime','Anime']].map(([k,l])=>`<button class="rchip ${T10K===k?'on':''}" data-t10="${k}">${l}</button>`).join('')}</div></div>`;
+  const head=`<div class="t10h"><h2>🏆 Top 10 della settimana</h2><button class="rchip t10sh" data-t10share="1" aria-label="Condividi la Top 10">📤 Condividi</button><div class="t10tabs">${[['serie','Serie TV'],['film','Film'],['anime','Anime']].map(([k,l])=>`<button class="rchip ${T10K===k?'on':''}" data-t10="${k}">${l}</button>`).join('')}</div></div>`;
   box.innerHTML=head+`<div class="t10row">${Array.from({length:5},()=>'<div class="t10c"><span class="t10n"></span><div class="it"><div class="p sk"></div></div></div>').join('')}</div>`;
   try{const L=await top10Data(T10K);if(!$('#top10'))return;
     box.innerHTML=head+`<div class="t10row">${L.map((x,i)=>`<div class="t10c"><span class="t10n">${i+1}</span><button class="it" data-k="${x.kind}" data-id="${x.id}" aria-label="${esc(x.title)}"><div class="p"><img loading="lazy" src="${pimg(x.poster)}" alt="">${libBadge(x)}</div></button></div>`).join('')}</div>`}
   catch(e){box.innerHTML=''}}
+
+async function shareTop10(){let L;try{L=await top10Data(T10K)}catch(e){return toast('Non riesco a creare l\'immagine ora.')}if(!L||!L.length)return;track('share');
+  const lab={serie:'Serie TV',film:'Film',anime:'Anime'}[T10K];const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#2a0f3d');bg.addColorStop(1,'#0b0912');g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const rg=g.createRadialGradient(W*.9,H,50,W*.9,H,700);rg.addColorStop(0,'rgba(0,200,210,.30)');rg.addColorStop(1,'rgba(0,200,210,0)');g.fillStyle=rg;g.fillRect(0,0,W,H);
+  g.textAlign='center';g.fillStyle='#ff3fa4';g.shadowColor='rgba(255,46,151,.8)';g.shadowBlur=30;g.font='800 84px Outfit, Poppins, sans-serif';g.fillText('TOP 10',W/2,140);g.shadowBlur=0;
+  g.fillStyle='#fff';g.font='700 46px Outfit, Poppins, sans-serif';g.fillText(lab+' della settimana',W/2,210);
+  const d=new Date(),d0=new Date(d-6*864e5),f=x=>x.toLocaleDateString('it-IT',{day:'numeric',month:'short'});g.fillStyle='#3ff0ea';g.font='500 32px Outfit, Poppins, sans-serif';g.fillText(f(d0)+' – '+f(d),W/2,262);
+  const imgs=await Promise.all(L.slice(0,10).map(x=>new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src='https://image.tmdb.org/t/p/w342'+x.poster})));
+  const cols=5,pw=176,ph=264,gx=24,gy=112,x0=(W-(cols*pw+(cols-1)*gx))/2,y0=310;
+  imgs.forEach((im,i)=>{const cx=x0+(i%cols)*(pw+gx),cy=y0+Math.floor(i/cols)*(ph+gy);
+    g.save();g.beginPath();g.roundRect(cx,cy,pw,ph,16);g.clip();if(im)g.drawImage(im,cx,cy,pw,ph);else{g.fillStyle='#241a33';g.fillRect(cx,cy,pw,ph)}g.restore();
+    g.fillStyle='#ff2e97';g.shadowColor='rgba(255,46,151,.8)';g.shadowBlur=18;g.beginPath();g.arc(cx+26,cy+26,30,0,7);g.fill();g.shadowBlur=0;
+    g.fillStyle='#fff';g.font='800 32px Outfit, Poppins, sans-serif';g.textAlign='center';g.fillText(String(i+1),cx+26,cy+38);
+    g.fillStyle='#e9e1f7';g.font='600 22px Outfit, Poppins, sans-serif';let t=L[i].title||'';while(g.measureText(t).width>pw&&t.length>3)t=t.slice(0,-2);if(t!==(L[i].title||''))t=t.replace(/\s*\S?$/,'')+'…';g.fillText(t,cx+pw/2,cy+ph+34)});
+  g.fillStyle='#ff2e97';g.beginPath();g.roundRect(W/2-230,H-190,460,96,48);g.fill();g.fillStyle='#fff';g.font='700 50px Outfit, sans-serif';g.fillText('divano.app',W/2,H-126);
+  g.fillStyle='rgba(255,255,255,.55)';g.font='400 22px Outfit, sans-serif';g.fillText('Dati e immagini da TMDB',W/2,H-50);
+  let blob;try{blob=await new Promise(r=>c.toBlob(r,'image/png'))}catch(e){blob=null}
+  const txt=`🏆 Top 10 ${lab} della settimana\nTu quali hai visto? Segnali su Divano 🛋️`,url=gameUrl('top10');
+  try{if(blob&&navigator.canShare&&navigator.canShare({files:[new File([blob],'top10.png',{type:'image/png'})]})){await navigator.share({files:[new File([blob],'divano-top10.png',{type:'image/png'})],text:txt+'\n'+url});return}}catch(e){if(e&&e.name==='AbortError')return}
+  const u=blob?URL.createObjectURL(blob):c.toDataURL();const el=document.createElement('div');el.className='modal';
+  el.innerHTML=`<div><div class="ct">📤 Top 10 ${lab}</div><img src="${u}" alt="" style="width:100%;border-radius:14px;margin:8px 0"><div class="small" style="margin-bottom:10px">Tieni premuto sull'immagine per salvarla e pubblicala sui social.</div><a class="btn" download="divano-top10.png" href="${u}" style="text-decoration:none;display:block;text-align:center">⬇️ Scarica</a><button class="btn ghost" style="width:100%;margin-top:8px" data-x="1">Chiudi</button></div>`;
+  el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('[data-x]'))el.remove()});document.body.appendChild(el)}
 
 // ---------- I miei ----------
 function nextEpId(e){
@@ -3123,6 +3147,7 @@ document.addEventListener('click',async ev=>{
   const lk=t.closest('[data-like]');if(lk&&!lk.disabled){const id=+lk.dataset.like,on=lk.classList.contains('on');lk.disabled=true;
     (on?sb('comment_likes?user_id=eq.'+uid()+'&comment_id=eq.'+id,{method:'DELETE'}):sb('comment_likes',{method:'POST',body:{user_id:uid(),comment_id:id},prefer:'return=minimal'})).then(reloadComm,()=>{lk.disabled=false;toast('Non riesco, riprova')});return}
   const cd=t.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){sb('comments?id=eq.'+cd.dataset.cdel,{method:'DELETE'}).then(reloadComm,()=>toast('Non riesco a eliminarlo'))}else{cd.dataset.confirm=1;cd.textContent='Conferma eliminazione'}return}
+  if(t.closest('[data-t10share]')){shareTop10();return}
   const t10=t.closest('[data-t10]');if(t10){T10K=t10.dataset.t10;loadTop10();return}
   const it=t.closest('.it');if(it){if(!t.closest('.sheet'))['#pSheet','#lSheet','#epSheet'].forEach(s=>$(s).classList.remove('open'));else if(t.closest('#lSheet')&&sheetKind==='notif')$('#lSheet').classList.remove('open');$('#sheet').dataset.ord='';openDetail(it.dataset.k,it.dataset.id);return}
   const qk=t.closest('[data-quick]');if(qk){const[tv,id]=qk.dataset.quick.split(':');qk.disabled=true;openEpDirect(tv,id,true);return}
