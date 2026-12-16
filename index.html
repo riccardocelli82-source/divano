@@ -739,7 +739,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.18.2';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.18.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati dei manga da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1493,6 +1493,19 @@ const SID=(()=>{try{let v=localStorage.divano_sid;if(!v){v=Math.random().toStrin
 const ESRC=(()=>{try{const p=new URLSearchParams(location.search);let v=(p.get('src')||p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
   if(!v&&INAPP)v=inappName().toLowerCase();if(!v&&document.referrer){try{const h=new URL(document.referrer).hostname;if(!/divano\.app$/.test(h))v=h.replace(/^www\./,'').slice(0,20)}catch(e){}}
   if(v){if(!localStorage.divano_src)localStorage.divano_src=v}return localStorage.divano_src||v||'diretto'}catch(e){return 'diretto'}})();
+// ---------- Rilevatore automatico degli errori ----------
+const ERR_SEEN=new Set();let errN=0;
+function reportErr(msg,src,line){try{
+  msg=String(msg||'').slice(0,380);if(!msg)return;
+  if(/ResizeObserver|^Script error\.?$|chrome-extension|moz-extension|safari-extension|AbortError|NotAllowedError|Load failed$|Failed to fetch|NetworkError|cancelled|annullat/i.test(msg))return;
+  const k=msg+'|'+(line||'');if(ERR_SEEN.has(k)||++errN>8)return;ERR_SEEN.add(k);
+  let uidv=null;try{uidv=(typeof uid==='function'&&uid())||null}catch(e){}
+  const tok=(typeof sess!=='undefined'&&sess&&sess.access_token&&uidv)?sess.access_token:SB_KEY;
+  fetch(SB_URL+'/rest/v1/app_errors',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=minimal'},
+    body:JSON.stringify({sid:SID,uid:uidv,ver:VERSION,view:String((typeof view!=='undefined'&&view)||'').slice(0,30),msg,src:String(src||'').replace(location.origin,'').slice(0,200),line:line||null,ua:navigator.userAgent.slice(0,160)})}).catch(()=>{})
+}catch(e){}}
+window.addEventListener('error',e=>{if(e&&e.message)reportErr(e.message,e.filename,e.lineno)});
+window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;reportErr(r&&(r.message||r.toString&&r.toString())||'unhandled rejection',r&&r.stack&&String(r.stack).split('\n')[1],null)});
 function track(ev){try{if(!EVS.includes(ev))return;const k='divano_ev_'+ev+'_'+today();if(localStorage[k])return;localStorage[k]=1;
   fetch(SB_URL+'/rest/v1/ev',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,src:ESRC,sid:SID}),keepalive:true}).catch(()=>{})}catch(e){}}
 // richiesta di iscrizione per gli ospiti, al momento giusto
