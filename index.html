@@ -701,7 +701,7 @@ html.locked,html.locked body{overflow:hidden}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
-.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1}.t10sh{flex:0 0 auto}.t10tabs{display:flex;gap:6px}
+.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1 1 100%}.t10sh{flex:0 0 auto;order:2;margin-left:auto}.t10tabs{display:flex;gap:6px}
 .t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
 .t10c{flex:0 0 auto;display:flex;align-items:flex-end;scroll-snap-align:start}
 .t10n{font-size:92px;font-weight:800;line-height:.8;color:transparent;-webkit-text-stroke:2px #ff3fa4;text-shadow:0 0 18px rgba(255,46,151,.45);margin-right:-14px;z-index:1;min-width:44px;text-align:right;font-family:inherit;letter-spacing:-6px}
@@ -739,7 +739,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.18.3';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.19.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati dei manga da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -757,7 +757,7 @@ let lib=load('divano_lib',{});
 const freshMe=()=>({name:'',bio:'',photo:'',cover:'',show:[],lists:[],spent:0,owned:['av0','fr0','th0','nc0','em0'],avatar:'av0',frame:'fr0',theme:'th0',quiz:{},log:{}});
 let me=Object.assign(freshMe(),load('divano_me',{}));me.log=me.log||{};me.lists=me.lists||[];me.show=me.show||[];
 const persistLocal=()=>{save('divano_lib',lib);save('divano_me',me)};
-const persist=()=>{me.ts=Date.now();persistLocal();if(typeof scheduleSync==='function')scheduleSync()};
+const persist=()=>{me.ts=Date.now();persistLocal();if(typeof scheduleSync==='function')scheduleSync();if(typeof maybeNudge==='function')maybeNudge()};
 
 // ---------- negozio ----------
 const SHOP=[
@@ -1484,11 +1484,33 @@ const inappName=()=>/TikTok|musical_ly|Bytedance/i.test(UA)?'TikTok':/Instagram/
 function openExternal(){const path=location.pathname+location.search;
   if(isAndroidDev){location.href='intent://'+location.host+path+'#Intent;scheme=https;end';return}
   location.href='x-safari-https://'+location.host+path;setTimeout(()=>toast('Se non si apre: tocca ••• in alto a destra → Apri nel browser'),1500)}
-const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dentro ${inappName()}</div><div class="small">Qui l'accesso con Google non funziona: entra con <b>Facebook</b> o con l'<b>email</b> qui sotto, oppure apri Divano nel browser.</div>
+const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dentro ${inappName()}</div><div class="small">Qui l'accesso con Google non funziona: entra con ${FACEBOOK?"<b>Facebook</b> o con l'":"l'"}<b>email</b> qui sotto, oppure apri Divano nel browser.</div>
   <button class="btn ghost" data-ext="1" type="button">Apri nel browser</button><div class="small" style="margin-top:6px">Se non si apre: tocca <b>•••</b> in alto a destra → <b>Apri nel browser</b>.</div></div>`:'';
+// ---------- Avvisi al momento giusto: salva i progressi (Instagram) e notifiche nuovi episodi ----------
+function nudgeModal(html){const el=document.createElement('div');el.className='modal';el.innerHTML=`<div>${html}</div>`;
+  el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('[data-nx]'))el.remove()});document.body.appendChild(el);return el}
+function maybeNudge(retry){if(!retry)maybeNudge.n=0;clearTimeout(maybeNudge.t);maybeNudge.t=setTimeout(()=>{try{
+  if($('.modal')||$('#welcome')||$('#tut')||$('#instM')||$('.sheet.open')){if(++maybeNudge.n<40)maybeNudge(true);return}
+  const n=Object.keys(lib).length;if(!n)return;
+  if(INAPP&&!uid()){let k;try{k=sessionStorage.dv_save_n}catch(e){}if(k)return;try{sessionStorage.dv_save_n=1}catch(e){}track('save_nudge');
+    const el=nudgeModal(`<div class="ct">⚠️ Sei dentro ${inappName()}</div>
+      <p style="margin:6px 0 10px;line-height:1.45">Quando chiudi ${inappName()}, le serie che hai segnato qui <b>si perdono</b>.<br>Salvale in 20 secondi con la tua email: le ritrovi su qualsiasi telefono.</p>
+      <button class="btn" data-savego="1" style="width:100%">💾 Salva i miei progressi</button>
+      <button class="btn ghost" data-ext="1" style="width:100%;margin-top:8px">Apri nel browser</button>
+      <button class="btn ghost" data-nx="1" style="width:100%;margin-top:8px;opacity:.7">Più tardi</button>`);
+    el.querySelector('[data-savego]').addEventListener('click',()=>{track('save_tap');el.remove();openAuth('up','save')});return}
+  if(uid()&&!pushActive()&&!(me.pushAskT>Date.now()-7*864e5)&&Object.values(lib).some(x=>x&&x.kind==='tv')){
+    const ios=isIOSdev&&!isStandalone();if(!ios&&!(pushOk()&&Notification.permission==='default'))return;
+    me.pushAskT=Date.now();persistLocal();track('push_ask');
+    const el=nudgeModal(`<div class="ct">🔔 Vuoi sapere quando esce il prossimo episodio?</div>
+      <p style="margin:6px 0 10px;line-height:1.45">${ios?'Su iPhone gli avvisi funzionano solo con Divano sulla <b>schermata Home</b>: aggiungilo e poi attivali dal tuo profilo.':'Ti mando un avviso il giorno in cui esce un nuovo episodio delle serie che stai guardando.'}</p>
+      <button class="btn" data-pushyes="1" style="width:100%">${ios?'📲 Come aggiungerlo':'🔔 Sì, avvisami'}</button>
+      <button class="btn ghost" data-nx="1" style="width:100%;margin-top:8px;opacity:.7">No grazie</button>`);
+    el.querySelector('[data-pushyes]').addEventListener('click',()=>{track('push_yes');el.remove();if(ios)showInstallModal(true);else pushOn()})}
+}catch(e){}},1500)}
 document.addEventListener('error',ev=>{const im=ev.target;if(!im||im.tagName!=='IMG'||im.dataset.r)return;im.dataset.r=1;const u=im.src;setTimeout(()=>{im.src=u+(u.includes('?')?'&':'?')+'r=1'},700)},true);
 // contatore anonimo (nessun dato personale: solo un codice casuale del dispositivo)
-const EVS=['ab_a','ab_b','share','wl_3','wl_10','wl_30','wl_60','wel_scroll','open','welcome','signup_tap','login_tap','google_tap','fb_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go','pick_open','pick_done','nudge_pick','adv_open','search','detail'];
+const EVS=['ab_a','ab_b','share','wl_3','wl_10','wl_30','wl_60','wel_scroll','open','welcome','signup_tap','login_tap','google_tap','fb_tap','guest','signup_ok','inapp','ext_tap','adv_gate','nudge_eps','nudge_go','pick_open','pick_done','nudge_pick','adv_open','search','detail','save_nudge','save_tap','push_ask','push_yes'];
 const SID=(()=>{try{let v=localStorage.divano_sid;if(!v){v=Math.random().toString(36).slice(2,12)+Date.now().toString(36).slice(-4);localStorage.divano_sid=v}return v}catch(e){return 'x'}})();
 const ESRC=(()=>{try{const p=new URLSearchParams(location.search);let v=(p.get('src')||p.get('utm_source')||'').toLowerCase().replace(/[^a-z0-9_-]/g,'').slice(0,20);
   if(!v&&INAPP)v=inappName().toLowerCase();if(!v&&document.referrer){try{const h=new URL(document.referrer).hostname;if(!/divano\.app$/.test(h))v=h.replace(/^www\./,'').slice(0,20)}catch(e){}}
@@ -1510,8 +1532,9 @@ function track(ev){try{if(!EVS.includes(ev))return;const k='divano_ev_'+ev+'_'+t
   fetch(SB_URL+'/rest/v1/ev',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({ev,src:ESRC,sid:SID}),keepalive:true}).catch(()=>{})}catch(e){}}
 // richiesta di iscrizione per gli ospiti, al momento giusto
 function signupNudge(icon,title,msg,ev){if(uid()||$('#nudgeM'))return;if(ev)track(ev);const el=document.createElement('div');el.id='nudgeM';el.className='modal';
+  if(INAPP){msg=`⚠️ Sei dentro ${inappName()}: quando lo chiudi, quello che hai segnato qui <b>si perde</b>. Registrati con la tua email e lo ritrovi su qualsiasi telefono.`;try{sessionStorage.dv_save_n=1}catch(e){}}
   el.innerHTML=`<div style="text-align:center"><div style="font-size:46px">${icon}</div><h2 style="margin:6px 0 8px">${title}</h2><div class="small" style="margin-bottom:14px">${msg}</div>
-   <button class="btn" id="nudgeGo" style="width:100%">Registrati gratis · 20 secondi</button><button class="btn ghost" id="nudgeNo" style="width:100%;margin-top:8px">Più tardi</button></div>`;
+   <button class="btn" id="nudgeGo" style="width:100%">Registrati gratis · 20 secondi</button>${INAPP?'<button class="btn ghost" data-ext="1" style="width:100%;margin-top:8px">Apri nel browser</button>':''}<button class="btn ghost" id="nudgeNo" style="width:100%;margin-top:8px">Più tardi</button></div>`;
   el.addEventListener('click',ev2=>{if(ev2.target===el||ev2.target.closest('#nudgeNo'))el.remove();else if(ev2.target.closest('#nudgeGo')){el.remove();track('nudge_go');track('signup_tap');openAuth('up')}});
   document.body.appendChild(el)}
 let lnTrend=null;
