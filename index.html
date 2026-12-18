@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.23.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.24.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -2646,6 +2646,20 @@ function addCustomNovel(title,ch,opt={}){title=String(title||'').replace(/\s+/g,
   e.nch=Math.max(0,Math.floor(+ch||0));if(opt.imp)e.base=e.nch;e.ld=today();return k.split(':')[1]}
 
 const closeSheet=()=>{const l=$('#lSheet');if(l)l.classList.remove('open')};
+
+// rinomina / collega al catalogo le novel aggiunte a mano
+let AN_RES=[],AN_ID=null;
+function openRenNovel(){const e=lib['manga:'+cur.id];if(!e)return;AN_ID=cur.id;sheetKind='';sheet('✏️ Rinomina',`<input class="field" id="anNew" maxlength="80" value="${esc(e.title)}" style="width:100%;margin:6px 0 14px"><button class="btn" id="anRenGo" style="width:100%">Salva</button>`)}
+function openLinkNovel(){const e=lib['manga:'+cur.id];if(!e)return;AN_ID=cur.id;sheetKind='';sheet('🔎 Cerca nel catalogo',`<p class="small">Scrivi il titolo originale (di solito in inglese). Se la trovi, la tua novel diventa la scheda ufficiale con copertina e capitoli, e tieni il capitolo a cui sei arrivato.</p>
+  <div class="row" style="gap:8px;margin:8px 0 12px"><input class="field" id="anQ" maxlength="80" value="${esc(e.title)}" style="flex:1"><button class="btn" id="anQGo">Cerca</button></div><div id="anOut"></div>`);setTimeout(()=>{const b=$('#anQGo');if(b)b.click()},50)}
+async function anSearch(){const q=($('#anQ').value||'').trim(),o=$('#anOut');if(q.length<2||!o)return;o.innerHTML='<div class="small">Cerco…</div>';
+  try{AN_RES=(await muSearch(q)).slice(0,12)}catch(e){AN_RES=[]}
+  o.innerHTML=AN_RES.length?AN_RES.map((x,i)=>`<button class="nvr" data-anpick="${i}" style="display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:none;color:inherit;font:inherit">
+    <img src="${esc(x.poster||genCover(x.title))}" alt="" style="width:42px;height:63px;object-fit:cover;border-radius:6px;flex:0 0 auto"><span style="flex:1;min-width:0"><b style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.title)}</b><span class="small">${esc(x.year||'')}${x.chs?' · '+x.chs+' capitoli':''}</span></span><span class="rchip" style="flex:0 0 auto">È questa</span></button>`).join(''):'<div class="small">Non l\'ho trovata. Prova con un altro titolo, oppure tienila così com\'è.</div>'}
+function anLinkPick(i){const x=AN_RES[i],ok='manga:'+AN_ID,e=lib[ok];if(!x||!e)return;const k='manga:'+x.id;
+  const n=lib[k]||(lib[k]={kind:'manga',cat:'novel',nov:1,web:1,title:x.title,poster:x.poster||'',ch:0,nch:0,g:x.g||[]});
+  n.u='cap';n.nch=Math.max(n.nch||0,e.nch||0);n.base=Math.max(n.base||0,e.base||0);if(x.chs)n.capTot=x.chs;n.ld=today();if(e.want)n.want=true;
+  delete lib[ok];afterChange();closeSheet();openManga(x.id);toast('📖 Collegata al catalogo')}
 // importazione lista novel
 const NV_IMP={rows:[]};
 function parseNovLine(l){let t=String(l||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,' ').replace(/\s+/g,' ').trim();if(!t)return null;
@@ -2717,7 +2731,7 @@ function drawManga(){const sh=$('#sheet');const k='manga:'+cur.id,e=lib[k],U=nov
      <div id="listBox"></div>
      ${cur.desc?`<p id="mDesc">${esc(cur.descIt||cur.desc)}</p><div class="small" style="margin-bottom:12px" id="mDescN">${cur.descIt?'Trama tradotta automaticamente da AniList.':'Traduco la trama in italiano…'}</div>`:''}
      ${cur.staff.length?`<div class="ct">Autori</div><div class="small" style="margin-bottom:16px">${esc(cur.staff.join(' · '))}</div>`:''}
-     ${cur.read?`<a class="btn ghost" href="${esc(cur.read)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">📖 Leggi su ${esc((cur.read.match(/(webnovel|royalroad|wuxiaworld|scribblehub)/i)||['','il sito ufficiale'])[1].replace(/^./,c=>c.toUpperCase()))}</a>`:''}${cur.mb?`<div class="small" style="margin-bottom:16px">${cur.mbSt?'Stato: '+esc(cur.mbSt)+' · ':''}Dati da <a href="${esc(cur.mbUrl||'https://mangabaka.org')}" target="_blank" rel="noopener">MangaBaka</a>${cur.mbSrc&&cur.mbSrc.length?' (fonti: '+esc(cur.mbSrc.join(', '))+')':''}</div>`:''}${cur.mu?`<div class="small" style="margin-bottom:16px">${cur.muSt?esc(cur.muSt)+' · ':''}Dati da <a href="${esc(cur.muUrl||'https://www.mangaupdates.com')}" target="_blank" rel="noopener">MangaUpdates</a></div>`:''}${cur.custom?`<div class="small" style="margin-bottom:16px">Novel aggiunta da te. <button class="linkbtn" id="anDel">Togli dalla Libreria</button></div>`:''}</div>`;
+     ${cur.read?`<a class="btn ghost" href="${esc(cur.read)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">📖 Leggi su ${esc((cur.read.match(/(webnovel|royalroad|wuxiaworld|scribblehub)/i)||['','il sito ufficiale'])[1].replace(/^./,c=>c.toUpperCase()))}</a>`:''}${cur.mb?`<div class="small" style="margin-bottom:16px">${cur.mbSt?'Stato: '+esc(cur.mbSt)+' · ':''}Dati da <a href="${esc(cur.mbUrl||'https://mangabaka.org')}" target="_blank" rel="noopener">MangaBaka</a>${cur.mbSrc&&cur.mbSrc.length?' (fonti: '+esc(cur.mbSrc.join(', '))+')':''}</div>`:''}${cur.mu?`<div class="small" style="margin-bottom:16px">${cur.muSt?esc(cur.muSt)+' · ':''}Dati da <a href="${esc(cur.muUrl||'https://www.mangaupdates.com')}" target="_blank" rel="noopener">MangaUpdates</a></div>`:''}${cur.custom?`<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn ghost" id="anRen" style="flex:1">✏️ Rinomina</button><button class="btn ghost" id="anLink" style="flex:1">🔎 Cerca nel catalogo</button></div><a class="btn ghost" href="https://www.webnovel.com/search?keywords=${encodeURIComponent(cur.title)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:10px">📖 Cerca su Webnovel</a><div class="small" style="margin-bottom:16px">Novel aggiunta da te. <button class="linkbtn" id="anDel">Togli dalla Libreria</button></div>`:''}</div>`;
   drawListBox()}
 function setChapters(n){const[k,e]=mangaEntry();const U=novU(),F=U==='cap'?'nch':'ch',tot=U==='cap'?(cur.capTot||0):(e.chTot||0);n=Math.max(0,Math.round(+n||0));if(tot)n=Math.min(n,tot);const prev=e[F]||0;if(n===prev){drawManga();return}
   if(cur.nov&&!e.u)e.u=U;e[F]=n;e.ld=today();if(n>0)e.want=false;const diff=n-prev;
@@ -3368,6 +3382,11 @@ document.addEventListener('click',async ev=>{
   if(t.id==='nvApply'){nvApply();return}
   const nvt=t.closest('[data-nvt]');if(nvt){const r=NV_IMP.rows[+nvt.dataset.nvt];r.pick=r.pick?null:r.cand;nvt.closest('.nvr').outerHTML=nvRowHtml(r,+nvt.dataset.nvt);return}
   if(t.id==='anGo'){const ti=($('#anTitle').value||'').trim();if(!ti){toast('Scrivi il titolo');return}const id=addCustomNovel(ti,$('#anCh').value,{imp:1});afterChange();closeSheet();openCustom(id);toast('📖 Aggiunta alla Libreria');return}
+  if(t.id==='anRen'){openRenNovel();return}
+  if(t.id==='anRenGo'){const v=($('#anNew').value||'').replace(/\s+/g,' ').trim().slice(0,80);const e=lib['manga:'+AN_ID];if(!v||!e){toast('Scrivi un nome');return}e.title=v;afterChange();closeSheet();openCustom(AN_ID);toast('Nome cambiato');return}
+  if(t.id==='anLink'){openLinkNovel();return}
+  if(t.id==='anQGo'){anSearch();return}
+  const anp=t.closest('[data-anpick]');if(anp){anLinkPick(+anp.dataset.anpick);return}
   if(t.id==='anDel'){if(cur&&cur.custom){delete lib['manga:'+cur.id];afterChange();closeSheet();toast('Tolta dalla Libreria')}return}
   const ack=t.closest('[data-ack]');if(ack){ACK=ack.dataset.ack;loadACal();return}
   const acd=t.closest('[data-acd]');if(acd){ACD=+acd.dataset.acd;loadACal();return}
