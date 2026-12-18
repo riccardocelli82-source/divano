@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.22.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.22.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -3386,7 +3386,7 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
   if(t.id==='chPw'){openChangePw();return}
   if(t.id==='chPwNo'){$('#moreModal')?.remove();return}
   const sp=t.closest('[data-spoil]');if(sp&&!sp.classList.contains('open')){sp.classList.add('open');return}
-  const rsb=t.closest('[data-rs]');if(rsb){const q=rsb.dataset.rs;const i=$('#sIn');if(i){i.value=q;const c=$('#sClr');if(c)c.hidden=false}query=q;sFilt='all';saveRecent(q);loadList(true);return}
+  const rsb=t.closest('[data-rs]');if(rsb){const q=rsb.dataset.rs;const i=$('#sIn');if(i){i.value=q;const c=$('#sClr');if(c)c.hidden=false}query=q;sFilt=(tab==='novel'||tab==='manga')?tab:'all';saveRecent(q);loadList(true);return}
   if(t.id==='rsClear'){me.rs=[];persistLocal();renderList();return}
   const sfb=t.closest('[data-sf]');if(sfb){sFilt=sfb.dataset.sf;renderList();return}
   if(t.id==='libToSearch'){const q=libQ;libQ='';go('explore');setTimeout(()=>{const i=$('#sIn');if(i){i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}))}},50);return}
@@ -3479,7 +3479,7 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
 let txTimer;
 let sT;
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='sdQ'){sdleSuggest(t.value);return}if(t.id==='libQ'){libQ=t.value;drawLibRes();return}if(t.id==='chatQ'){const q=t.value.trim().toLowerCase();$$('#chatList [data-n]').forEach(b=>b.style.display=!q||b.dataset.n.includes(q)?'':'none');return}if(t.id==='admQ'){clearTimeout(admUT);admUT=setTimeout(()=>loadAdmUsers(t.value.trim()),350);return}if(t.id==='admMsg'){const c=$('#admMsgN');if(c)c.textContent=t.value.length+'/300';return}if(t.id==='pkQ'){clearTimeout(pickT);pickT=setTimeout(()=>{pickQ=t.value.trim();drawPick()},350);return}
-  if(t.id==='sIn'){const c=$('#sClr');if(c)c.hidden=!t.value;clearTimeout(sT);sT=setTimeout(()=>{const v=t.value.trim();if(v.length>=2||(!v&&query)){query=v;sFilt='all';if(v)saveRecent(v);if(view!=='explore')go('explore');else loadList(true)}},450);return}
+  if(t.id==='sIn'){const c=$('#sClr');if(c)c.hidden=!t.value;clearTimeout(sT);sT=setTimeout(()=>{const v=t.value.trim();if(v.length>=2||(!v&&query)){query=v;sFilt=(tab==='novel'||tab==='manga')?tab:'all';if(v)saveRecent(v);if(view!=='explore')go('explore');else loadList(true)}},450);return}
   if(t.dataset.tx){clearTimeout(txTimer);txTimer=setTimeout(()=>setNote(t.dataset.tx,{c:t.value.trim()}),400);return}
   if(t.id==='nmIn'){me.name=t.value.trim();persist()}
   if(t.id==='vetQ'){vetQ=t.value;const g=$('#vetGrid');if(g)g.innerHTML=vetGrid();return}
