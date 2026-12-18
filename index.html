@@ -34,7 +34,7 @@ header{position:-webkit-sticky;position:sticky;top:0;z-index:5;-webkit-transform
 .hud{display:flex;align-items:center;gap:8px;font-weight:600}
 .coin{font:800 13px Unbounded,sans-serif;color:var(--yellow);border:1px solid var(--yellow);border-radius:20px;padding:4px 10px;white-space:nowrap;text-shadow:0 0 8px rgba(255,226,61,.6)}
 .lvb{font:800 13px Unbounded,sans-serif;color:var(--bg);background:var(--cyan);border-radius:20px;padding:5px 10px;box-shadow:0 0 12px rgba(34,228,255,.6);white-space:nowrap}
-.search{margin-top:10px;position:relative}
+.search{margin-top:10px;position:relative;display:flex;gap:8px;align-items:center}.sbox{position:relative;flex:1;min-width:0;display:block}#sFltBtn{flex:0 0 auto;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:14px;font-weight:700;padding:0 12px;display:flex;align-items:center;gap:6px}#sFltBtn.on{border-color:#ff2e97;color:#ff2e97;box-shadow:0 0 10px rgba(255,46,151,.35)}#sFltN{background:#ff2e97;color:#fff;border-radius:10px;font-size:11px;padding:1px 6px}.fchk{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);font-size:16px;cursor:pointer}.fchk input{width:22px;height:22px;accent-color:#ff2e97}
 #sIn{padding-right:46px}#sIn::-webkit-search-cancel-button{display:none}
 #sClr{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--ink);font-size:15px;display:flex;align-items:center;justify-content:center;padding:0}#sClr[hidden]{display:none}
 .search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 14px;font-size:16px}
@@ -701,7 +701,7 @@ html.locked,html.locked body{overflow:hidden}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
-.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1 1 100%}.t10sh{flex:0 0 auto;order:2;margin-left:auto}.t10tabs{display:flex;gap:6px;flex-wrap:wrap}.acdays{display:flex;gap:6px;overflow-x:auto;margin:2px 0 14px;padding-bottom:4px}.acday{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit}.acday b{font-size:13px}.acday span{font-size:12px;opacity:.7}.acday.td{border-color:#3ff0ea}.acday.on{background:#ff2e97;border-color:#ff2e97;box-shadow:0 0 14px rgba(255,46,151,.5)}.acday.on span{opacity:1}.acn{margin:10px 0 4px;opacity:.75}#acal{margin-bottom:22px}
+.t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1 1 100%}.t10sh{flex:0 0 auto;order:2;margin-left:auto}.t10tabs{display:flex;gap:6px;flex-wrap:wrap}.fbar{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.fbar::-webkit-scrollbar{display:none}.fbar .rchip{flex:0 0 auto;white-space:nowrap}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.fopts .rchip{font-size:15px;padding:10px 14px}.acdays{display:flex;gap:6px;overflow-x:auto;margin:2px 0 14px;padding-bottom:4px}.acday{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit}.acday b{font-size:13px}.acday span{font-size:12px;opacity:.7}.acday.td{border-color:#3ff0ea}.acday.on{background:#ff2e97;border-color:#ff2e97;box-shadow:0 0 14px rgba(255,46,151,.5)}.acday.on span{opacity:1}.acn{margin:10px 0 4px;opacity:.75}#acal{margin-bottom:22px}
 
 .t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
 .t10c{flex:0 0 auto;display:flex;align-items:flex-end;scroll-snap-align:start}
@@ -713,7 +713,7 @@ html.locked,html.locked body{overflow:hidden}
 <header>
   <div class="top"><div class="logo" id="goHome" role="button" tabindex="0" aria-label="Torna alla Home" title="Torna alla Home"><svg viewBox="0 0 64 48" width="34" height="26" aria-hidden="true" style="vertical-align:-4px;margin-right:6px;filter:drop-shadow(0 0 6px var(--pink))"><g fill="none" stroke="var(--pink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 22V14a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8"/><path d="M8 34V24a5 5 0 0 1 10 0v4h28v-4a5 5 0 0 1 10 0v10a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3Z"/><path d="M14 37v5M50 37v5"/></g><path d="M29 12l9 5-9 5Z" fill="var(--cyan)"/></svg>Divano</div><div class="hud" id="hud"></div></div>
   <div id="exploreBar">
-    <form class="search" id="sForm"><input id="sIn" type="search" placeholder="Cerca serie, anime o film" autocomplete="off"><button type="button" id="sClr" aria-label="Cancella ricerca" hidden>✕</button></form>
+    <form class="search" id="sForm"><span class="sbox"><input id="sIn" type="search" placeholder="Cerca un titolo…" autocomplete="off"><button type="button" id="sClr" aria-label="Cancella ricerca" hidden>✕</button></span><button type="button" id="sFltBtn" aria-label="Filtri di ricerca">☰ Filtri<b id="sFltN" hidden></b></button></form>
     <div class="tabs" id="tabs">
       <button data-t="trend" class="on">In tendenza</button>
       <button data-t="divano">🛋️ Su Divano</button>
@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.22.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.23.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1073,13 +1073,49 @@ function errMsg(e){
 
 // ---------- Scopri ----------
 let view='explore',tab='trend',query='',page=1,items=[];
+
+// ---------- 6.23: filtri della ricerca (caselle da spuntare) ----------
+const SF_ALL=[['serie','📺 Serie TV'],['film','🎬 Film'],['anime','🌸 Anime'],['manga','📚 Manga'],['novel','📖 Light e web novel']];
+const sfSel=()=>{const a=Array.isArray(me.sf)?me.sf.filter(k=>SF_ALL.some(x=>x[0]===k)):[];return a.length&&a.length<SF_ALL.length?a:null};
+const sfEff=()=>sfSel()||((tab==='novel'||tab==='manga')?[tab]:null);
+function sfBadge(){const b=$('#sFltBtn'),n=$('#sFltN'),a=sfSel();if(!b)return;b.classList.toggle('on',!!a);if(n){n.hidden=!a;n.textContent=a?a.length:''}}
+function openSF(){const a=sfSel();sheetKind='';sheet('☰ Filtri di ricerca',`<p class="small">Spunta cosa vuoi trovare quando cerchi. Il resto non compare.</p>
+  <div>${SF_ALL.map(([k,l])=>`<label class="fchk"><input type="checkbox" data-sft="${k}" ${!a||a.includes(k)?'checked':''}> ${l}</label>`).join('')}</div>
+  <div class="row" style="gap:8px;margin-top:16px"><button class="btn ghost" id="sfAll" style="flex:1">Seleziona tutto</button><button class="btn" id="sfGo" style="flex:1">${query?'Applica':'Applica e cerca'}</button></div>`)}
+function applySF(){const a=[...document.querySelectorAll('[data-sft]')].filter(c=>c.checked).map(c=>c.dataset.sft);me.sf=a.length&&a.length<SF_ALL.length?a:null;persistLocal();sfBadge();closeSheet();
+  if(query)loadList(true);else{const i=$('#sIn');if(i)i.focus()}}
+// ---------- 6.23: filtri nelle schede di Scopri ----------
+const FLT={};const fl=()=>FLT[tab]||(FLT[tab]={});const FLT_TABS=['serie','anime','film','manga','novel'];
+const fltOn=()=>FLT_TABS.includes(tab)&&Object.values(fl()).some(Boolean);
+const TV_G=[[10759,'Azione e avventura'],[35,'Commedia'],[80,'Crime'],[18,'Dramma'],[9648,'Mistero'],[10765,'Fantascienza e fantasy'],[10768,'Guerra e politica'],[10751,'Famiglia'],[99,'Documentario'],[10764,'Reality']];
+const AN_G=[[10759,'Azione e avventura'],[10765,'Fantascienza e fantasy'],[35,'Commedia'],[18,'Dramma'],[9648,'Mistero'],[80,'Crime']];
+const MV_G=[[28,'Azione'],[12,'Avventura'],[35,'Commedia'],[80,'Crime'],[18,'Dramma'],[14,'Fantasy'],[27,'Horror'],[9648,'Mistero'],[10749,'Romance'],[878,'Fantascienza'],[53,'Thriller'],[16,'Animazione'],[10751,'Famiglia'],[36,'Storia'],[10752,'Guerra']];
+const AL_G=[['Action','Azione'],['Adventure','Avventura'],['Comedy','Commedia'],['Drama','Dramma'],['Fantasy','Fantasy'],['Horror','Horror'],['Mystery','Mistero'],['Psychological','Psicologico'],['Romance','Romance'],['Sci-Fi','Fantascienza'],['Slice of Life','Slice of life'],['Sports','Sport'],['Supernatural','Soprannaturale'],['Thriller','Thriller'],['Mecha','Mecha']];
+const FLT_DEF=()=>{const al=tab==='manga'||tab==='novel',f=tab==='film';return{
+  g:{l:'Genere',o:tab==='serie'?TV_G:tab==='anime'?AN_G:f?MV_G:AL_G},
+  st:{l:f?'Uscita':'Stato',o:f?[['out','Già usciti'],['soon','In arrivo']]:[['on','In corso'],['end',al?'Finiti':'Finite']]},
+  y:{l:'Anno',o:[['now',"Quest'anno"],['5','Ultimi 5 anni'],['2010','2010-2019'],['2000','2000-2009'],['old','Prima del 2000']]},
+  s:{l:'Ordina',o:[['pop','Più popolari'],['vote','Più votati'],['new','Più recenti']]}}};
+const yRange=v=>{const Y=new Date().getFullYear();return v==='now'?[Y,Y]:v==='5'?[Y-4,Y]:v==='2010'?[2010,2019]:v==='2000'?[2000,2009]:v==='old'?[1900,1999]:null};
+function fltBar(){if(!FLT_TABS.includes(tab))return '';const D=FLT_DEF(),F=fl();
+  return `<div class="fbar">${Object.entries(D).map(([k,d])=>{const v=F[k];const o=v!=null&&d.o.find(x=>String(x[0])===String(v));return `<button class="rchip ${o?'on':''}" data-fk="${k}">${o?esc(o[1]):d.l} ▾</button>`}).join('')}${fltOn()?'<button class="rchip x" data-fclr="1">✕ Azzera</button>':''}</div>`}
+function openFlt(k){const d=FLT_DEF()[k];if(!d)return;const v=fl()[k];sheetKind='';
+  sheet(d.l,`<div class="fopts">${[['',k==='s'?'Più popolari (predefinito)':'Tutti'],...d.o.filter(x=>!(k==='s'&&x[0]==='pop'))].map(([val,lab])=>`<button class="rchip ${String(v??'')===String(val)?'on':''}" data-fv="${k}:${val}">${esc(lab)}</button>`).join('')}</div>`)}
+function tmdbFlt(kind,F){const p={sort_by:'popularity.desc'};const today=new Date().toISOString().slice(0,10);const r=yRange(F.y);const dk=kind==='movie'?'primary_release_date':'first_air_date';
+  if(r){p[dk+'.gte']=r[0]+'-01-01';p[dk+'.lte']=r[1]+'-12-31'}
+  if(kind==='tv'&&F.st)p.with_status=F.st==='on'?'0|1|2':'3|4';
+  if(kind==='movie'&&F.st==='out')p[dk+'.lte']=p[dk+'.lte']&&p[dk+'.lte']<today?p[dk+'.lte']:today;
+  if(kind==='movie'&&F.st==='soon'){p[dk+'.gte']=p[dk+'.gte']&&p[dk+'.gte']>today?p[dk+'.gte']:today}
+  if(F.s==='vote'){p.sort_by='vote_average.desc';p['vote_count.gte']=kind==='movie'?500:150}
+  if(F.s==='new'){p.sort_by=dk+'.desc';if(F.st!=='soon')p[dk+'.lte']=p[dk+'.lte']&&p[dk+'.lte']<today?p[dk+'.lte']:today;p['vote_count.gte']=kind==='movie'?20:5}
+  return p}
 const SRC={
   trend:p=>api('/trending/all/week',{page:p}).then(d=>d.results.filter(x=>x.media_type!=='person').map(x=>norm(x))),
-  serie:p=>api('/tv/popular',{page:p}).then(d=>d.results.map(x=>norm(x,'tv'))),
-  anime:p=>api('/discover/tv',{page:p,with_genres:16,with_original_language:'ja',sort_by:'popularity.desc'}).then(d=>d.results.map(x=>norm(x,'tv'))),
-  film:p=>api('/movie/popular',{page:p}).then(d=>d.results.map(x=>norm(x,'movie'))),
-  manga:p=>alPopular(p,'manga'),
-  novel:p=>alPopular(p,'novel'),
+  serie:p=>(fltOn()?api('/discover/tv',{page:p,...tmdbFlt('tv',fl()),...(fl().g?{with_genres:fl().g}:{})}):api('/tv/popular',{page:p})).then(d=>d.results.map(x=>norm(x,'tv'))),
+  anime:p=>api('/discover/tv',{page:p,with_original_language:'ja',...tmdbFlt('tv',fl()),with_genres:fl().g?'16,'+fl().g:16}).then(d=>d.results.map(x=>norm(x,'tv'))),
+  film:p=>(fltOn()?api('/discover/movie',{page:p,...tmdbFlt('movie',fl()),...(fl().g?{with_genres:fl().g}:{})}):api('/movie/popular',{page:p})).then(d=>d.results.map(x=>norm(x,'movie'))),
+  manga:p=>alPopular(p,'manga',fl()),
+  novel:p=>alPopular(p,'novel',fl()),
   divano:async p=>{if(p>1)return[];const r=await sb('rpc/trending_divano',{method:'POST',body:{}});return(r||[]).map(x=>{const[kind,id]=x.ref.split(':');return{id:kind==='manga'?id:+id,kind,title:x.title||'',poster:x.poster||'',cat:x.cat||(kind==='movie'?'film':kind==='manga'?'manga':'serie'),year:x.people+(x.people===1?' persona':' persone')}})},
   search:async p=>{const per=x=>({person:1,id:x.id,title:x.name,poster:x.profile_path,dept:x.known_for_department});
     const ym=query.match(/^(.*?)\s+((?:19|20)\d\d)$/),q=ym?ym[1]:query,yr=ym?ym[2]:'';
@@ -1117,13 +1153,13 @@ let sFilt='all';
 function saveRecent(q){q=(q||'').trim();if(q.length<2)return;track('search');const ql=q.toLowerCase();const old=me.rs||[];if(old.some(x=>x.toLowerCase()!==ql&&x.toLowerCase().startsWith(ql)))return;me.rs=old.filter(x=>!ql.startsWith(x.toLowerCase()));me.rs.unshift(q);me.rs=me.rs.slice(0,8);persistLocal()}
 const tidyRs=()=>{const a=me.rs||[];me.rs=a.filter(x=>!a.some(y=>y!==x&&y.toLowerCase().startsWith(x.toLowerCase())))};
 const recentHtml=()=>(tidyRs(),(me.rs||[]).length)?`<div class="recent"><span class="small">Ricerche recenti</span>${me.rs.map(q=>`<button class="rchip" data-rs="${esc(q)}">${esc(q)}</button>`).join('')}<button class="rchip x" id="rsClear" aria-label="Cancella le ricerche recenti">✕</button></div>`:'';
-function renderList(){const m=$('#main');
+function renderList(){const m=$('#main');sfBadge();
     const title=query?'Risultati per “'+esc(query)+'”':{trend:'In tendenza questa settimana',foryou:'Ti potrebbero piacere',serie:'Serie TV popolari',anime:'Anime popolari',film:'Film popolari',manga:'Manga popolari',novel:'Light novel popolari',divano:'🛋️ I più seguiti su Divano questa settimana'}[tab];
     const dv=tab==='divano'&&!query;const hide=!query&&!dv&&me.hideSeen!==false;let vis=hide?items.filter(x=>!libState(x)):items;const nh=items.length-vis.length;
-    const FL={all:'Tutti',serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',novel:'Light novel',person:'Persone'};
-    if(query&&sFilt!=='all')vis=vis.filter(x=>sFilt==='person'?x.person:!x.person&&x.cat===sFilt);
-    const filt=query?`<div class="sfilt">${Object.entries(FL).filter(([k])=>k==='all'||items.some(x=>k==='person'?x.person:!x.person&&x.cat===k)).map(([k,v])=>`<button class="rchip ${sFilt===k?'on':''}" data-sf="${k}">${v}</button>`).join('')}</div>`:recentHtml();
-    m.innerHTML=`${filt}${!query&&tab==='trend'?'<div id="top10"></div>':''}${!query&&tab==='anime'?'<div id="acal"></div>':''}${!query&&tab==='novel'?`<div class="card" style="margin:0 0 16px"><div class="small" style="margin-bottom:10px">🔎 Cerca in alto qualsiasi titolo: trovi anche le web novel cinesi e coreane. Se una novel non c'è, aggiungila tu.</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-addnov="1" style="flex:1">➕ Aggiungi a mano</button><button class="btn ghost" data-impnov="1" style="flex:1">📥 Importa la tua lista</button></div></div>`:''}${!query?'<div id="revLatest"></div>':''}<h2>${title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':'Nessun risultato.'}</div>`);
+    const FL={all:'Tutto',serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',novel:'Light novel',person:'Persone'};
+    if(query&&sfEff())vis=vis.filter(x=>!x.person&&sfEff().includes(x.cat));
+    const sfe=query?sfEff():null;const filt=query?(sfe?`<div class="sfilt"><span class="small">Filtri: <b>${sfe.map(k=>FL[k]).join(', ')}</b></span><button class="rchip" data-sfopen="1">Modifica</button>${sfSel()?'<button class="rchip x" data-sfclr="1">✕ Togli</button>':''}</div>`:''):recentHtml();
+    m.innerHTML=`${filt}${!query&&tab==='trend'?'<div id="top10"></div>':''}${!query&&tab==='anime'?'<div id="acal"></div>':''}${!query&&tab==='novel'?`<div class="card" style="margin:0 0 16px"><div class="small" style="margin-bottom:10px">🔎 Cerca in alto qualsiasi titolo: trovi anche le web novel cinesi e coreane. Se una novel non c'è, aggiungila tu.</div><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn" data-addnov="1" style="flex:1">➕ Aggiungi a mano</button><button class="btn ghost" data-impnov="1" style="flex:1">📥 Importa la tua lista</button></div></div>`:''}${!query?'<div id="revLatest"></div>':''}${!query?fltBar():''}<h2>${!query&&fltOn()?({serie:'Serie TV',anime:'Anime',film:'Film',manga:'Manga',novel:'Light novel'}[tab]+' · filtrati'):title}</h2>${dv?'<div class="small" style="margin:-6px 0 12px">Quello che gli utenti di Divano stanno guardando e leggendo negli ultimi 7 giorni.</div>':''}${!query&&!dv?`<label class="tgl hs"><input type="checkbox" id="hideSeen" ${hide?'checked':''}><span>Nascondi quello che hai già in Libreria${hide&&nh?` <span class="small">(${nh} nascosti)</span>`:''}</span></label>`:''}`+(vis.length?`<div class="grid">${vis.map(x=>tile(x)).join('')}</div>${dv?'':'<button class="more" id="more">Carica altri</button>'}${TMDB_NOTE}`:`<div class="msg">${tab==='divano'&&!query?'Ancora pochi dati: qui compariranno le serie, gli anime, i film e i manga più seguiti dagli utenti di Divano negli ultimi 7 giorni. Inizia tu: segna quello che stai guardando!':(query&&sfEff()&&items.length?'Nessun risultato con questi filtri. Tocca "Modifica" per cercare anche altro.':'Nessun risultato.')}</div>`);
     loadRevStrip();if(!query&&tab==='trend')loadTop10();if(!query&&tab==='anime')loadACal();
 }
 
@@ -2552,7 +2588,8 @@ const AL_F='id format title{romaji english} coverImage{large} startDate{year} ch
 async function al(query,variables){const r=await fetch('https://graphql.anilist.co',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({query,variables})});
   if(!r.ok)throw new Error('net');const j=await r.json();if(j.errors)throw new Error('net');return j.data}
 const mnorm=m=>({id:m.id,kind:'manga',title:(m.title&&(m.title.english||m.title.romaji))||'',year:String((m.startDate||{}).year||''),poster:(m.coverImage||{}).large||'',vote:(m.averageScore||0)/10,cat:m.format==='NOVEL'?'novel':'manga',nov:m.format==='NOVEL'?1:0,chTot:(m.format==='NOVEL'?m.volumes:m.chapters)||0,capTot:m.format==='NOVEL'?(m.chapters||0):0,vol:m.volumes||0});
-const alPopular=(p,f)=>al(`query($p:Int){Page(page:$p,perPage:20){media(type:MANGA,sort:POPULARITY_DESC,isAdult:false,${f==='novel'?'format:NOVEL':'format_in:[MANGA,ONE_SHOT]'}){${AL_F}}}}`,{p}).then(d=>d.Page.media.map(mnorm));
+const alPopular=(p,f,F={})=>{const r=yRange(F.y);const v={p,g:F.g?[F.g]:null,st:F.st==='on'?'RELEASING':F.st==='end'?'FINISHED':null,a:r?r[0]*10000:null,b:r?(r[1]+1)*10000:null,s:[F.s==='vote'?'SCORE_DESC':F.s==='new'?'START_DATE_DESC':'POPULARITY_DESC']};
+  return al(`query($p:Int,$g:[String],$st:MediaStatus,$a:FuzzyDateInt,$b:FuzzyDateInt,$s:[MediaSort]){Page(page:$p,perPage:20){media(type:MANGA,sort:$s,isAdult:false,genre_in:$g,status:$st,startDate_greater:$a,startDate_lesser:$b,${f==='novel'?'format:NOVEL':'format_in:[MANGA,ONE_SHOT]'}){${AL_F}}}}`,v).then(d=>d.Page.media.map(mnorm))};
 const alSearch=(q,p)=>al(`query($q:String,$p:Int){Page(page:$p,perPage:20){media(search:$q,type:MANGA,sort:SEARCH_MATCH,isAdult:false){${AL_F}}}}`,{q,p}).then(d=>d.Page.media.map(mnorm));
 const MST={reading:'In lettura',done:'Finito',paused:'In pausa'};
 function mangaEntry(){const k='manga:'+cur.id;if(!lib[k])lib[k]={kind:'manga',title:cur.title,poster:cur.poster,cat:cur.nov?'novel':'manga',ch:0,chTot:cur.chTot||0,g:cur.g||[]};const e=lib[k];if(cur.nov){e.nov=1;if(cur.capTot)e.capTot=cur.capTot;if(cur.web)e.web=1;if(cur.custom)e.custom=1}e.title=cur.title;e.poster=cur.poster;if(cur.chTot)e.chTot=cur.chTot;return[k,e]}
@@ -3257,7 +3294,7 @@ document.addEventListener('click',async ev=>{
   const dau=t.closest('[data-dauth]');if(dau){track(dau.dataset.dauth==='up'?'signup_tap':'login_tap');openAuth(dau.dataset.dauth);return}
   const drb=t.closest('[data-dr]');if(drb){sheetKind='';openDrSheet(drb.dataset.dr);return}
   const nb=t.closest('nav button');if(nb){go(nb.dataset.v);return}
-  const tb=t.closest('#tabs button');if(tb){tab=tb.dataset.t;query='';$('#sIn').value='';$('#sClr').hidden=true;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));loadList(true);return}
+  const tb=t.closest('#tabs button');if(tb){tab=tb.dataset.t;const si=$('#sIn');if(si)si.placeholder={serie:'Cerca una serie TV',anime:'Cerca un anime',film:'Cerca un film',manga:'Cerca un manga',novel:'Cerca una light o web novel'}[tab]||'Cerca un titolo…';query='';$('#sIn').value='';$('#sClr').hidden=true;$$('#tabs button').forEach(b=>b.classList.toggle('on',b===tb));loadList(true);return}
   if(t.id==='more'){page++;t.textContent='Carico…';loadList(false);return}
   if(t.closest('#bell')){openNotif();return}
   if(t.closest('#fLogin')){track('fb_tap');location.href=SB_URL+'/auth/v1/authorize?provider=facebook&scopes=email&redirect_to='+encodeURIComponent(location.origin+location.pathname);return}
@@ -3315,6 +3352,13 @@ document.addEventListener('click',async ev=>{
   const cd=t.closest('[data-cdel]');if(cd){if(cd.dataset.confirm){sb('comments?id=eq.'+cd.dataset.cdel,{method:'DELETE'}).then(reloadComm,()=>toast('Non riesco a eliminarlo'))}else{cd.dataset.confirm=1;cd.textContent='Conferma eliminazione'}return}
   if(t.closest('[data-t10share]')){shareTop10();return}
   const t10=t.closest('[data-t10]');if(t10){T10K=t10.dataset.t10;loadTop10();return}
+  if(t.closest('#sFltBtn')||t.closest('[data-sfopen]')){openSF();return}
+  if(t.id==='sfAll'){document.querySelectorAll('[data-sft]').forEach(c=>c.checked=true);return}
+  if(t.id==='sfGo'){applySF();return}
+  if(t.closest('[data-sfclr]')){me.sf=null;persistLocal();sfBadge();loadList(true);return}
+  const fkb=t.closest('[data-fk]');if(fkb){openFlt(fkb.dataset.fk);return}
+  const fvb=t.closest('[data-fv]');if(fvb){const[k,...vv]=fvb.dataset.fv.split(':');const v=vv.join(':');fl()[k]=v||null;closeSheet();loadList(true);return}
+  if(t.closest('[data-fclr]')){FLT[tab]={};loadList(true);return}
   if(t.closest('[data-addnov]')){openAddNovel();return}
   if(t.closest('[data-impnov]')){openImportNov();return}
   if(t.id==='nvFind'){nvFind();return}
