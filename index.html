@@ -741,12 +741,12 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.24.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.24.2';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
-const pimg=p=>p&&/^(https?|data):/.test(p)?p:IMG+(p||'');const XP_CH=2;const XP_EP=10, XP_FILM=30, C_EP=2, C_FILM=5, C_LV=50, C_QUIZ=10;
+const pimg=p=>p&&/^(https?|data):/.test(p)?p:IMG+(p||'');const XP_CH=2,XP_NCH=1;const XP_EP=10, XP_FILM=30, C_EP=2, C_FILM=5, C_LV=50, C_QUIZ=10;
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1015,7 +1015,7 @@ function totals(){const o={serie:0,anime:0,film:0,eps:0,films:0,animeEps:0,finis
   o.manga=0;o.chapters=0;o.serieEps=0;o.finS=0;o.finA=0;o.mangaN=0;o.mangaFin=0;o.fg={};
   for(const e of Object.values(lib)){
     const g=e.g||[];
-    if(e.kind==='manga'){const c0=e.ch||0,c=c0*(e.nov?5:1)+(e.nch||0),bz=Math.min(c,(e.base||0)+(e.baseV||0)*5);o.chapters+=c;o.chImp=(o.chImp||0)+bz;if(c)o.mangaN++;if(e.chTot&&c0>=e.chTot)o.mangaFin++;o.manga+=(c-bz)*XP_CH;for(const x of g)o.genres[x]=(o.genres[x]||0)+Math.ceil(c/5);continue}
+    if(e.kind==='manga'){const c0=e.ch||0,c=c0*(e.nov?5:1)+(e.nch||0),bz=Math.min(c,(e.base||0)+(e.baseV||0)*5);o.chapters+=c;o.chImp=(o.chImp||0)+bz;if(c)o.mangaN++;if(e.chTot&&c0>=e.chTot)o.mangaFin++;o.manga+=e.nov?(Math.max(0,c0-(e.baseV||0))*5*XP_CH+Math.max(0,(e.nch||0)-(e.base||0))*XP_NCH):(c-bz)*XP_CH;for(const x of g)o.genres[x]=(o.genres[x]||0)+Math.ceil(c/5);continue}
     if(e.kind==='tv'){const ks=Object.keys(e.eps||{}),n=ks.length;o[e.cat]+=n*XP_EP;o.eps+=n;if(e.cat==='anime')o.animeEps+=n;else o.serieEps+=n;
       for(const k of ks)o.minutes+=epMin(e.eps[k]);
       for(const x of g)o.genres[x]=(o.genres[x]||0)+n;
@@ -2731,7 +2731,7 @@ function drawManga(){const sh=$('#sheet');const k='manga:'+cur.id,e=lib[k],U=nov
    <div class="body"><div class="card mch"><div class="ct" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span style="flex:1">${U==='vol'?'Volumi letti':'Capitoli letti'}</span>${cur.nov?`<span class="t10tabs"><button class="rchip ${U==='vol'?'on':''}" data-nu="vol">Volumi</button><button class="rchip ${U==='cap'?'on':''}" data-nu="cap">Capitoli</button></span>`:''}</div>
      <div class="mrow"><button class="btn ghost" id="mMinus" aria-label="${U==='vol'?'Un volume in meno':'Un capitolo in meno'}">−</button><input class="field" id="mCh" type="number" min="0" ${tot?`max="${tot}"`:''} inputmode="numeric" value="${ch}"><button class="btn" id="mPlus">${U==='vol'?'+1 volume':'+1 capitolo'}</button></div>
      ${tot?`<div class="bar" style="margin-top:10px"><i style="width:${pct}%"></i></div><div class="small">${ch} di ${tot} · ${pct}%</div>`:`<div class="small" style="margin-top:8px">${ch} ${U==='vol'?'volumi':'capitoli'} letti${cur.nov?(cur.web||(U==='cap'&&cur.chTot)?'':' · la light novel è ancora in corso'):' · il manga è ancora in corso'}</div>`}
-     <div class="small" style="margin-top:6px">${U==='vol'?'+10 XP per ogni volume · 5 monete ogni 2 volumi':'+2 XP per ogni capitolo · 1 moneta ogni 2 capitoli'}</div></div>
+     <div class="small" style="margin-top:6px">${U==='vol'?'+10 XP per ogni volume · 5 monete ogni 2 volumi':cur.nov?'+1 XP per ogni capitolo · 1 moneta ogni 2 capitoli':'+2 XP per ogni capitolo · 1 moneta ogni 2 capitoli'}</div></div>
      <div id="listBox"></div>
      ${cur.desc?`<p id="mDesc">${esc(cur.descIt||cur.desc)}</p><div class="small" style="margin-bottom:12px" id="mDescN">${cur.descIt?'Trama tradotta automaticamente da AniList.':'Traduco la trama in italiano…'}</div>`:''}
      ${cur.staff.length?`<div class="ct">Autori</div><div class="small" style="margin-bottom:16px">${esc(cur.staff.join(' · '))}</div>`:''}
@@ -2740,7 +2740,7 @@ function drawManga(){const sh=$('#sheet');const k='manga:'+cur.id,e=lib[k],U=nov
 function setChapters(n){const[k,e]=mangaEntry();const U=novU(),F=U==='cap'?'nch':'ch',tot=U==='cap'?(cur.capTot||0):(e.chTot||0);n=Math.max(0,Math.round(+n||0));if(tot)n=Math.min(n,tot);const prev=e[F]||0;if(n===prev){drawManga();return}
   if(cur.nov&&!e.u)e.u=U;e[F]=n;e.ld=today();if(n>0)e.want=false;const diff=n-prev;
   if(diff>0){const mul=U==='vol'?5:1;logAct(1);logType('mc',diff*mul);const td=today();if(!e.mday||e.mday.d!==td)e.mday={d:td,n:0};e.mday.n+=diff;
-    const u=U==='vol'?'vol. ':'cap. ';if(!e.custom)actPush('manga',k,e.title,e.poster,e.mday.n,tot?u+n+'/'+tot:u+n);toast('+'+diff*mul*XP_CH+' XP')}
+    const u=U==='vol'?'vol. ':'cap. ';if(!e.custom)actPush('manga',k,e.title,e.poster,e.mday.n,tot?u+n+'/'+tot:u+n);toast('+'+(e.nov&&U!=='vol'?diff*XP_NCH:diff*mul*XP_CH)+' XP')}
   if(!(e.ch||0)&&!(e.nch||0)&&!e.want)delete lib[k];afterChange();drawManga()}
 function libMangaHtml(){const all=Object.entries(lib).filter(([k,e])=>e.kind==='manga').map(([k,e])=>({k,id:k.split(':')[1],...e}));
   const reading=all.filter(e=>(e.ch||0)>0||(e.nch||0)>0).sort((a,b)=>(b.ld||'').localeCompare(a.ld||''));if(!reading.length)return '';
