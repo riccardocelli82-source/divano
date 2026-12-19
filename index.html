@@ -217,7 +217,7 @@ textarea{width:100%;min-height:76px;border-radius:12px;border:1px solid var(--li
 .more4{width:100%;margin-top:12px}
 .gamts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.gamts button{padding:16px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:800;font-size:18px}.gamts button.sel{border-color:var(--yellow,#ffe23d);box-shadow:0 0 14px rgba(255,226,61,.4)}.gamts button:disabled{opacity:.35}
 .newsl{display:flex;flex-direction:column;gap:10px;text-align:left}.newsl>div{display:flex;gap:12px;align-items:flex-start}.newsl>div>span{font-size:24px;line-height:1.2}.newsl p{margin:0;font-size:15px}
-.now:not(.all)>.nowr:nth-child(n+5),.cal:not(.all)>.calr:nth-of-type(n+5){display:none}
+.cal:not(.all)>.calr:nth-of-type(n+5){display:none}
 #welcome{position:fixed;inset:0;z-index:40;overflow-y:auto;background:radial-gradient(120% 60% at 20% 0%,#3a0e45 0%,#0d0b14 55%),#0d0b14}
 #welcome .wl{max-width:440px;margin:0 auto;padding:46px 22px 36px;text-align:center}
 #welcome .wlogo{width:96px;height:96px;border-radius:24px;box-shadow:0 0 40px rgba(255,79,216,.45)}
@@ -249,11 +249,11 @@ textarea{width:100%;min-height:76px;border-radius:12px;border:1px solid var(--li
 .pick button.on{border-color:var(--yellow);box-shadow:0 0 10px rgba(255,226,61,.5)}
 .pick img{width:100%;height:100%;object-fit:cover;display:block}
 .pick span{position:absolute;inset:auto 0 0 0;font-size:13px;background:rgba(11,9,18,.8);padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.now{display:grid;gap:14px}
-.nowr{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
-.nowr .th{width:54px;aspect-ratio:2/3;border-radius:8px;overflow:hidden;flex:none;background:var(--bg)}
+.now{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:none}.now::-webkit-scrollbar{display:none}
+.nowr{flex:0 0 138px;display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px;scroll-snap-align:start}
+.nowr .th{width:100%;aspect-ratio:2/3;border-radius:10px;overflow:hidden;flex:none;background:var(--bg);border:0}
 .nowr .th img{width:100%;height:100%;object-fit:cover}
-.nowr .tx{flex:1;text-align:left}
+.nowr .tx{flex:1;text-align:left;min-width:0;background:none;border:0;color:inherit;font:inherit;padding:0}.nowr .tx>div:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:14px}.nowr .btn{width:100%;padding:8px 0}
 .banner{background:color-mix(in srgb,var(--yellow) 12%,var(--card));border:1px solid var(--yellow);border-radius:14px;padding:12px;margin-top:14px}
 .lists{display:grid;gap:10px}
 .lst{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.24.2';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.25.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1248,16 +1248,25 @@ function nextEp(e){
   for(const[s,c]of seasons){if(s<last[0])continue;for(let n=(s===last[0]?last[1]+1:1);n<=c;n++)if(!e.eps[s+'x'+n])return 'Prossimo: S'+s+' E'+n}
   return 'Finita!';
 }
-async function loadCal(follow){
-  const res=await Promise.all(follow.map(e=>api('/tv/'+e.id).then(d=>{const L=lib['tv:'+e.id];if(L){L.seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);L.bd=d.backdrop_path;if(!L.g)L.g=(d.genres||[]).map(g=>g.name)}return{e,d}}).catch(()=>null)));persist();
-  const el=$('#cal');if(!el)return;if(view==='mine'&&!$('.nowr')&&Object.values(lib).some(e=>e.kind==='tv'&&nextEpId(e)&&Object.keys(e.eps||{}).length)){drawMine();return}
-  const t00=new Date(today());const up=res.filter(r=>r&&r.d.next_episode_to_air&&r.d.next_episode_to_air.air_date&&Math.round((new Date(r.d.next_episode_to_air.air_date)-t00)/864e5)>2).map(r=>({e:r.e,n:r.d.next_episode_to_air})).sort((a,b)=>a.n.air_date.localeCompare(b.n.air_date));
-  if(!up.length){el.innerHTML='<div class="msg">Nessun altro episodio annunciato per le serie in cui sei in pari.</div>';return}
-  const t0=new Date(today());
-  el.innerHTML=up.map(({e,n})=>{const d=new Date(n.air_date),diff=Math.round((d-t0)/864e5);
-    const when=diff<=0?'Oggi':diff===1?'Domani':'tra '+diff+' giorni';
-    return `<button class="calr" data-cal="tv:${e.id}"><div class="d"><b>${d.getDate()}</b><span class="small">${d.toLocaleDateString('it-IT',{month:'short'})}</span></div>
-     <div><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${n.season_number} E${n.episode_number}${n.name?' · '+esc(n.name):''}</div><div class="small" style="color:var(--cyan)">${when}</div></div></button>`}).join('')+(up.length>4?`<button class="btn ghost more4" data-expand="cal">Mostra tutti (${up.length})</button>`:'');
+async function loadCal(){const el0=$('#cal');if(!el0)return;
+  const tv=Object.entries(lib).filter(([k,e])=>e.kind==='tv'&&(Object.keys(e.eps||{}).length||e.want)).sort((a,b)=>lastAct(b[1])-lastAct(a[1])).slice(0,45);
+  const mv=Object.entries(lib).filter(([k,e])=>e.kind==='movie'&&e.want&&!e.seen).slice(0,30);
+  if(!tv.length&&!mv.length){el0.innerHTML='<div class="msg">Qui vedi quando escono i nuovi episodi delle serie e degli anime che segui, e i film che hai messo in "Da vedere".</div>';return}
+  const td=today(),t0=new Date(td),up=[];
+  await pool([...tv.map(x=>['tv',x]),...mv.map(x=>['movie',x])],4,async([kind,[k,e]])=>{try{const id=k.split(':')[1];const d=await api('/'+kind+'/'+id);
+    if(kind==='tv'){const L=lib[k];if(L){L.seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);L.bd=d.backdrop_path;if(!L.g)L.g=(d.genres||[]).map(g=>g.name)}
+      const ne=d.next_episode_to_air;
+      if(ne&&ne.air_date&&ne.season_number>0&&ne.air_date>=td)up.push({k,kind,e,date:ne.air_date,sub:`S${ne.season_number} E${ne.episode_number}${ne.name&&!/^(episodio|episode)\s*\d+$/i.test(ne.name)?' · '+ne.name:''}`,tag:ne.episode_number===1?(ne.season_number===1?'Prima puntata':'Nuova stagione'):''});
+      else if(!Object.keys(e.eps||{}).length&&d.first_air_date&&d.first_air_date>=td)up.push({k,kind,e,date:d.first_air_date,sub:'Prima puntata',tag:'Nuova serie'})}
+    else if(d.release_date&&d.release_date>=td)up.push({k,kind,e,date:d.release_date,sub:'Film',tag:'In uscita'})}catch(err){}});
+  persist();const el=$('#cal');if(!el)return;
+  if(view==='mine'&&!$('.nowr')&&Object.values(lib).some(e=>e.kind==='tv'&&nextEpId(e)&&Object.keys(e.eps||{}).length)){drawMine();return}
+  up.sort((a,b)=>a.date.localeCompare(b.date)||a.e.title.localeCompare(b.e.title));
+  if(!up.length){el.innerHTML='<div class="msg">Per ora non è annunciato niente di nuovo per quello che segui. Appena esce una data, la trovi qui.</div>';return}
+  el.innerHTML=up.map(({k,kind,e,date,sub,tag})=>{const d=new Date(date),diff=Math.round((d-t0)/864e5);
+    const when=diff<=0?'Oggi':diff===1?'Domani':diff<7?'tra '+diff+' giorni':diff<60?'tra '+Math.round(diff/7)+' settimane':'tra '+Math.round(diff/30)+' mesi';
+    return `<button class="calr" data-cal="${k}">${e.poster?`<img src="${pimg(e.poster)}" alt="" style="width:40px;height:60px;object-fit:cover;border-radius:6px;flex:0 0 auto">`:''}<div class="d"><b>${d.getDate()}</b><span class="small">${d.toLocaleDateString('it-IT',{month:'short'})}</span></div>
+     <div style="flex:1;min-width:0;text-align:left"><div style="font-weight:600">${esc(e.title)}</div><div class="small">${esc(sub)}${tag?` · <span style="color:var(--yellow)">${tag}</span>`:''}</div><div class="small" style="color:${diff<=0?'var(--yellow)':'var(--cyan)'}">${when}</div></div></button>`}).join('')+(up.length>4?`<button class="btn ghost more4" data-expand="cal">Mostra tutti (${up.length})</button>`:'');
 }
 // ---------- importazione da altre app ----------
 let IMP={items:[],busy:false};
@@ -1354,14 +1363,14 @@ function drawMine(){
   const sec=(h,list,empty,f,key)=>{LIBSEC[key]={h,list,f};return `<div class="sech"><h2>${h} <span class="small">· ${list.length}</span></h2>${list.length>4?`<button class="linkbtn" data-libsec="${key}">Vedi tutte ›</button>`:''}</div>`+(list.length?`<div class="grid">${list.slice(0,4).map(f).join('')}</div>${list.length>4?`<button class="btn ghost more4" data-libsec="${key}">Vedi tutte (${list.length})</button>`:''}`:`<div class="msg">${empty}</div>`)};
   const follow=all.filter(e=>e.kind==='tv'&&Object.keys(e.eps||{}).length&&!nextEpId(e)).sort((a,b)=>lastAct(b)-lastAct(a)).slice(0,40);
   const now=going.map(e=>({e,n:nextEpId(e)})).filter(x=>x.n);
-  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Tocca le locandine o importa da altre app</span></span><span>›</span></button><div id="tonight"></div><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
+  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Tocca le locandine o importa da altre app</span></span><span>›</span></button><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
      <button class="tx" data-k="tv" data-id="${e.id}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}<span class="nwb" data-nw="${e.id}"></span></div></button>
-     <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>${now.length>4?`<button class="btn ghost more4" data-expand="now">Mostra tutti (${now.length})</button>`:''}`:'<div class="msg">Apri una serie da Scopri e spunta gli episodi che hai visto: qui trovi sempre il prossimo da guardare e lo segni con un tocco.</div>'}
-  <h2 style="margin-top:26px">In arrivo</h2><div class="small" style="margin:-6px 0 10px">I prossimi episodi delle serie in cui sei in pari</div><div id="cal" class="cal">${follow.length?'<div class="small">Cerco i prossimi episodi…</div>':'<div class="msg">Quando sei in pari con una serie (hai visto tutti gli episodi usciti), qui vedi quando esce il prossimo.</div>'}</div>`+sec('Serie finite',done,'Quando completi tutti gli episodi usciti di una serie, la trovi qui.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},(n=>'✓ '+n+(n===1?' episodio':' episodi'))(Object.keys(e.eps).length)),'done')
+     <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>`:'<div class="msg">Apri una serie da Scopri e spunta gli episodi che hai visto: qui trovi sempre il prossimo da guardare e lo segni con un tocco.</div>'}
+  <h2 style="margin-top:26px">📅 In arrivo</h2><div class="small" style="margin:-6px 0 10px">Nuovi episodi, nuove stagioni e film in uscita di quello che segui</div><div id="cal" class="cal"><div class="small">Cerco cosa sta per uscire…</div></div>`+sec('Serie finite',done,'Quando completi tutti gli episodi usciti di una serie, la trovi qui.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},(n=>'✓ '+n+(n===1?' episodio':' episodi'))(Object.keys(e.eps).length)),'done')
    +sec('Da vedere',want,'Nessun titolo salvato. Nella scheda di una serie o di un film premi “Da vedere”.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},'Da vedere'),'want')
    +sec('Film visti',films,'Nessun film segnato come visto.',t,'films')+libMangaHtml()
    +`<h2 style="margin-top:26px">Le tue liste</h2>${listsHtml()}</div>`;
-  if(follow.length)loadCal(follow);if(libQ)drawLibRes();loadNewEps();drawFloat();
+  loadCal();if(libQ)drawLibRes();loadNewEps();drawFloat();
 }
 
 // ---------- Quiz ----------
