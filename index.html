@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.24.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.24.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1137,7 +1137,7 @@ const label={serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',novel:'Novel'
 const skelGrid=(n=6)=>`<div class="sk" style="height:22px;width:55%;border-radius:8px;margin:8px 0 18px"></div><div class="grid">${Array.from({length:n},()=>'<div><div class="sk" style="aspect-ratio:2/3;border-radius:14px"></div><div class="sk" style="height:14px;width:80%;border-radius:6px;margin-top:10px"></div></div>').join('')}</div>`;
 function tile(x,sub){if(x.person)return `<button class="it" data-person="${x.id}"><div class="p">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><span class="tag" style="color:var(--ink)">Persona</span><div class="t">${esc(x.title)}</div><div class="s">${esc(x.dept==='Acting'?'Attore/attrice':x.dept||'')}</div></button>`;
   return `<button class="it" data-k="${x.kind}" data-id="${x.id}">
-  <div class="p">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div>
+  <div class="p">${x.poster||x.cat==='novel'?`<img loading="lazy" src="${pimg(x.poster||genCover(x.title))}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div>
   ${label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]?`<span class="tag ${x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')}">${x.nov?'Novel':label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]}</span>`:''}${libBadge(x)}
   <div class="t">${esc(x.title)}</div><div class="s">${esc(sub??x.year)}</div></button>`}
 function libState(x){const e=lib[x.kind+':'+x.id];if(!e)return '';if(x.kind==='manga')return e.ch?(e.chTot&&e.ch>=e.chTot?'seen':'going'):e.want?'want':'';if(x.kind==='movie')return e.seen?'seen':e.want?'want':'';
@@ -2660,6 +2660,10 @@ function anLinkPick(i){const x=AN_RES[i],ok='manga:'+AN_ID,e=lib[ok];if(!x||!e)r
   const n=lib[k]||(lib[k]={kind:'manga',cat:'novel',nov:1,web:1,title:x.title,poster:x.poster||'',ch:0,nch:0,g:x.g||[]});
   n.u='cap';n.nch=Math.max(n.nch||0,e.nch||0);n.base=Math.max(n.base||0,e.base||0);if(x.chs)n.capTot=x.chs;n.ld=today();if(e.want)n.want=true;
   delete lib[ok];afterChange();closeSheet();openManga(x.id);toast('📖 Collegata al catalogo')}
+
+function openUnlNovel(){const e=lib['manga:'+cur.id];if(!e)return;AN_ID=cur.id;sheetKind='';sheet('✏️ Rinomina',`<p class="small">Se Divano l'ha collegata alla novel sbagliata, scrivi il nome giusto: diventa una novel tua, con il capitolo a cui sei arrivato. Poi, se vuoi, puoi cercarla di nuovo nel catalogo.</p><input class="field" id="anNew2" maxlength="80" value="${esc(e.title)}" style="width:100%;margin:6px 0 14px"><button class="btn" id="anUnlGo" style="width:100%">Salva</button>`)}
+function anUnlink(){const v=($('#anNew2').value||'').replace(/\s+/g,' ').trim().slice(0,80),ok='manga:'+AN_ID,e=lib[ok];if(!v||!e){toast('Scrivi un nome');return}
+  const n=e.u==='vol'?0:(e.nch||0);const id=addCustomNovel(v,n,{});const c=lib['manga:'+id];c.base=e.base||0;if(e.want)c.want=true;delete lib[ok];afterChange();closeSheet();openCustom(id);toast('Nome cambiato')}
 // importazione lista novel
 const NV_IMP={rows:[]};
 function parseNovLine(l){let t=String(l||'').replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{1F3FB}-\u{1F3FF}]/gu,' ').replace(/\s+/g,' ').trim();if(!t)return null;
@@ -2719,7 +2723,7 @@ function drawManga(){const sh=$('#sheet');const k='manga:'+cur.id,e=lib[k],U=nov
   const pct=tot?Math.min(100,Math.round(ch/tot*100)):0;
   sh.innerHTML=`<button class="back" id="close">← Indietro</button>
    <div class="bdhero">${cur.banner?`<img src="${esc(cur.banner)}" alt="">`:''}<div class="grad"></div></div>
-   <div class="hero"><div class="p">${cur.poster||cur.custom?`<img src="${esc(cur.poster||genCover(cur.title))}" alt="">`:''}</div>
+   <div class="hero"><div class="p">${cur.poster||cur.web?`<img src="${esc(cur.poster||genCover(cur.title))}" alt="">`:''}</div>
     <div><span class="tag ${cur.nov?'novel':'manga'}" style="position:static">${cur.nov?(cur.web?'Web novel':'Light novel'):'Manga'}</span><h3>${esc(cur.title)}</h3>
      <div class="small">${esc(cur.year)}${cur.nov?(cur.custom?' · aggiunta da te':(cur.chTot?' · '+cur.chTot+' volumi':(cur.web?'':' · in corso'))+(cur.capTot?' · '+cur.capTot+' capitoli':'')):(tot?' · '+tot+' capitoli':' · in corso')+(cur.vol?' · '+cur.vol+' volumi':'')}</div>
      <div class="small">${esc((cur.g||[]).join(', '))}</div>
@@ -2731,7 +2735,7 @@ function drawManga(){const sh=$('#sheet');const k='manga:'+cur.id,e=lib[k],U=nov
      <div id="listBox"></div>
      ${cur.desc?`<p id="mDesc">${esc(cur.descIt||cur.desc)}</p><div class="small" style="margin-bottom:12px" id="mDescN">${cur.descIt?'Trama tradotta automaticamente da AniList.':'Traduco la trama in italiano…'}</div>`:''}
      ${cur.staff.length?`<div class="ct">Autori</div><div class="small" style="margin-bottom:16px">${esc(cur.staff.join(' · '))}</div>`:''}
-     ${cur.read?`<a class="btn ghost" href="${esc(cur.read)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">📖 Leggi su ${esc((cur.read.match(/(webnovel|royalroad|wuxiaworld|scribblehub)/i)||['','il sito ufficiale'])[1].replace(/^./,c=>c.toUpperCase()))}</a>`:''}${cur.mb?`<div class="small" style="margin-bottom:16px">${cur.mbSt?'Stato: '+esc(cur.mbSt)+' · ':''}Dati da <a href="${esc(cur.mbUrl||'https://mangabaka.org')}" target="_blank" rel="noopener">MangaBaka</a>${cur.mbSrc&&cur.mbSrc.length?' (fonti: '+esc(cur.mbSrc.join(', '))+')':''}</div>`:''}${cur.mu?`<div class="small" style="margin-bottom:16px">${cur.muSt?esc(cur.muSt)+' · ':''}Dati da <a href="${esc(cur.muUrl||'https://www.mangaupdates.com')}" target="_blank" rel="noopener">MangaUpdates</a></div>`:''}${cur.custom?`<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn ghost" id="anRen" style="flex:1">✏️ Rinomina</button><button class="btn ghost" id="anLink" style="flex:1">🔎 Cerca nel catalogo</button></div><a class="btn ghost" href="https://www.webnovel.com/search?keywords=${encodeURIComponent(cur.title)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:10px">📖 Cerca su Webnovel</a><div class="small" style="margin-bottom:16px">Novel aggiunta da te. <button class="linkbtn" id="anDel">Togli dalla Libreria</button></div>`:''}</div>`;
+     ${cur.read?`<a class="btn ghost" href="${esc(cur.read)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:12px">📖 Leggi su ${esc((cur.read.match(/(webnovel|royalroad|wuxiaworld|scribblehub)/i)||['','il sito ufficiale'])[1].replace(/^./,c=>c.toUpperCase()))}</a>`:''}${cur.web&&!cur.custom&&lib['manga:'+cur.id]?`<button class="btn ghost" id="anUnl" style="width:100%;margin-bottom:10px">✏️ Non è questa? Rinomina</button>`:''}${cur.mb?`<div class="small" style="margin-bottom:16px">${cur.mbSt?'Stato: '+esc(cur.mbSt)+' · ':''}Dati da <a href="${esc(cur.mbUrl||'https://mangabaka.org')}" target="_blank" rel="noopener">MangaBaka</a>${cur.mbSrc&&cur.mbSrc.length?' (fonti: '+esc(cur.mbSrc.join(', '))+')':''}</div>`:''}${cur.mu?`<div class="small" style="margin-bottom:16px">${cur.muSt?esc(cur.muSt)+' · ':''}Dati da <a href="${esc(cur.muUrl||'https://www.mangaupdates.com')}" target="_blank" rel="noopener">MangaUpdates</a></div>`:''}${cur.custom?`<div class="row" style="gap:8px;margin-bottom:10px"><button class="btn ghost" id="anRen" style="flex:1">✏️ Rinomina</button><button class="btn ghost" id="anLink" style="flex:1">🔎 Cerca nel catalogo</button></div><a class="btn ghost" href="https://www.webnovel.com/search?keywords=${encodeURIComponent(cur.title)}" target="_blank" rel="noopener" style="display:block;text-align:center;margin-bottom:10px">📖 Cerca su Webnovel</a><div class="small" style="margin-bottom:16px">Novel aggiunta da te. <button class="linkbtn" id="anDel">Togli dalla Libreria</button></div>`:''}</div>`;
   drawListBox()}
 function setChapters(n){const[k,e]=mangaEntry();const U=novU(),F=U==='cap'?'nch':'ch',tot=U==='cap'?(cur.capTot||0):(e.chTot||0);n=Math.max(0,Math.round(+n||0));if(tot)n=Math.min(n,tot);const prev=e[F]||0;if(n===prev){drawManga();return}
   if(cur.nov&&!e.u)e.u=U;e[F]=n;e.ld=today();if(n>0)e.want=false;const diff=n-prev;
@@ -3383,6 +3387,8 @@ document.addEventListener('click',async ev=>{
   const nvt=t.closest('[data-nvt]');if(nvt){const r=NV_IMP.rows[+nvt.dataset.nvt];r.pick=r.pick?null:r.cand;nvt.closest('.nvr').outerHTML=nvRowHtml(r,+nvt.dataset.nvt);return}
   if(t.id==='anGo'){const ti=($('#anTitle').value||'').trim();if(!ti){toast('Scrivi il titolo');return}const id=addCustomNovel(ti,$('#anCh').value,{imp:1});afterChange();closeSheet();openCustom(id);toast('📖 Aggiunta alla Libreria');return}
   if(t.id==='anRen'){openRenNovel();return}
+  if(t.id==='anUnl'){openUnlNovel();return}
+  if(t.id==='anUnlGo'){anUnlink();return}
   if(t.id==='anRenGo'){const v=($('#anNew').value||'').replace(/\s+/g,' ').trim().slice(0,80);const e=lib['manga:'+AN_ID];if(!v||!e){toast('Scrivi un nome');return}e.title=v;afterChange();closeSheet();openCustom(AN_ID);toast('Nome cambiato');return}
   if(t.id==='anLink'){openLinkNovel();return}
   if(t.id==='anQGo'){anSearch();return}
