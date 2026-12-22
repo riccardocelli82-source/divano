@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.28.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.28.1';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1383,6 +1383,7 @@ function drawMine(){
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const hash=str=>[...str].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const qChips=()=>Object.entries(QTH).map(([k,x])=>{const f=qFull(me.quiz[qKey(k)]);return `<button class="hchip ${f?'done':'hot'}" data-go="quiz" data-qth="${k}"><span class="hci">${x.ic}</span><b>Quiz ${x.n.toLowerCase()}</b><span class="small">${f?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>`}).join('');
 // titoli tra cui il quiz pesca ogni giorno (id di AniList): solo opere molto conosciute, una voce per saga
 const QZ_AN=[16498,101922,113415,1535,21459,11061,21087,21,20605,5114,20,11757,127230,101759,21355,21507,20755,20665,21234,97940,9253,20464,101291,140960,101921,105333,101348,124080,21827,4224,20613,19815,20447,269,20789,21202,1575,99423,20623,30,154587,12189,19,10087,161645,5081,115230,150672,116589,137822,20829,9756,21776,103572,130298,133965,114535,105334,100388,113813,101165,2167,116006,918,151801,6746,20661,153288,141391,7054,11771];
 const QZ_MA=[105778,105398,101517,30002,30013,53390,87216,63327,34632,85486,74347,30656,108556,30642,87423,106130,72451,30012,86635,132029,102988,30026,30003,86123,30001,117195,120760,97852,87170,65243,101583,30021,85143,30011,100994,85135,125828,98416,31133,30436,118586,98263,74489,30025,46765,107237,30051,169355,98842,30564,30908,100230,107098,101233,30583,111233,86310,54692,99943,114960,30028,33031,30598,86082,61499,132182,30336,74485,69883,51525,30042,30745,86559,44790,98587,55132,75757,30664,39711];
@@ -2993,8 +2994,8 @@ function drawFloat(){let f=$('#floatB');if(!f){f=document.createElement('div');f
   f.innerHTML=(adv?`<button class="fbub" id="openAdv" aria-label="Calendario dell'Avvento: apri la casella di oggi">🎄<i></i></button>`:'')+(!qd||!sdd?`<button class="fbub" id="fGames" aria-label="Giochi di oggi">🎮<i></i></button>`:'')}
 function openFGames(){const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
   const el=document.createElement('div');el.className='modal';el.id='fgM';
-  el.innerHTML=`<div style="text-align:left"><div class="ct">🎮 Giochi di oggi</div><div class="small" style="margin-bottom:12px">Monete ogni giorno: quando li hai finiti la bolla sparisce fino a domani.</div><div class="hchips">
-   <button class="hchip ${qd?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qd?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
+  el.innerHTML=`<div style="text-align:left"><div class="ct">🎮 Giochi di oggi</div><div class="small" style="margin-bottom:12px">Monete ogni giorno: quando li hai finiti la bolla sparisce fino a domani.</div><div class="hchips qths">
+   ${qChips()}
    <button class="hchip ${sdd?'done':'hot'}" data-game="sdle"><span class="hci">🟩</span><b>Seriedle</b><span class="small">${sdd?'Fatto ✓':'#'+sdleNum()}</span></button>
    <button class="hchip" data-game="hl"><span class="hci">⬆️</span><b>Più o meno</b><span class="small">record ${(me.hl||{}).best||0}</span></button></div>
    <button class="btn ghost" id="fgNo" style="width:100%;margin-top:12px">Chiudi</button></div>`;
@@ -3126,8 +3127,8 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
     ${uid()&&myProf?row('data-chats="1"','✉️','Messaggi'+(MSGN?` <span class="chb">${MSGN}</span>`:''),'Scrivi ai tuoi amici'):''}
     ${row('id="openFriends"','👥','Amici','Cerca amici, classifica e attività')}
     ${row('data-invite="1"','💌','Invita amici',uid()?'100 monete e un oggetto esclusivo a testa':'Manda il link di Divano')}</div>
-   <div class="dsec">🎮 Giochi</div><div class="hchips">
-    <button class="hchip ${qDone?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qDone?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
+   <div class="dsec">🎮 Giochi</div><div class="hchips qths">
+    ${qChips()}
     <button class="hchip ${sd&&sd.done?'done':'hot'}" data-game="sdle"><span class="hci">🟩</span><b>Seriedle</b><span class="small">${sd&&sd.done?(sd.won?'Fatto ✓':'Domani'):'#'+sdleNum()}</span></button>
     <button class="hchip" data-game="hl"><span class="hci">⬆️</span><b>Più o meno</b><span class="small">record ${(me.hl||{}).best||0}</span></button></div>
    ${challengesHtml()}
