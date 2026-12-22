@@ -444,7 +444,7 @@ html.locked,html.locked body{overflow:hidden}
 #lvM .conf{position:absolute;inset:0;pointer-events:none}#lvM .conf i{position:absolute;top:35%;width:8px;height:12px;border-radius:2px;opacity:0;animation:advConf 1.4s ease-out both}
 .votec{background:rgba(255,226,61,.06);border:1px solid rgba(255,226,61,.35);border-radius:14px;padding:12px}.votec .chips{flex-wrap:wrap}.votec.glow{animation:vglow 1.6s ease-out 2}
 @keyframes vglow{0%{box-shadow:0 0 0 rgba(255,226,61,0)}40%{box-shadow:0 0 22px rgba(255,226,61,.7)}100%{box-shadow:0 0 0 rgba(255,226,61,0)}}
-.qimg.wide{width:100%;max-width:520px;aspect-ratio:16/9}.qimg.wide img{width:100%;height:100%;object-fit:cover}.qimg.blur img{filter:blur(7px) saturate(1.2);transform:scale(1.08)}.qimg img{transition:filter .5s}
+.qimg.wide{width:100%;max-width:520px;aspect-ratio:16/9}.qimg.wide img{width:100%;height:100%;object-fit:cover}.qimg.blur img{filter:blur(7px) saturate(1.2);transform:scale(1.08)}.qimg img{transition:filter .5s}.qimg.cov.blur img{filter:blur(4px)}.qths{margin-bottom:14px}.qths .hchip b{white-space:normal;overflow:visible;line-height:1.2;font-size:13px;min-height:31px;display:flex;align-items:center}.qths .hchip.cur{border-color:var(--pink);box-shadow:0 0 12px color-mix(in srgb,var(--pink) 45%,transparent) inset}
 .boxprev{font-size:46px;animation:advShake 2.4s ease-in-out infinite}
 .av.f-holo{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(120deg,#ff9ff3,#feca57,#48dbfb,#1dd1a1,#ff9ff3) border-box;background-size:100% 100%,300% 300%;animation:cvmove 4s linear infinite;box-shadow:0 0 18px rgba(72,219,251,.6)}
 .av.f-pulse{border-color:#ff2b6a;animation:fpulse 1.1s ease-in-out infinite}@keyframes fpulse{0%,100%{box-shadow:0 0 6px #ff2b6a}50%{box-shadow:0 0 26px #ff2b6a,0 0 4px #fff}}
@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.27.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.28.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -756,6 +756,12 @@ function load(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let key=load('divano_key','');
 let lib=load('divano_lib',{});
+let quizCache={},qTheme=null;
+const QTH={sf:{ic:'🎬',n:'Serie e film',l:'Quiz serie TV e film',d:'serie TV e film'},am:{ic:'🗾',n:'Anime e manga',l:'Quiz anime e manga',d:'anime e manga'},ln:{ic:'📖',n:'Light novel',l:'Quiz light novel',d:'light novel e web novel'}};
+const qTh=()=>qTheme||(qTheme=QTH[me.qth]?me.qth:'sf');
+const qKey=(th=qTh(),d=today())=>d+(th==='sf'?'':'#'+th);
+const qFull=q=>!!(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5);
+const qAny=(d=today())=>Object.keys(QTH).some(th=>qFull(me.quiz[qKey(th,d)]));
 const freshMe=()=>({name:'',bio:'',photo:'',cover:'',show:[],lists:[],spent:0,owned:['av0','fr0','th0','nc0','em0'],avatar:'av0',frame:'fr0',theme:'th0',quiz:{},log:{}});
 let me=Object.assign(freshMe(),load('divano_me',{}));me.log=me.log||{};me.lists=me.lists||[];me.show=me.show||[];
 const persistLocal=()=>{save('divano_lib',lib);save('divano_me',me)};
@@ -1025,7 +1031,7 @@ function totals(){const o={serie:0,anime:0,film:0,eps:0,films:0,animeEps:0,finis
   }
   o.xp=o.serie+o.anime+o.film+o.manga;o.L=levelOf(o.xp);o.lv=o.L.l;o.fgN=Object.keys(o.fg).length;o.cl={};for(const[c]of KCATS)o.cl[c]=catLevel(o[c]).l;
   o.quizC=Object.values(me.quiz).reduce((s,d)=>s+(d.right||0)*C_QUIZ+((d.right||0)>=5?C_PERFECT:0),0);
-  o.dayRun=runOf(d=>me.log[d]);o.quizRun=runOf(d=>me.quiz[d]&&me.quiz[d].ans&&me.quiz[d].ans.filter(x=>x!==undefined&&x!==null).length>=3);
+  o.dayRun=runOf(d=>me.log[d]);o.quizRun=runOf(d=>Object.keys(QTH).some(th=>{const q=me.quiz[qKey(th,d)];return q&&q.ans&&q.ans.filter(x=>x!=null).length>=3}));
   o.activeDays=Object.keys(me.log).length;o.perfect=Object.values(me.quiz||{}).filter(d=>(d.right||0)>=5).length;o.genresN=Object.keys(o.genres).length;o.advN=Math.max(0,...Object.values(me.adv||{}).map(y=>Object.keys(y||{}).length));
   o.medals=MEDALS.filter(m=>m.t(o)).map(m=>m.id);
   o.streakC=streakCoins();o.bonusC=Object.values(me.bonus||{}).reduce((a,b)=>a+(+b||0),0);
@@ -1377,11 +1383,46 @@ function drawMine(){
 function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>17;s^=s<<5;s>>>=0;return s/4294967296}}
 const hash=str=>[...str].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
 const shuffle=(a,r)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let quizCache=null;
-async function buildQuiz(day){
-  if(quizCache&&quizCache.day===day)return quizCache.qs;
+// titoli tra cui il quiz pesca ogni giorno (id di AniList): solo opere molto conosciute, una voce per saga
+const QZ_AN=[16498,101922,113415,1535,21459,11061,21087,21,20605,5114,20,11757,127230,101759,21355,21507,20755,20665,21234,97940,9253,20464,101291,140960,101921,105333,101348,124080,21827,4224,20613,19815,20447,269,20789,21202,1575,99423,20623,30,154587,12189,19,10087,161645,5081,115230,150672,116589,137822,20829,9756,21776,103572,130298,133965,114535,105334,100388,113813,101165,2167,116006,918,151801,6746,20661,153288,141391,7054,11771];
+const QZ_MA=[105778,105398,101517,30002,30013,53390,87216,63327,34632,85486,74347,30656,108556,30642,87423,106130,72451,30012,86635,132029,102988,30026,30003,86123,30001,117195,120760,97852,87170,65243,101583,30021,85143,30011,100994,85135,125828,98416,31133,30436,118586,98263,74489,30025,46765,107237,30051,169355,98842,30564,30908,100230,107098,101233,30583,111233,86310,54692,99943,114960,30028,33031,30598,86082,61499,132182,30336,74485,69883,51525,30042,30745,86559,44790,98587,55132,75757,30664,39711];
+const QZ_F='id type format countryOfOrigin title{romaji english} startDate{year} coverImage{large} studios(isMain:true){nodes{name}} staff(perPage:8){edges{role node{name{full}}}} characters(role:MAIN,perPage:3){nodes{id name{full} image{large}}}';
+const qzRank=(a,seed,f=x=>x)=>a.map(x=>[hash(seed+':'+f(x)),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+const qzN=m=>{const st=((m.staff||{}).edges||[]).find(e=>/^(original )?(story|creator)/i.test(e.role)&&!/assist/i.test(e.role));return{id:m.id,g:m.format==='NOVEL'?'novel':m.type==='ANIME'?'anime':'manga',title:alTitle(m),year:(m.startDate||{}).year||0,poster:(m.coverImage||{}).large||'',
+  studio:(((m.studios||{}).nodes||[])[0]||{}).name||'',author:st?st.node.name.full.replace(/\s+/g,' ').trim():'',chars:((m.characters||{}).nodes||[]).filter(c=>c.image&&c.image.large&&!/default/.test(c.image.large)).map(c=>({n:c.name.full,i:c.image.large})),cn:m.countryOfOrigin||''}};
+async function qzPool(th,seed){let ms;
+  if(th==='am'){const ids=[...qzRank(QZ_AN,seed).slice(0,16),...qzRank(QZ_MA,seed).slice(0,16)];ms=(await al(`query($i:[Int]){Page(perPage:50){media(id_in:$i,isAdult:false){${QZ_F}}}}`,{i:ids})).Page.media}
+  else{const one=(n,c)=>al(`query($n:Int${c?',$c:CountryCode':''}){Page(perPage:$n){media(type:MANGA,format:NOVEL,sort:POPULARITY_DESC,isAdult:false${c?',countryOfOrigin:$c':''}){${QZ_F}}}}`,c?{n,c}:{n}).then(d=>d.Page.media);
+    const rs=await Promise.all([one(50),one(15,'KR').catch(()=>[]),one(15,'CN').catch(()=>[])]);const seen=new Set();ms=rs.flat().filter(m=>!seen.has(m.id)&&seen.add(m.id))}
+  return qzRank(ms.map(qzN).filter(x=>x.title&&x.poster&&x.year),seed,x=>x.id)}
+async function buildThemeQuiz(day,th){const seed=day+th,r=rng(hash(seed)),pool=await qzPool(th,seed),qs=[],used=new Set();
+  const tk=t=>t.toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,9),mark=x=>used.add(tk(x.title)),free=(g,f=()=>true)=>pool.find(x=>x.g===g&&!used.has(tk(x.title))&&f(x));
+  // tre titoli sbagliati: mai della stessa saga, dello stesso autore o con lo stesso personaggio
+  const wrong=x=>{const out=[],ks=new Set([tk(x.title)]);for(const y of qzRank(pool.filter(p=>p.g===x.g),seed+x.id,p=>p.id)){if(ks.has(tk(y.title))||(x.author&&y.author===x.author)||y.chars.some(c=>x.chars.some(d=>d.n===c.n)))continue;ks.add(tk(y.title));out.push(y);if(out.length===3)break}return out};
+  const W={anime:['questo anime','un anime','anime'],manga:['questo manga','un manga','manga'],novel:['questa novel','una novel','novel']};
+  const add=(x,q,n=4)=>{if(q.opts.length===n&&new Set(q.opts).size===n){mark(x);qs.push({...q,g:x.g,opts:shuffle(q.opts,r)})}};
+  const cover=g=>{const x=free(g);if(!x)return;add(x,{type:'cover',img:x.poster,text:`Di quale ${W[g][2]} è questa copertina?`,opts:[x.title,...wrong(x).map(y=>y.title)],ans:x.title})};
+  const face=g=>{const x=free(g,x=>x.chars.length);if(!x)return;const c=x.chars[Math.floor(r()*x.chars.length)];add(x,{type:'char',face:c.i,who:c.n,text:`Da quale ${W[g][2]} viene questo personaggio?`,opts:[x.title,...wrong(x).map(y=>y.title)],ans:x.title})};
+  const field=(g,k,type,text)=>{const x=free(g,x=>x[k]);if(!x)return;const o=[...new Set(qzRank(pool.filter(p=>p.g===g&&p[k]),seed+k,p=>p.id).map(p=>p[k]))].filter(v=>v!==x[k]).slice(0,3);add(x,{type,about:x.title,text:text(x),opts:[x[k],...o],ans:x[k]})};
+  const year=g=>{const x=free(g);if(!x)return;const max=+day.slice(0,4),ys=new Set([x.year]);while(ys.size<4){const v=x.year+(r()<.5?-1:1)*(1+Math.floor(r()*6));if(v<=max)ys.add(v)}add(x,{type:'year',about:x.title,text:`In che anno è uscit${g==='novel'?'a la novel':g==='anime'?"o l'anime":'o il manga'} “${x.title}”?`,opts:[...ys].map(String),ans:String(x.year)})};
+  const older=g=>{const pk=[];for(const x of pool){if(x.g===g&&!used.has(tk(x.title))&&pk.every(p=>p.year!==x.year&&tk(p.title)!==tk(x.title)))pk.push(x);if(pk.length===4)break}if(pk.length<4)return;const f=pk.reduce((a,b)=>b.year<a.year?b:a);add(f,{type:'older',fem:g==='novel',text:`Quale ${g==='novel'?'di queste novel è uscita per prima':'di questi '+W[g][2]+' è uscito per primo'}?`,opts:pk.map(x=>x.title),ans:f.title,years:Object.fromEntries(pk.map(x=>[x.title,x.year]))})};
+  const CN={JP:'Giappone',KR:'Corea del Sud',CN:'Cina'};
+  const land=()=>{const w=['KR','CN','JP'][Math.floor(r()*3)],x=free('novel',x=>x.cn===w)||free('novel',x=>CN[x.cn]);if(!x)return;add(x,{type:'land',about:x.title,text:`Da quale Paese arriva la novel “${x.title}”?`,opts:Object.values(CN),ans:CN[x.cn]},3)};
+  const byAuthor=()=>{const x=free('novel',x=>x.author);if(!x)return;add(x,{type:'by',who:x.author,text:`Quale di queste novel è scritta da ${x.author}?`,opts:[x.title,...wrong(x).map(y=>y.title)],ans:x.title})};
+  const steps=th==='am'?[()=>cover('anime'),()=>face('anime'),()=>field('anime','studio','studio',x=>`Quale studio ha animato “${x.title}”?`),()=>older('anime'),()=>cover('manga'),()=>face('manga'),()=>field('manga','author','author',x=>`Chi ha scritto il manga “${x.title}”?`),()=>year('manga')]
+    :[()=>cover('novel'),()=>face('novel'),()=>field('novel','author','author',x=>`Chi ha scritto la novel “${x.title}”?`),land,()=>older('novel'),byAuthor,()=>year('novel')];
+  // anime e manga: sempre un misto dei due
+  const order=th==='am'?(()=>{const a=shuffle(steps.slice(0,4),r),b=shuffle(steps.slice(4),r);return[...shuffle([a[0],a[1],b[0],b[1],r()<.5?a[2]:b[2]],r),a[3],b[3],a[2],b[2]]})():shuffle(steps,r);
+  for(const f of order){f();if(qs.length===5)break}
+  if(qs.length<5)throw new Error('net');return qs}
+async function buildQuiz(day,th='sf'){
+  const key=qKey(th,day);if(quizCache[key])return quizCache[key];
+  if(th!=='sf'){const sv=load('divano_qz',{})||{};if(sv[key])return quizCache[key]=sv[key];
+    const qs=await buildThemeQuiz(day,th);const keep={};for(const k in sv)if(k.startsWith(today()))keep[k]=sv[k];keep[key]=qs;save('divano_qz',keep);return quizCache[key]=qs}
   const r=rng(hash(day));
   const[m,t]=await Promise.all([api('/movie/popular',{page:1+Math.floor(r()*5)}),api('/tv/popular',{page:1+Math.floor(r()*5)})]);
+  // dal 24/12 gli anime hanno il loro quiz: qui restano serie e film
+  if(day>='2026-12-24')for(const o of [m,t])o.results=o.results.filter(x=>!(x.original_language==='ja'&&(x.genre_ids||[]).includes(16)));
   const pool=shuffle([...m.results.map(x=>norm(x,'movie')),...t.results.map(x=>norm(x,'tv'))].filter(x=>x.poster&&x.year&&x.title),r);
   const qs=[];
   // 1: locandina
@@ -1414,9 +1455,17 @@ async function buildQuiz(day){
   {const tvs=shuffle(pool.filter(x=>x.kind==='tv'),r),mvs=shuffle(pool.filter(x=>x.kind==='movie'),r);if(tvs[0]&&mvs.length>=3){const odd=r()<.5;
     const one=odd?tvs[0]:mvs[0],rest=(odd?mvs:tvs).slice(odd?0:0,3);if(rest.length===3)qs.push({type:'kind',text:odd?'Quale di questi è una serie TV?':'Quale di questi è un film?',opts:shuffle([one.title,...rest.map(x=>x.title)],r),ans:one.title,kinds:Object.fromEntries([one,...rest].map(x=>[x.title,x.kind==='tv'?'serie':'film']))})}}
   const pickQ=shuffle(qs,r).slice(0,5);
-  quizCache={day,qs:pickQ};return pickQ;
+  return quizCache[key]=pickQ;
 }
 function qWhy(q){const A=`«${esc(q.ans)}»`;
+  if(q.type==='char')return `È <b>${esc(q.who)}</b>, da ${A}.`;
+  if(q.type==='studio')return `«${esc(q.about)}» è animato da <b>${esc(q.ans)}</b>.`;
+  if(q.type==='author')return `«${esc(q.about)}» è di <b>${esc(q.ans)}</b>.`;
+  if(q.type==='land')return `«${esc(q.about)}» arriva ${q.ans==='Giappone'?'dal <b>Giappone</b>':'dalla <b>'+q.ans+'</b>'}.`;
+  if(q.type==='by')return `${A} è di <b>${esc(q.who)}</b>.`;
+  if(q.type==='cover')return `È la copertina di ${A}.`;
+  if(q.type==='older'&&q.fem)return `${A} è uscita per prima, nel <b>${esc(q.years[q.ans])}</b>.`;
+  if(q.type==='year'&&q.g)return `«${esc(q.about)}» è del <b>${esc(q.ans)}</b>.`;
   if(q.type==='year')return `Uscita nel <b>${esc(q.ans)}</b>.`;
   if(q.type==='vote')return `${A} ha il voto più alto: <b>${(q.votes[q.ans]||0).toFixed(1)}</b> su 10.`;
   if(q.type==='older')return `${A} è uscito per primo, nel <b>${esc(q.years[q.ans])}</b>.`;
@@ -1425,16 +1474,18 @@ function qWhy(q){const A=`«${esc(q.ans)}»`;
   if(q.type==='plot')return `È la trama di ${A}.`;
   if(q.type==='scene')return `È una scena di ${A}.`;
   return `La risposta giusta è ${A}.`}
-function qMedia(q,answered){return (q.type==='poster'?`<div class="qimg"><img src="${pimg(q.img)}" alt=""></div>`:'')+(q.type==='scene'?`<div class="qimg wide ${answered?'':'blur'}"><img src="https://image.tmdb.org/t/p/w780${q.img}" alt=""></div>`:'')
+function qMedia(q,answered){if(q.type==='cover')return `<div class="qimg ${answered?'':'blur cov'}"><img src="${pimg(q.img)}" alt=""></div>`;if(q.type==='char')return `<div class="qimg"><img src="${pimg(q.face)}" alt=""></div>`;return (q.type==='poster'?`<div class="qimg"><img src="${pimg(q.img)}" alt=""></div>`:'')+(q.type==='scene'?`<div class="qimg wide ${answered?'':'blur'}"><img src="https://image.tmdb.org/t/p/w780${q.img}" alt=""></div>`:'')
   +(q.type==='actor'&&q.face?`<div class="qimg" style="width:110px"><img src="${pimg(q.face)}" alt=""></div>`:'')+(q.type==='plot'?`<p class="qplot">“${esc(q.plot)}”</p>`:'')}
 const qExtra=(q,o)=>q.votes?` <span class="small">· ${q.votes[o].toFixed(1)}</span>`:q.years?` <span class="small">· ${q.years[o]}</span>`:q.kinds?` <span class="small">· ${q.kinds[o]}</span>`:'';
 async function drawQuiz(){
-  const m=$('#main'),day=today();m.innerHTML='<div class="msg">Preparo il quiz di oggi…</div>';
-  try{const qs=await buildQuiz(day);const st=me.quiz[day]||{ans:[],right:0};
+  const m=$('#main'),day=today(),th=qTh(),T=QTH[th],key=qKey(th,day);
+  const tabs=`<div class="hchips qths">${Object.entries(QTH).map(([k,x])=>`<button class="hchip ${k===th?'cur':''}" data-qth="${k}"><span class="hci">${x.ic}</span><b>${x.n}</b><span class="small">${qFull(me.quiz[qKey(k,day)])?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>`).join('')}</div>`;
+  if(!quizCache[key])m.innerHTML=tabs+'<div class="msg">Preparo il quiz di oggi…</div>';
+  try{const qs=await buildQuiz(day,th);if(view!=='quiz'||qTh()!==th)return;const st=me.quiz[key]||{ans:[],right:0};
     if(st.ans.filter(x=>x!=null).length&&!st.v2){m.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:44px">✅</div><h2 style="margin:6px 0">Quiz di oggi già fatto</h2><div class="small">Hai fatto ${st.right} su 5 con la versione precedente. Da domani arriva il quiz nuovo con 8 tipi di domande!</div></div>`;return}
     const done=st.ans.filter(x=>x!=null).length===qs.length;
     const nAns=st.ans.filter(x=>x!=null).length,tot=qs.length*C_QUIZ+C_PERFECT;
-    m.innerHTML=`<div class="qhero"><div class="qcoin">🪙</div><div><h2 style="margin:0 0 4px">Quiz del giorno</h2><div class="small" style="color:var(--ink)">Rispondi a ${qs.length} domande e vinci fino a <b style="color:var(--yellow)">${tot} monete</b> da spendere nel Negozio.</div>
+    m.innerHTML=tabs+`<div class="qhero"><div class="qcoin">🪙</div><div><h2 style="margin:0 0 4px">${T.l}</h2><div class="small" style="color:var(--ink)">Rispondi a ${qs.length} domande e vinci fino a <b style="color:var(--yellow)">${tot} monete</b> da spendere nel Negozio.</div>
       <div class="small">${C_QUIZ} monete per ogni risposta giusta, +${C_PERFECT} se le indovini tutte. Si rinnova a mezzanotte.</div>
       <div class="bar" style="margin-top:10px"><i style="width:${Math.round(nAns/qs.length*100)}%;background:var(--yellow);box-shadow:0 0 8px var(--yellow)"></i></div><div class="small">${nAns} di ${qs.length} risposte</div></div></div>`+
     qs.map((q,i)=>{const a=st.ans[i]==null?undefined:st.ans[i];return `<div class="q"><div class="small">Domanda ${i+1} di ${qs.length}</div><h3>${esc(q.text)}</h3>
@@ -1442,13 +1493,13 @@ async function drawQuiz(){
       <div class="opts">${q.opts.map(o=>{let c='';if(a!==undefined){if(o===q.ans)c='ok';else if(o===a)c='ko'}
         return `<button class="opt ${c}" data-qi="${i}" data-o="${esc(o)}" ${a!==undefined?'disabled':''}>${esc(o)}${a!==undefined?qExtra(q,o):''}</button>`}).join('')}</div>${a!==undefined?`<div class="qwhy">${a===q.ans?'✅ Esatto!':'❌ Non era questa.'} ${qWhy(q)}</div>`:''}</div>`}).join('')+
     (done?`<div class="card" style="text-align:center"><div class="ct" style="font:600 20px Unbounded,sans-serif">${st.right} su ${qs.length}${st.right===qs.length?' · perfetto!':''}</div>
-      <div class="small" style="margin:6px 0 12px">Hai vinto <b style="color:var(--yellow)">${st.right*C_QUIZ+(st.right===qs.length?C_PERFECT:0)} monete</b>. Torna domani per un nuovo quiz.</div>
+      <div class="small" style="margin:6px 0 12px">Hai vinto <b style="color:var(--yellow)">${st.right*C_QUIZ+(st.right===qs.length?C_PERFECT:0)} monete</b>. Torna domani per un nuovo quiz${Object.keys(QTH).some(k=>!qFull(me.quiz[qKey(k,day)]))?', oppure prova un altro tema qui in alto':''}.</div>
       <button class="btn gold" data-go="shop">Spendile nel Negozio · ${totals().coins} monete</button>
       <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" id="qShare">📤 Condividi</button><button class="btn wa" data-wa="quiz">WhatsApp</button></div>
-      <button class="btn" data-chl="1" style="margin-top:10px">⚔️ Sfida un amico</button><div class="small" style="margin-top:6px">Gli mandi un link: fa le stesse domande e vedete chi vince.</div></div>`:'');
-  }catch(e){m.innerHTML=`<div class="msg">${errMsg(e)}</div>`}
+      <button class="btn" data-chl="1" style="margin-top:10px">⚔️ Sfida un amico</button><div class="small" style="margin-top:6px">Gli mandi un link: fa le stesse domande e vedete chi vince.</div></div>`:'')+(th==='sf'?'':'<div class="small" style="text-align:center;margin:14px 0">Dati e immagini da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>.</div>');
+  }catch(e){if(view==='quiz'&&qTh()===th)m.innerHTML=tabs+`<div class="msg">Non riesco a preparare questo quiz. Riprova tra un minuto.<br><button class="btn ghost" data-qth="${th}" style="margin-top:12px">Riprova</button></div>`}
 }
-function answerQuiz(i,o){const day=today();const qs=quizCache.qs;const st=me.quiz[day]||(me.quiz[day]={ans:[],right:0,v2:1});if(!st.v2&&st.ans.filter(x=>x!=null).length)return;st.v2=1;
+function answerQuiz(i,o){const day=qKey(),qs=quizCache[day];if(!qs)return drawQuiz();const st=me.quiz[day]||(me.quiz[day]={ans:[],right:0,v2:1});if(!st.v2&&st.ans.filter(x=>x!=null).length)return;st.v2=1;
   if(st.ans[i]!==undefined&&st.ans[i]!==null)return;st.ans[i]=o;if(!st.logged){st.logged=1;logAct(1)}const ok=o===qs[i].ans;if(ok)st.right++;(st.ok=st.ok||[])[i]=ok;
   if(st.ans.filter(x=>x!=null).length===qs.length&&!st.qd){st.qd=1;logType('qz')}
   const fin=st.ans.filter(x=>x!=null).length===qs.length&&st.right===qs.length;
@@ -1686,7 +1737,7 @@ function welTimer(el){const t0=Date.now();let sent=false,acted=false;
 let tutStep=0,tutPf=null;
 function tutSteps(){const st=[];if(!me.onb2){st.push({ic:'✅',t:'Segna quello che guardi',d:'Cerca una serie in <b>Scopri</b>, spunta gli episodi visti oppure tocca <b>“Ho visto tutta la serie”</b>. In <b>Libreria</b> trovi sempre il prossimo episodio da guardare.'});
    st.push({ic:'🏆',t:'Sali di livello',d:'Ogni episodio vale XP e monete. Sblocchi soprannomi, medaglie e oggetti nel <b>Negozio</b>. Torna ogni giorno per il quiz e la 🔥 serie di giorni.'});
-   st.push({ic:'🪙',t:'Le monete',d:'<b>Come si guadagnano:</b> 2 per ogni episodio, 5 per ogni film, 50 a ogni livello, fino a 70 con il quiz del giorno, più medaglie, sfide della settimana, 🔥 serie di giorni e inviti agli amici (100 a testa).<br><br><b>A cosa servono:</b> nel <b>Negozio</b> (tocca le monete in alto) compri avatar, cornici, copertine, colori del nome, emblemi e temi per personalizzare il tuo profilo. Gli amici vedono tutto!'});
+   st.push({ic:'🪙',t:'Le monete',d:'<b>Come si guadagnano:</b> 2 per ogni episodio, 5 per ogni film, 50 a ogni livello, fino a 70 con ognuno dei 3 quiz del giorno, più medaglie, sfide della settimana, 🔥 serie di giorni e inviti agli amici (100 a testa).<br><br><b>A cosa servono:</b> nel <b>Negozio</b> (tocca le monete in alto) compri avatar, cornici, copertine, colori del nome, emblemi e temi per personalizzare il tuo profilo. Gli amici vedono tutto!'});
    st.push({ic:'📥',t:'Hai già visto tante serie?',d:'In <b>Libreria → Importa da altre app</b> puoi caricarle da TV Time, Letterboxd, Trakt o IMDb, oppure incollare un elenco di titoli.'})}
   if(!isStandalone())st.push({install:1,ic:'📲',t:'Metti Divano sul telefono',d:''});return st}
 function installSteps(pf){const inapp=/Instagram|FBAN|FBAV|TikTok/.test(navigator.userAgent);
@@ -1711,7 +1762,7 @@ function showNews(){if($('#news')||$('#welcome')||$('#tut'))return;const el=docu
 function afterAuthTutorial(){closeWelcome();if(!me.tut)setTimeout(showTutorial,700)}
 const AUTHRET=/access_token/.test(location.hash);
 function quizPrompt(){return; // tolto: ora c'è la bolla 🎮 in Home
-if(window.VIAPROF_SKIP||$('#lSheet.open')||$('#instM')||$('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(q&&q.ans&&q.ans.filter(x=>x!=null).length>=5))return;me.qp=d;persistLocal();
+if(window.VIAPROF_SKIP||$('#lSheet.open')||$('#instM')||$('#lvM')||$('#chlM')||$('#onb')||$('#welcome')||$('#tut')||$('#news')||$('#giftM')||AUTHRET)return;const d=today(),q=me.quiz[d];if(me.qp===d||(qAny()))return;me.qp=d;persistLocal();
   const el=document.createElement('div');el.className='modal';el.id='qModal';
   el.innerHTML=`<div><div class="qcoin" style="font-size:54px">🪙</div><h2 style="margin:10px 0 6px">Quiz del giorno</h2><p class="small" style="color:var(--ink)">5 domande su serie, anime e film. Vinci fino a <b style="color:var(--yellow)">${5*C_QUIZ+C_PERFECT} monete</b> da spendere nel Negozio in avatar, cornici e colori!</p>
    <div class="row" style="justify-content:center;margin-top:16px"><button class="btn gold" data-qm="go">Gioca ora</button><button class="btn ghost" data-qm="later">Più tardi</button></div></div>`;
@@ -2571,12 +2622,12 @@ async function loadWeekRank(){const el=$('#wkBox');if(!el)return;
 
 // ---------- 6.6: sfida un amico al quiz ----------
 let CHL=null;
-async function makeChallenge(btn){const day=today(),st=me.quiz[day];if(!st)return;
+async function makeChallenge(btn){const th=qTh(),day=today(),ck=qKey(th,day),st=me.quiz[ck];if(!st)return;
   if(!uid()||!myProf){toast('Registrati gratis per sfidare un amico');openAuth('up');return}
   btn.disabled=true;const old=btn.textContent;btn.textContent='Preparo la sfida…';
-  try{me.chl=me.chl||{};let id=me.chl[day];
-    if(!id){const r=await sb('challenges',{method:'POST',body:{sender:uid(),day,sscore:st.right},prefer:'return=representation'});id=r[0].id;me.chl[day]=id;persist()}
-    const url=location.origin+location.pathname+'?sfida='+id,txt=`Ho fatto ${st.right}/5 al quiz di oggi su Divano 🎯 Riesci a battermi?`;
+  try{me.chl=me.chl||{};let id=me.chl[ck];
+    if(!id){const r=await sb('challenges',{method:'POST',body:{sender:uid(),day,sscore:st.right},prefer:'return=representation'});id=r[0].id;me.chl[ck]=id;persist()}
+    const url=location.origin+location.pathname+'?sfida='+id+(th==='sf'?'':'&t='+th),txt=`Ho fatto ${st.right}/5 al quiz di oggi su ${QTH[th].d} di Divano 🎯 Riesci a battermi?`;
     try{if(navigator.share){await navigator.share({title:'Sfida su Divano',text:txt,url});btn.textContent=old;btn.disabled=false;return}}catch(e){if(e&&e.name==='AbortError'){btn.textContent=old;btn.disabled=false;return}}
     try{await navigator.clipboard.writeText(txt+' '+url);toast('Link della sfida copiato: mandalo a un amico!')}catch(e){prompt('Copia il link e mandalo a un amico',url)}
   }catch(e){toast('Non riesco a creare la sfida, riprova')}btn.textContent=old;btn.disabled=false}
@@ -2585,11 +2636,11 @@ async function checkChallenge(){const id=load('divano_sfida',null);if(!id||$('#c
   try{const r=await sb('challenges?id=eq.'+(+id)+'&select=*');const c=r[0];if(!c){save('divano_sfida',null);return}
     const pr=await sb('profiles?id=eq.'+c.sender+'&select=id,username,avatar,frame,photo,style');const p=pr[0]||{username:'Un amico'};
     if(!localStorage.getItem('divano_ref')&&c.sender!==uid())try{localStorage.setItem('divano_ref',c.sender)}catch(e){}
-    const mine=uid()&&c.sender===uid(),played=c.receiver!=null;
+    const cth=QTH[load('divano_sfidaT','sf')]?load('divano_sfidaT','sf'):'sf';c.th=cth;const mine=uid()&&c.sender===uid(),played=c.receiver!=null;
     const el=document.createElement('div');el.id='chlM';el.className='modal';
     const dd=new Date(c.day+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'long'});
     el.innerHTML=`<div style="text-align:center"><div style="font-size:52px">⚔️</div>${pAvatar(p)}<h2 style="margin:8px 0 6px">${esc(p.username)} ti sfida!</h2>
-      <div>Ha fatto <b style="color:var(--yellow)">${c.sscore} su 5</b> al quiz del ${dd}.</div>
+      <div>Ha fatto <b style="color:var(--yellow)">${c.sscore} su 5</b> al quiz su ${QTH[cth].d} del ${dd}.</div>
       ${mine?'<div class="small" style="margin-top:8px">Questa è la tua sfida: mandala a un amico!</div><button class="btn" id="chlNo" style="width:100%;margin-top:14px">Ok</button>'
       :played&&c.receiver!==uid()?'<div class="small" style="margin-top:8px">Questa sfida è già stata accettata da qualcun altro. Fai il quiz di oggi e lancia tu una sfida!</div><button class="btn" id="chlNo" style="width:100%;margin-top:14px">Ok</button>'
       :played?`<div style="margin-top:8px">Tu hai fatto <b>${c.rscore} su 5</b>.</div><button class="btn" id="chlNo" style="width:100%;margin-top:14px">Ok</button>`
@@ -2598,7 +2649,7 @@ async function checkChallenge(){const id=load('divano_sfida',null);if(!id||$('#c
     el._c={...c,name:p.username};document.body.appendChild(el);if(mine||played)save('divano_sfida',null)}catch(e){}}
 async function playChallenge(){const m=$('#chlM');if(!m)return;const c=m._c;m.remove();CHL={c,ans:[],right:0,qs:null};
   sheetKind='';sheet('⚔️ Sfida con '+c.name,'<div class="msg">Preparo le domande…</div>');
-  try{CHL.qs=(await buildQuiz(c.day)).slice(0,5);drawChallenge()}catch(e){sheet('Sfida','<div class="msg">Non riesco a caricare le domande, riprova più tardi.</div>')}}
+  try{CHL.qs=(await buildQuiz(c.day,c.th)).slice(0,5);drawChallenge()}catch(e){sheet('Sfida','<div class="msg">Non riesco a caricare le domande, riprova più tardi.</div>')}}
 function drawChallenge(){if(!CHL||!CHL.qs)return;const{c,qs,ans}=CHL;const n=ans.filter(x=>x!=null).length,done=n===qs.length;
   const html=`<div class="small" style="margin-bottom:10px">${esc(c.name)} ha fatto <b>${c.sscore} su 5</b>. Tocca a te! (${n} di ${qs.length})</div>`+qs.map((q,i)=>{const a=ans[i];return `<div class="q"><div class="small">Domanda ${i+1} di ${qs.length}</div><h3>${esc(q.text)}</h3>
     ${qMedia(q,a!=null)}
@@ -2796,9 +2847,9 @@ async function tvBrief(id){const d=await api('/tv/'+id);const n=(d.networks||[])
     country:(d.origin_country||[])[0]||'',net:n?n.name:'',vote:Math.round((d.vote_average||0)*10)/10,anime:(d.origin_country||[]).includes('JP')&&(d.genres||[]).some(g=>g.id===16)}}
 function drawGames(){const m=$('#main');
   if(gameView==='sdle')return drawSdle();if(gameView==='hl')return drawHL();
-  const d=today(),q=me.quiz[d],qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,s=(me.sdle||{})[d],hl=me.hl||{};
-  m.innerHTML=`<h2>🎮 Giochi</h2><div class="small" style="margin:-6px 0 14px">Giochi a tema serie, anime e film. Vinci monete e sfida gli amici.</div>
-   <button class="gcard" data-go="quiz"><span class="gic">🧠</span><span class="gtx"><b>Quiz del giorno</b><span class="small">${qDone?'Fatto ✓ · torna domani':'5 domande · fino a '+(5*C_QUIZ+C_PERFECT)+' monete'}</span></span><span>›</span></button>
+  const d=today(),q=me.quiz[d],qDone=qAny(),s=(me.sdle||{})[d],hl=me.hl||{};
+  m.innerHTML=`<h2>🎮 Giochi</h2><div class="small" style="margin:-6px 0 14px">Quiz e giochi su serie, film, anime, manga e light novel. Vinci monete e sfida gli amici.</div>
+   ${Object.entries(QTH).map(([k,x])=>`<button class="gcard" data-go="quiz" data-qth="${k}"><span class="gic">${x.ic}</span><span class="gtx"><b>${x.l}</b><span class="small">${qFull(me.quiz[qKey(k,d)])?'Fatto ✓ · torna domani':'5 domande al giorno · fino a '+(5*C_QUIZ+C_PERFECT)+' monete'}</span></span><span>›</span></button>`).join('')}
    <button class="gcard" data-game="sdle"><span class="gic">🟩</span><span class="gtx"><b>Seriedle #${sdleNum()}</b><span class="small">${s&&s.done?(s.won?'Indovinata in '+s.g.length+' ✓':'Non indovinata · torna domani'):'Indovina la serie del giorno in 6 tentativi · fino a 30 monete'}</span></span><span>›</span></button>
    <button class="gcard" data-game="hl"><span class="gic">⬆️</span><span class="gtx"><b>Più o meno</b><span class="small">Quale ha il voto più alto? · record: ${hl.best||0}</span></span><span>›</span></button>`}
 // --- Seriedle ---
@@ -2842,8 +2893,8 @@ async function shareGame(txt,src,how){track('share');const url=gameUrl(src);
   try{await navigator.clipboard.writeText(txt+'\n'+url);toast('Risultato copiato: incollalo dove vuoi!')}catch(e){prompt('Copia il risultato',txt+'\n'+url)}}
 function sdleText(){const d=today(),st=me.sdle[d];const grid=sdleGrid(st,SDLE.gs,SDLE.t).replace(/<br>/g,'\n');return `Seriedle #${sdleNum(d)} ${st.won?st.g.length:'X'}/${SDLE_MAX} 📺\n${grid}\nIndovini la serie in meno tentativi di me? 🛋️`}
 async function sdleShare(how){if(!SDLE)return;shareGame(sdleText(),'sdle',how)}
-function quizText(){const st=me.quiz[today()];const qs=(st&&st.ans)||[];const r=st&&st.right||0;
-  return `Quiz di Divano 🧠 ${r}/5${r===5?' · perfetto!':''}\n${qs.map((a,i)=>st.ok&&st.ok[i]!=null?(st.ok[i]?'✅':'❌'):'').join('')}\nRiesci a fare meglio di me? 🛋️`}
+function quizText(){const st=me.quiz[qKey()];const qs=(st&&st.ans)||[];const r=st&&st.right||0;
+  return `${QTH[qTh()].l} su Divano ${QTH[qTh()].ic} ${r}/5${r===5?' · perfetto!':''}\n${qs.map((a,i)=>st.ok&&st.ok[i]!=null?(st.ok[i]?'✅':'❌'):'').join('')}\nRiesci a fare meglio di me? 🛋️`}
 // --- Più o meno ---
 const HL_CAP=30;
 async function hlPool(){if(HL&&HL.pool&&HL.pool.length>=40)return HL.pool;const pages=[1,2,3,4,5];
@@ -2922,7 +2973,7 @@ async function loadGuestHero(){const tr=$('#ghTrack');if(!tr)return;
     const tl=ghCache.map(x=>`<button class="gh-p" data-k="${x.media_type}" data-id="${x.id}"><img loading="eager" src="${IMG}${x.poster_path}" alt="${esc(x.title||x.name||'')}"></button>`).join('');
     const el=$('#ghTrack');if(el&&tl)el.innerHTML=tl+tl}catch(e){}}
 function startView(){return 'explore'}
-async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[today()];const qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5;
+async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[today()];const qDone=qAny();
   let inc=0;if(uid()){try{inc=(await myFriends(true)).inc.length}catch(e){}}
   if(view!=='home')return;
   const cont=contHtml();
@@ -2938,9 +2989,9 @@ async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[to
 function drawFloat(){let f=$('#floatB');if(!f){f=document.createElement('div');f.id='floatB';document.body.appendChild(f)}
   if((view!=='mine'&&view!=='explore')||$('#welcome')){f.innerHTML='';return}
   let adv=false;try{const a=advNow();adv=a.phase==='on'&&!advOpened()[a.d]&&today().slice(0,4)===ADV_Y}catch(e){}
-  const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
+  const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
   f.innerHTML=(adv?`<button class="fbub" id="openAdv" aria-label="Calendario dell'Avvento: apri la casella di oggi">🎄<i></i></button>`:'')+(!qd||!sdd?`<button class="fbub" id="fGames" aria-label="Giochi di oggi">🎮<i></i></button>`:'')}
-function openFGames(){const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
+function openFGames(){const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
   const el=document.createElement('div');el.className='modal';el.id='fgM';
   el.innerHTML=`<div style="text-align:left"><div class="ct">🎮 Giochi di oggi</div><div class="small" style="margin-bottom:12px">Monete ogni giorno: quando li hai finiti la bolla sparisce fino a domani.</div><div class="hchips">
    <button class="hchip ${qd?'done':'hot'}" data-go="quiz"><span class="hci">🧠</span><b>Quiz</b><span class="small">${qd?'Fatto ✓':'fino a '+(5*C_QUIZ+C_PERFECT)+' 🪙'}</span></button>
@@ -3058,9 +3109,9 @@ async function sendMsg(){const inp=$('#msgIn');if(!inp||!chatWith)return;const b
   catch(e){const m=String(e&&e.message||'');if(m==='bad'||m==='banned'){}else if(/troppi/.test(m))toast('⏳ Stai scrivendo troppo in fretta: aspetta un minuto');else if(e.status===403||/row-level|policy/.test(m))toast('Puoi scrivere solo ai tuoi amici');else toast('Messaggio non inviato, riprova')}
   finally{b.disabled=false;inp.focus()}}
 // ---------- menu ----------
-function drTodo(){const q=me.quiz[today()],qd=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()];return (!qd?1:0)+(!(sd&&sd.done)?1:0)}
+function drTodo(){const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()];return (!qd?1:0)+(!(sd&&sd.done)?1:0)}
 function drDot(){const d=$('#drDot');if(d)d.hidden=!drTodo()}
-function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals(),q=me.quiz[today()],qDone=q&&q.ans&&q.ans.filter(x=>x!=null).length>=5,sd=(me.sdle||{})[today()];
+function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals(),q=me.quiz[today()],qDone=qAny(),sd=(me.sdle||{})[today()];
   const n0=me.instNo;me.instNo=false;const ins=installHtml().replace(/<button class="btn ghost" id="instNo">Non ora<\/button>/,'');me.instNo=n0;
   const row=(attr,ic,b,sub)=>`<button class="drow" ${attr}><span class="dic">${ic}</span><span style="flex:1;min-width:0;text-align:left"><b>${b}</b>${sub?`<span class="small" style="display:block">${sub}</span>`:''}</span><span class="dch">›</span></button>`;
   p.innerHTML=`<div class="dhead"><b>Menu</b><button class="like" id="dClose" aria-label="Chiudi">✕</button></div>
@@ -3378,7 +3429,7 @@ document.addEventListener('click',async ev=>{
   if(t.id==='delAcc2'){t.disabled=true;deleteAccount();return}
   const pe=t.closest('[data-person]');if(pe){openPerson(pe.dataset.person);return}
   const qm=t.closest('[data-qm]')||(t.id==='qModal'?t:null);if(qm){$('#qModal').remove();if(qm.dataset&&qm.dataset.qm==='go')go('quiz');return}
-  const gg=t.closest('[data-go]');if(gg){$('#lSheet').classList.remove('open');go(gg.dataset.go);return}
+  const gg=t.closest('[data-go]');if(gg){if(gg.dataset.qth){qTheme=me.qth=gg.dataset.qth;persistLocal()}$('#lSheet').classList.remove('open');go(gg.dataset.go);return}
   if(t.closest('.coin')){go('shop');return}
   if(t.closest('#openFriends')){openFriends();return}
   if(t.closest('#openComposer')){openComposer();return}
@@ -3507,6 +3558,7 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
   const gm=t.closest('[data-game]');if(gm){gameView=gm.dataset.game;if(gameView==='hl')HL=HL&&HL.pool?{pool:HL.pool}:null;if(view!=='games'){go._keep=true;go('games')}else{window.scrollTo(0,0);drawGames()}return}
   const sdg=t.closest('[data-sdg]');if(sdg){const b=$('#sdSug');if(b)b.innerHTML='<div class="small">Controllo…</div>';sdleGuess(+sdg.dataset.sdg);return}
   if(t.id==='sdShare'){sdleShare();return}
+  const qt=t.closest('[data-qth]');if(qt&&view==='quiz'){qTheme=me.qth=qt.dataset.qth;persistLocal();drawQuiz();return}
   if(t.id==='qShare'){shareGame(quizText(),'quiz');return}
   const wa=t.closest('[data-wa]');if(wa){if(wa.dataset.wa==='sdle')sdleShare('wa');else shareGame(quizText(),'quiz','wa');return}
   if(t.id==='hlShare'){hlShare();return}
@@ -3686,7 +3738,7 @@ function show(){$('#exploreBar').style.display=view==='explore'?'':'none';window
  addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()})}
 applyTheme();drawHud();
 go(startView());
-try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf&&/^\d+$/.test(sf)){save('divano_sfida',sf);history.replaceState(null,'',location.pathname)}const rf=sp.get('ref');if(rf&&/^[0-9a-f-]{36}$/i.test(rf))localStorage.divano_ref=rf;if(sp.has('v')||sp.has('check')||rf)history.replaceState(null,'',location.pathname)}catch(e){}
+try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf&&/^\d+$/.test(sf)){save('divano_sfida',sf);save('divano_sfidaT',QTH[sp.get('t')]?sp.get('t'):'sf');history.replaceState(null,'',location.pathname)}const rf=sp.get('ref');if(rf&&/^[0-9a-f-]{36}$/i.test(rf))localStorage.divano_ref=rf;if(sp.has('v')||sp.has('check')||rf)history.replaceState(null,'',location.pathname)}catch(e){}
 var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(un&&/^[A-Za-z0-9_.]{3,20}$/.test(un)){VIAPROF=un;window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);
   setTimeout(async()=>{try{const r=await sb('profiles?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
 track('open');if(INAPP)track('inapp');
