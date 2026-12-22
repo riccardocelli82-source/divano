@@ -741,7 +741,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.26.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.27.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1496,18 +1496,22 @@ const pushAskHtml=()=>pushAskShow()?`<div class="card" id="pushAsk" style="borde
 
 // cosa hai già visto (dopo la registrazione e dalla Libreria)
 let pickSel=new Map(),pickTab='serie',pickThen=null,pickItems=[],pickQ='',pickT,pickAdded=0;
-function openSeenPicker(then){pickAdded=0;track('pick_open');pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';pickHinted=false;
+let pickWait=false;
+function pickWhenFree(n=0){pickWait=true;setTimeout(()=>{if(sheetKind==='pick'&&$('#lSheet').classList.contains('open')){pickWait=false;return}if($('.modal')||$('.sheet.open')||$('#welcome')){if(n<60)pickWhenFree(n+1);else pickWait=false;return}pickWait=false;openSeenPicker()},n?1000:1200)}
+// chi è iscritto ma ha la Libreria vuota: parte dalle locandine (al massimo una volta ogni 2 giorni)
+function starterPick(){if(!uid()||!myProf||!cloudOk||Object.keys(lib).length||me.pkAskT>Date.now()-2*864e5)return;if(new URLSearchParams(location.search).get('post')||window.VIAPROF_SKIP)return;pickWhenFree()}
+function openSeenPicker(then){me.pkAskT=Date.now();persistLocal();pickSnap.clear();pickJobs.clear();pickSaved=false;pickAdded=0;track('pick_open');pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';pickHinted=false;
   const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
   s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i></i></div><button class="pk-skip" id="pkSkip">Salta</button></div>
    <h2 class="pk-h">Cosa hai già visto?</h2>
-   <p class="pk-sub">Tocca le locandine che conosci 👆<br>Le segno come viste e sali subito di livello.</p>
+   <p class="pk-sub">Tocca le locandine che conosci 👆<br>Le salvo subito: puoi fermarti quando vuoi.</p>
    <button class="pk-imp" id="openImport" type="button">📥 Hai una lista o un backup? <b>Importa da altre app</b></button>
    <div class="pk-tabs" id="pkTabs">${[['serie','📺 Serie TV'],['anime','🗾 Anime'],['film','🎬 Film']].map(([k,l])=>`<button data-pk="${k}" class="${k===pickTab?'on':''}">${l}</button>`).join('')}<button class="pk-find" id="pkFind" aria-label="Cerca">🔍</button></div>
    <input class="field pk-q" id="pkQ" type="search" placeholder="Scrivi il titolo…" autocomplete="off">
    <div id="pkGrid" class="pkgrid">${'<div class="pk-sk"></div>'.repeat(12)}</div><div style="height:120px"></div></div>
    <div class="pkbar"><div class="pk-count" id="pkCount">Nessun titolo scelto</div><button class="pk-go" id="pkDone" disabled>Tocca almeno una locandina</button></div>`;
   drawPick()}
-let pickHinted=false;
+let pickHinted=false,pickSaved=false;const pickSnap=new Map(),pickJobs=new Map();
 const pkUniq=(arr)=>{const seen=new Set();return arr.filter(x=>x&&x.poster&&!seen.has(x.kind+x.id)&&seen.add(x.kind+x.id))};
 async function drawPick(){const g=$('#pkGrid');if(!g)return;const tb=pickTab,q=pickQ;g.innerHTML='<div class="pk-sk"></div>'.repeat(12);
   try{let list;const R=r=>(r&&r.results)||[];
@@ -1520,9 +1524,9 @@ async function drawPick(){const g=$('#pkGrid');if(!g)return;const tb=pickTab,q=p
       return `<button class="pk ${pickSel.has(k)?'on':''} ${had?'had':''} ${!pickHinted&&!pickSel.size&&!q&&i<3?'hint':''}" data-pki="${k}" style="animation-delay:${Math.min(i,12)*30}ms"><img loading="eager" src="${pimg(x.poster)}" alt=""><span class="pkt">${esc(x.title)}</span><span class="ck">✓</span>${!pickHinted&&!pickSel.size&&!q&&i===0?'<span class="pk-finger">👆</span>':''}</button>`}).join(''):'<div class="msg">Nessun risultato. Prova a scriverlo in un altro modo.</div>'}
   catch(e){g.innerHTML='<div class="msg">Catalogo non raggiungibile, riprova tra poco.</div>'}}
 function pkBar(){const n=pickSel.size,d=$('#pkDone'),c=$('#pkCount');if(!d||!c)return;
-  d.disabled=!n;d.classList.toggle('ready',!!n);d.textContent=n?`Continua · ${n} ${n===1?'titolo':'titoli'} ✓`:'Tocca almeno una locandina';
-  c.innerHTML=n?`<b>${n}</b> ${n===1?'scelto':'scelti'}${n<3?` · ancora ${3-n} per un bel salto di livello 🚀`:' · ottimo! 🔥'}`:'Nessun titolo scelto'}
-function pickToggle(k){const x=pickItems.find(i=>i.kind+':'+i.id===k)||pickSel.get(k);if(!x)return;if(pickSel.has(k))pickSel.delete(k);else pickSel.set(k,x);
+  d.disabled=!n;d.classList.toggle('ready',!!n);d.textContent=n?'Ho finito ✓':'Tocca almeno una locandina';const sk=$('#pkSkip');if(sk)sk.textContent=n?'Fine':'Salta';
+  c.innerHTML=n?`✓ <b>${n}</b> ${n===1?'salvato':'salvati'}${n<3?` · ancora ${3-n} per un bel salto di livello 🚀`:' · ottimo! 🔥'}`:'Nessun titolo scelto'}
+function pickToggle(k){const x=pickItems.find(i=>i.kind+':'+i.id===k)||pickSel.get(k);if(!x)return;if(pickSel.has(k)){pickSel.delete(k);pickUndo(k)}else{pickSel.set(k,x);pickSave(k,x)}
   if(!pickHinted){pickHinted=true;$$('.pk.hint').forEach(b=>b.classList.remove('hint'));$$('.pk-finger').forEach(f=>f.remove())}
   const b=document.querySelector(`[data-pki="${k}"]`);if(b){b.classList.toggle('on',pickSel.has(k));if(pickSel.has(k)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
   pkBar()}
@@ -1535,11 +1539,18 @@ function guestAfterPick(){const n=pickAdded;
   if(uid())return;if(n){const t=totals();setTimeout(()=>signupNudge('🎉','Hai aggiunto '+n+(n===1?' titolo':' titoli')+' · livello '+t.lv+'!','Registrati gratis per salvarli: senza account restano solo su questo telefono. Poi segna gli episodi nuovi, sfida gli amici al quiz e apri il regalo di oggi 🎁','nudge_pick'),900)}
   else{try{if(advNow().phase==='on')setTimeout(openAdv,400)}catch(e){}}}
 function closePick(){$('#lSheet').classList.remove('open');sheetKind='';const f=pickThen;pickThen=null;if(f)f();if(view==='mine')drawMine();else if(view==='home')drawHome()}
-async function pickDone(){const items=[...pickSel.values()];if(!items.length)return closePick();pickAdded=items.length;track('pick_done');const btn=$('#pkDone');btn.disabled=true;let i=0,eps=0,films=0;
-  for(const it of items){i++;btn.textContent=`Segno i tuoi titoli… ${i}/${items.length}`;
-    try{if(it.kind==='movie'){const k='movie:'+it.id;const e=lib[k]||(lib[k]={title:it.title,poster:it.poster,kind:'movie',cat:'film',eps:{},seen:false});if(!e.seen){e.seen=true;e.want=false;films++}}
-      else eps+=await markShowById(it)}catch(e){}}
-  closePick();afterChange();toast(`Fatto! ${eps?eps+' episodi':''}${eps&&films?' e ':''}${films?films+(films===1?' film':' film'):''} segnati come visti`)}
+// ogni locandina toccata si salva subito; se la togli, torna tutto com'era
+function pickSave(k,x){if(!pickSnap.has(k))pickSnap.set(k,lib[k]?JSON.stringify(lib[k]):'');if(!pickSaved){pickSaved=true;track('pick_done')}
+  if(x.kind==='movie'){const e=lib[k]||(lib[k]={title:x.title,poster:x.poster,kind:'movie',cat:'film',eps:{},seen:false});e.seen=true;e.want=false;persist();return}
+  if(pickJobs.has(k))return;
+  const sel=pickSel,old=pickSnap.get(k);
+  pickJobs.set(k,markShowById(x).then(()=>true).catch(()=>false).then(ok=>{if(sel===pickSel)pickJobs.delete(k);if(!sel.has(k)){pickBack(k,old);return}
+    if(!ok){sel.delete(k);pickBack(k,old);const b=document.querySelector(`[data-pki="${k}"]`);if(b)b.classList.remove('on');pkBar();toast('Non riesco a salvare '+x.title+': riprova');return}persist()}))}
+function pickBack(k,o){if(o)lib[k]=JSON.parse(o);else delete lib[k];persist()}
+function pickUndo(k){if(!pickJobs.has(k))pickBack(k,pickSnap.get(k))}
+async function pickDone(){const btn=$('#pkDone');if(btn){btn.disabled=true;btn.textContent='Un attimo…'}
+  await Promise.race([Promise.all([...pickJobs.values()]),new Promise(ok=>setTimeout(ok,12000))]);
+  const n=pickSel.size;pickAdded=n;closePick();if(!n)return;afterChange();toast('Fatto! '+n+(n===1?' titolo salvato':' titoli salvati')+' nella tua Libreria')}
 
 // avviso nuova versione
 let newVer=null;
@@ -1842,7 +1853,7 @@ function openSettings(){sheetKind='settings';setTimeout(refreshSheetAdm,0);
     <form id="kForm"><input class="field" id="kIn" type="password" autocomplete="off" placeholder="Incolla qui la chiave" value="${esc(key)}">
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="kShow"> Mostra la chiave</label>
     <div class="row"><button class="btn" type="submit">Salva e prova</button><span class="small" id="kSt">${key?'Chiave salvata ('+key.length+' caratteri)':'Nessuna chiave personale: usi quella di Divano'}</span></div></form></div>
-  ${uid()?`<div class="card"><div class="ct">Account</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf?myProf.username:'')}</b> (${esc(sess.user.email||'')}).</div><div class="row"><button class="btn ghost" id="logout">Esci dall'account</button></div></div>
+  ${uid()?`<div class="card"><div class="ct">Account</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf?myProf.username:'')}</b> (${esc(sess.user.email||'')}).</div><div class="row">${myProf?'<button class="btn ghost" data-ren="1">✏️ Cambia nome utente</button>':''}<button class="btn ghost" id="logout">Esci dall'account</button></div></div>
   <div class="card"><div class="ct">Account privato</div><label class="tgl"><input type="checkbox" id="privChk" ${myProf&&myProf.private?'checked':''}><span>Solo i tuoi amici vedono livello, liste, commenti e post. Gli altri vedono solo nome e immagine, e possono mandarti una richiesta di amicizia.</span></label></div>`:''}
   <div id="admBox"></div>
   <div class="card"><div class="ct">Privacy</div><div class="small">Cosa fa Divano con i tuoi dati.</div><div class="row"><button class="btn ghost" id="openPrivacy">Leggi la privacy policy</button></div></div>
@@ -2079,7 +2090,22 @@ async function sb(path,{method='GET',body,prefer}={}){
   if(!r.ok){const j=await r.json().catch(()=>({}));const e=new Error(j.message||('errore '+r.status));e.code=j.code;e.status=r.status;throw e}
   return r.status===204?null:r.json().catch(()=>null)}
 const tmb=(s)=>encodeURIComponent(s);
-async function loadMyProf(){if(!uid()){myProf=null;return null}try{const r=await sb('profiles?id=eq.'+uid()+'&select=*');myProf=r&&r[0]||null}catch(e){}return myProf}
+let profOk=false;
+async function loadMyProf(){profOk=false;if(!uid()){myProf=null;return null}try{const r=await sb('profiles?id=eq.'+uid()+'&select=*');myProf=r&&r[0]||null;profOk=Array.isArray(r)}catch(e){}return myProf}
+// chi entra con Google riceve subito un nome provvisorio, che può cambiare quando vuole
+const tmpName=()=>!!myProf&&/^divano_\d+$/.test(myProf.username);
+async function autoProfile(){if(!uid()||myProf||!profOk||autoProfile.busy)return !!myProf;autoProfile.busy=true;
+  try{for(let i=0;i<5&&!myProf;i++){try{await createProfile('divano_'+Math.floor(1000+Math.random()*(i<2?9000:900000)))}
+      catch(e){if(myProf)break;await loadMyProf();if(!profOk)break}}}
+  finally{autoProfile.busy=false}
+  if(myProf){drawHud();setTimeout(()=>toast('Benvenuto! Per ora ti chiami '+myProf.username+': puoi cambiare nome dal Profilo'),500)}return !!myProf}
+function openRename(){if(!myProf)return;sheetKind='';sheet('✏️ Cambia nome utente',`<form id="renForm"><p class="small">È il nome che vedono gli altri. Da 3 a 20 caratteri: lettere, numeri, _ e punto.</p><input class="field" id="renIn" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="es. riccardo_82" value="${tmpName()?'':esc(myProf.username)}" style="width:100%;margin:6px 0 12px"><button class="btn" type="submit" style="width:100%">Salva</button><div class="small" id="renSt" style="margin-top:8px"></div></form>`)}
+async function saveRename(){const st=$('#renSt'),v=($('#renIn').value||'').trim();const err=m=>{if(st){st.textContent=m;st.style.color='var(--pink)'}};
+  if(!/^[A-Za-z0-9_.]{3,20}$/.test(v))return err('Da 3 a 20 caratteri: solo lettere, numeri, _ e punto.');
+  if(!isClean(v.replace(/[_.0-9]+/g,' ')))return err('Questo nome non è consentito: scegline un altro.');
+  if(v===myProf.username){closeSheet();return}
+  try{const r=await sb('profiles?id=eq.'+uid(),{method:'PATCH',body:{username:v},prefer:'return=representation'});if(!r||!r[0])throw 0;myProf=r[0];closeSheet();drawHud();if(view==='profile')drawProfile();toast('Fatto! Ora ti chiami '+v)}
+  catch(e){err(e&&e.code==='23505'?'Questo nome è già preso: scegline un altro.':'Non riesco a salvarlo, riprova tra poco.')}}
 async function signUp(email,pass,username){
   const j=await authCall('signup',{email,password:pass});
   if(!j.access_token)throw new Error('Quasi fatto! Ti abbiamo mandato una email: aprila e tocca il link di conferma, così l\'account è attivo.'+(INAPP?' Il link si aprirà nel browser: lì ritrovi Divano con il tuo account.':''));
@@ -2092,7 +2118,7 @@ async function createProfile(username){
     myProf=r[0];track('signup_ok');if(myProf&&myProf.invited_by){me.bonus=me.bonus||{};me.bonus.ref=100;persistLocal();setTimeout(()=>toast('Benvenuto! +100 monete per l’invito 🎁'),800)}try{delete localStorage.divano_ref}catch(e){}}
   catch(e){if(e.code==='23505')throw new Error('Questo nome utente è già preso: scegline un altro.');if(e.code==='23514')throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');throw e}
   await cloudLoad();if(!isStandalone())setTimeout(showInstallModal,1500);
-  if(Object.values(lib).filter(e=>e.kind!=='manga').length<3)setTimeout(()=>{if(!$('#lSheet').classList.contains('open'))openSeenPicker()},1200)}
+  if(Object.values(lib).filter(e=>e.kind!=='manga').length<3)pickWhenFree()}
 // uscita: salva online, poi svuota la copia su questo dispositivo (così non si mescola con altri account)
 async function doLogout(){if(doLogout.busy)return;doLogout.busy=true;
   try{if(myProf){clearTimeout(syncT);let ok=true;try{await sb('progress?on_conflict=user_id',{method:'POST',body:{user_id:uid(),data:{lib,me},updated_at:new Date().toISOString()},prefer:'resolution=merge-duplicates,return=minimal'})}catch(e){ok=false}
@@ -2127,7 +2153,7 @@ async function checkInvites(){if(!uid())return;try{const r=await sb('profiles?in
     setTimeout(()=>advReveal(s.k==='avatar'||s.k==='emblem'?s.v:'🎁','Nuovo oggetto esclusivo!','Hai sbloccato: <b>'+esc(s.n)+'</b>'+(won.length>1?' (e altri '+(won.length-1)+')':''),'Lo trovi nel Negozio, nella sezione Amici: premi “Usa” per metterlo.','Fantastico! ✨'),1200)}
   for(const p of r||[])if(!me.bonus['inv_'+p.id]){me.bonus['inv_'+p.id]=100;n.push(p.username)}
   if(n.length){afterChange();toast((n.length===1?n[0]+' si è iscritto':n.length+' amici si sono iscritti')+' col tuo invito: +'+(100*n.length)+' monete 🎁')}}catch(e){}}
-function showInstallModal(force){if(isStandalone()||$('#instM'))return;if(!force&&($('#tut')||$('#welcome')||$('#news')||$('#lvM')||$('#advRv')))return setTimeout(showInstallModal,2500);
+function showInstallModal(force){if(isStandalone()||$('#instM'))return;if(!force&&(pickWait||(sheetKind==='pick'&&$('#lSheet').classList.contains('open'))||$('#tut')||$('#welcome')||$('#news')||$('#lvM')||$('#advRv')))return setTimeout(showInstallModal,2500);
   const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),inapp=/Instagram|FBAN|FBAV|TikTok|Line\//.test(ua),and=/Android/.test(ua);
   const step=(n,t)=>`<div class="ist"><span class="isn">${n}</span><span>${t}</span></div>`;
   const steps=inapp?step(1,`Sei dentro ${/Instagram/.test(ua)?'Instagram':/TikTok/.test(ua)?'TikTok':'un\'altra app'}: tocca <b>···</b> in alto a destra`)+step(2,'Scegli <b>Apri nel browser</b> (o "Apri in Safari/Chrome")')+step(3,'Rientra con il tuo account e installa Divano da lì')
@@ -2140,7 +2166,8 @@ function showInstallModal(force){if(isStandalone()||$('#instM'))return;if(!force
    ${instEv&&!inapp&&!ios?'<button class="btn gold" id="instMGo" style="width:100%;margin-top:6px">📲 Installa ora</button>':''}
    <button class="btn ghost" id="instMNo" style="width:100%;margin-top:8px">Più tardi</button></div>`;
   document.body.appendChild(el)}
-async function cloudLoad(){if(!uid())return;try{const r=await sb('progress?user_id=eq.'+uid()+'&select=data');if(r&&r[0])mergeState(r[0].data);
+let cloudOk=false;
+async function cloudLoad(){if(!uid())return;try{const r=await sb('progress?user_id=eq.'+uid()+'&select=data');if(r&&r[0])mergeState(r[0].data);cloudOk=true;
   persistLocal();applyTheme();lastLevel=totals().L.l;lastMedals=new Set(totals().medals);lastCL=catLvs(totals());drawHud();await cloudSave();checkInvites();setTimeout(checkGifts,1500);setTimeout(checkChallenge,2600)}catch(e){}}
 let syncT;function scheduleSync(){if(!uid())return;clearTimeout(syncT);syncT=setTimeout(cloudSave,2500)}
 function pubLibData(){const all=Object.entries(lib).map(([k,e])=>({k,...e,id:+k.split(':')[1]||k.split(':')[1]}));const cap=a=>a.slice(0,300);
@@ -2358,7 +2385,7 @@ function openAuth(mode,src){if(uid()&&myProf){go('profile');return}if(uid()&&!my
   sheet(authMode==='up'?'Registrati gratis':'Bentornato!',authCardHtml());showUserCount('#ucAuth');
   setTimeout(()=>{const f=$(authMode==='in'?'#auMail':'#auUser');if(f)f.focus({preventScroll:true})},350)}
 function accountHtml(){
-  if(uid()&&myProf)return `<div class="card"><div class="ct">🔗 Condividi e invita</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf.username)}</b>. I tuoi progressi si salvano online in automatico.</div>
+  if(uid()&&myProf)return `<div class="card"><div class="ct">🔗 Condividi e invita</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf.username)}</b>. I tuoi progressi si salvano online in automatico.</div>${tmpName()?'<div class="small" style="margin-top:8px;color:var(--yellow)">È un nome provvisorio: scegline uno tuo, così gli amici ti trovano.</div>':''}<div class="row"><button class="btn ${tmpName()?'':'ghost'}" data-ren="1">✏️ Cambia nome utente</button></div>
     <div class="row"><button class="btn ghost" data-user="${uid()}">Vedi il mio profilo pubblico</button><button class="btn ghost" id="invite">Invita un amico</button></div>
     <div class="plink"><span class="small">Il tuo link</span><b>divano.app/@${esc(myProf.username)}</b><button class="btn" id="shareProf">🔗 Condividi</button></div></div>`;
   if(uid()&&!myProf)return `<div class="card"><div class="ct">Scegli il tuo nome utente</div><form id="unForm"><input class="field" id="unIn" maxlength="20" placeholder="es. riccardo_82" autocomplete="off"><div class="row"><button class="btn" type="submit">Conferma</button><span class="small" id="authSt"></span></div></form><div class="small" style="margin-top:8px">Sei dentro come ${esc((sess&&sess.user&&sess.user.email)||"")}. Non sei tu? <button data-dout="1" type="button" style="background:none;border:0;color:var(--cy,#3ff0ea);text-decoration:underline;padding:0;font:inherit;cursor:pointer">Esci</button></div></div>`;
@@ -3287,7 +3314,7 @@ async function handleAuthHash(){const h=location.hash.slice(1);if(!h||!/access_t
   if(q.get('error_description')){toast('Link non valido o scaduto: richiedine uno nuovo');return}
   const tok=q.get('access_token');try{const u=await fetch(SB_URL+'/auth/v1/user',{headers:{apikey:SB_KEY,Authorization:'Bearer '+tok}}).then(r=>r.json());
     setSess({access_token:tok,refresh_token:q.get('refresh_token'),expires_in:+q.get('expires_in')||3600,user:u});await loadMyProf()}catch(e){return}
-  if(q.get('type')!=='recovery'){toast(myProf?'Bentornato, '+myProf.username+'!':'Accesso fatto: scegli il tuo nome utente');me.onb=1;persistLocal();const o=$('#onb');if(o)o.remove();closeWelcome();setTimeout(()=>go('profile'),300);if(myProf)afterAuthTutorial()}
+  if(q.get('type')!=='recovery'){toast(myProf?'Bentornato, '+myProf.username+'!':'Accesso fatto, preparo il tuo profilo…');const isNew=!myProf;me.onb=1;persistLocal();const o=$('#onb');if(o)o.remove();closeWelcome();if(isNew){if(await autoProfile())afterAuthTutorial();else setTimeout(()=>go('profile'),300)}else{setTimeout(()=>go('profile'),300);afterAuthTutorial()}}
   if(q.get('type')==='recovery'){const el=document.createElement('div');el.className='modal';el.id='moreModal';
     el.innerHTML=`<div style="text-align:left"><div class="ct">Scegli una nuova password</div><form id="newPwForm"><div class="pwwrap"><input class="field" id="npw" type="password" autocomplete="new-password" placeholder="Nuova password (almeno 8 caratteri)"><button type="button" class="pweye" data-pweye aria-label="Mostra password">👁️</button></div>
      <div class="row"><button class="btn" type="submit">Salva password</button></div><div class="small" id="npwSt"></div></form></div>`;document.body.appendChild(el)}}
@@ -3411,7 +3438,8 @@ document.addEventListener('click',async ev=>{
   const qk=t.closest('[data-quick]');if(qk){const[tv,id]=qk.dataset.quick.split(':');qk.disabled=true;openEpDirect(tv,id,true);return}
   if(t.closest('#pClose')){$('#pSheet').classList.remove('open');delete $('#pSheet').dataset.uid;return}
   if(t.closest('#lClose')){$('#lSheet').classList.remove('open');return}
-  if(t.closest('#pkSkip')){closePick();return}
+  if(t.closest('[data-ren]')){openRename();return}
+  if(t.closest('#pkSkip')){pickSel.size?pickDone():closePick();return}
   if(t.closest('#pkFind')){const q=$('#pkQ');if(q){q.classList.toggle('show');if(q.classList.contains('show'))q.focus()}return}
   if(t.closest('#ghStart')){openSeenPicker(guestAfterPick);return}
   if(t.closest('#ghSign')){track('signup_tap');openAuth('up');return}
@@ -3604,6 +3632,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
   if(ev.target.id==='authForm'){const st=$('#authSt'),mail=$('#auMail').value.trim(),pass=$('#auPass').value;st.textContent='Un attimo…';st.style.color='';
     try{if(authMode==='up'){const un=$('#auUser').value.trim();if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');await signUp(mail,pass,un)}else await signIn(mail,pass);
       await loadSafety();checkNotif();$('#lSheet').classList.remove('open');go('profile');toast(myProf?'Benvenuto, '+myProf.username+'!':'Accesso fatto');afterAuthTutorial()}catch(e){st.textContent=authErr(e.message);st.style.color='var(--pink)';if(uid()){$('#lSheet').classList.remove('open');go('profile')}}return}
+  if(ev.target.id==='renForm'){ev.preventDefault();saveRename();return}
   if(ev.target.id==='unForm'){const st=$('#authSt'),un=$('#unIn').value.trim();try{if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');await createProfile(un);drawProfile();toast('Benvenuto, '+un+'!');afterAuthTutorial()}catch(e){st.textContent=e.message;st.style.color='var(--pink)'}return}
   if(ev.target.id==='cForm'){const ta=$('#cIn'),body=ta.value.trim();if(!body||!commCtx)return;const b=ev.target.querySelector('button');b.disabled=true;
     try{await sb('comments',{method:'POST',body:{user_id:uid(),kind:commCtx.kind,show_id:commCtx.showId,season:commCtx.s,episode:commCtx.e,show_title:commCtx.title,body},prefer:'return=minimal'});ta.value='';logType('cm');persist();reloadComm();toast('Commento pubblicato')}catch(e){toast('Non riesco a pubblicare, riprova')}b.disabled=false;return}
@@ -3669,7 +3698,7 @@ const oldUser=!!me.onb&&Object.keys(lib).length>0;if(!sess&&!me.guest&&!location
 setTimeout(quizPrompt,900);setTimeout(checkChallenge,2200);setTimeout(pushResync,4000);
 try{if(new URLSearchParams(location.search).get('n')==='1'){window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);setTimeout(()=>{if(uid())openNotif()},1800)}}catch(e){}
 setTimeout(checkUpdate,3000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
-handleAuthHash().then(()=>{if(sess){loadMyProf().then(async()=>{await loadSafety();cloudLoad();checkNotif();if(view==='profile')drawProfile();if(view==='home')drawHome()})}});
+handleAuthHash().then(()=>{if(sess){loadMyProf().then(async()=>{await loadSafety();if(!myProf)await autoProfile();await cloudLoad();starterPick();checkNotif();if(view==='profile')drawProfile();if(view==='home')drawHome()})}});
 setInterval(()=>{if(document.visibilityState==='visible')checkNotif()},60000);
 setInterval(()=>{if(document.visibilityState==='visible'&&uid()&&myProf&&!$('#chatBox'))checkMsgs()},20000);
 try{const pq=new URLSearchParams(location.search).get('post');if(pq){history.replaceState(null,'',location.pathname);if(sess)loadMyProf().then(()=>openPostLink(+pq));else openPostLink(+pq)}}catch(e){}
