@@ -701,6 +701,7 @@ html.locked,html.locked body{overflow:hidden}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
+.bellc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);background:rgba(255,255,255,.04);line-height:1.4}.bellc>div{flex:1;min-width:0}.bellc .btn{flex:0 0 auto}.bellok{color:var(--cyan);font-weight:800;font-size:20px}.bellp{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto 10px}.bellw{color:var(--cyan);margin:4px 0}
 .t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1 1 auto}.t10sh{flex:0 0 auto;margin-left:auto}.t10tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}.fbar{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.fbar::-webkit-scrollbar{display:none}.fbar .rchip{flex:0 0 auto;white-space:nowrap}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.fopts .rchip{font-size:15px;padding:10px 14px}.acdays{display:flex;gap:6px;overflow-x:auto;margin:2px 0 14px;padding-bottom:4px}.acday{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit}.acday b{font-size:13px}.acday span{font-size:12px;opacity:.7}.acday.td{border-color:#3ff0ea}.acday.on{background:#ff2e97;border-color:#ff2e97;box-shadow:0 0 14px rgba(255,46,151,.5)}.acday.on span{opacity:1}.acn{margin:10px 0 4px;opacity:.75}#acal{margin-bottom:22px}
 
 .t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
@@ -741,7 +742,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.29.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.30.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1529,10 +1530,10 @@ const pushActive=()=>pushOk()&&Notification.permission==='granted'&&!!me.push;
 function pushCardHtml(){let st,btn='';
   if(!pushOk()){if(isIOSdev&&!isStandalone()){st='Su iPhone le notifiche funzionano solo se Divano è nella schermata Home. Aggiungilo e poi attivale da qui.';btn='<button class="btn ghost" id="pushHow">Come aggiungerlo</button>'}else st='Questo browser non supporta le notifiche.'}
   else if(Notification.permission==='denied')st='Hai bloccato le notifiche. Per riattivarle: impostazioni del telefono → Notifiche → Divano.';
-  else if(pushActive()){st='Attive ✅ Ti avviso per richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn ghost" id="pushOff">Disattiva</button>'}
-  else{st='Ricevi un avviso anche ad app chiusa per richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn" id="pushOn">🔔 Attiva le notifiche</button>'}
+  else if(pushActive()){st='Attive ✅ Ti avviso per nuovi episodi delle tue serie, richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn ghost" id="pushOff">Disattiva</button>'}
+  else{st='Ricevi un avviso anche ad app chiusa per nuovi episodi delle tue serie, richieste di amicizia, like, commenti, regali e sfide.';btn='<button class="btn" id="pushOn">🔔 Attiva le notifiche</button>'}
   return `<div class="card" id="pushCard"><div class="ct">🔔 Notifiche sul telefono</div><div class="small">${st}</div>${btn?`<div class="row" style="margin-top:10px">${btn}</div>`:''}</div>`}
-function pushRefresh(){const c=$('#pushCard');if(c)c.outerHTML=pushCardHtml();const h=$('#pushAsk');if(h&&!pushAskShow())h.remove()}
+function pushRefresh(){const c=$('#pushCard');if(c)c.outerHTML=pushCardHtml();const h=$('#pushAsk');if(h&&!pushAskShow())h.remove();drawBell()}
 async function pushOn(){if(!uid()){toast('Accedi per attivare le notifiche');return}
   if(!pushOk()){if(isIOSdev&&!isStandalone())showInstallModal();else toast('Questo browser non supporta le notifiche');return}
   try{const p=await Notification.requestPermission();if(p!=='granted'){toast('Notifiche non permesse');pushRefresh();return}
@@ -1548,7 +1549,7 @@ async function pushOff(){try{const reg=swReg||await swReady();const s=await reg.
 async function pushResync(){if(!uid()||!pushActive())return;try{const reg=swReg||await swReady();const s=await reg.pushManager.getSubscription();if(!s)return;const j=s.toJSON();
   await sb('rpc/save_push',{method:'POST',body:{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}})}catch(e){}}
 const pushAskShow=()=>uid()&&isStandalone()&&pushOk()&&Notification.permission==='default'&&!me.pushNo;
-const pushAskHtml=()=>pushAskShow()?`<div class="card" id="pushAsk" style="border-color:var(--pink)"><div class="ct">🔔 Vuoi le notifiche?</div><div class="small">Ti avviso quando un amico ti scrive, ti sfida o ti fa un regalo.</div><div class="row" style="margin-top:10px"><button class="btn" id="pushOn">Attiva</button><button class="btn ghost" id="pushNo">No grazie</button></div></div>`:'';
+const pushAskHtml=()=>pushAskShow()?`<div class="card" id="pushAsk" style="border-color:var(--pink)"><div class="ct">🔔 Vuoi le notifiche?</div><div class="small">Ti avviso quando esce un nuovo episodio delle tue serie e quando un amico ti scrive o ti sfida.</div><div class="row" style="margin-top:10px"><button class="btn" id="pushOn">Attiva</button><button class="btn ghost" id="pushNo">No grazie</button></div></div>`:'';
 
 // cosa hai già visto (dopo la registrazione e dalla Libreria)
 let pickSel=new Map(),pickTab='serie',pickThen=null,pickItems=[],pickQ='',pickT,pickAdded=0;
@@ -1638,7 +1639,7 @@ const inappHtml=()=>INAPP?`<div class="inapp"><div class="inapp-t">📱 Sei dent
 function nudgeModal(html){const el=document.createElement('div');el.className='modal';el.innerHTML=`<div>${html}</div>`;
   el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('[data-nx]'))el.remove()});document.body.appendChild(el);return el}
 function maybeNudge(retry){if(!retry)maybeNudge.n=0;clearTimeout(maybeNudge.t);maybeNudge.t=setTimeout(()=>{try{
-  if($('.modal')||$('#welcome')||$('#tut')||$('#instM')||$('.sheet.open')){if(++maybeNudge.n<40)maybeNudge(true);return}
+  if($('.modal')||$('#welcome')||$('#tut')||$('#instM')||$('.sheet.open')){if(++maybeNudge.n<200)maybeNudge(true);return}
   const n=Object.keys(lib).length;if(!n)return;
   if(INAPP&&!uid()){let k;try{k=sessionStorage.dv_save_n}catch(e){}if(k)return;try{sessionStorage.dv_save_n=1}catch(e){}track('save_nudge');
     const el=nudgeModal(`<div class="ct">⚠️ Sei dentro ${inappName()}</div>
@@ -1647,13 +1648,15 @@ function maybeNudge(retry){if(!retry)maybeNudge.n=0;clearTimeout(maybeNudge.t);m
       <button class="btn ghost" data-ext="1" style="width:100%;margin-top:8px">Apri nel browser</button>
       <button class="btn ghost" data-nx="1" style="width:100%;margin-top:8px;opacity:.7">Più tardi</button>`);
     el.querySelector('[data-savego]').addEventListener('click',()=>{track('save_tap');el.remove();openAuth('up','save')});return}
-  if(uid()&&!pushActive()&&!(me.pushAskT>Date.now()-7*864e5)&&Object.values(lib).some(x=>x&&x.kind==='tv')){
+  const pf=load('divano_pushfor',null),pfOk=pf&&follows(pf.id)&&!(me.pushFs||[]).includes(pf.id)&&!(pf.ne&&pf.ne.d<today());
+  if(uid()&&!pushActive()&&(me.pushNoN||0)<3&&!(me.pushAskT>Date.now()-(pfOk?2:7)*864e5)&&Object.values(lib).some(x=>x&&x.kind==='tv')){
     const ios=isIOSdev&&!isStandalone();if(!ios&&!(pushOk()&&Notification.permission==='default'))return;
-    me.pushAskT=Date.now();persistLocal();track('push_ask');
-    const el=nudgeModal(`<div class="ct">🔔 Vuoi sapere quando esce il prossimo episodio?</div>
-      <p style="margin:6px 0 10px;line-height:1.45">${ios?'Su iPhone gli avvisi funzionano solo con Divano sulla <b>schermata Home</b>: aggiungilo e poi attivali dal tuo profilo.':'Ti mando un avviso il giorno in cui esce un nuovo episodio delle serie che stai guardando.'}</p>
+    me.pushAskT=Date.now();if(pfOk)me.pushFs=[...(me.pushFs||[]),pf.id].slice(-60);save('divano_pushfor',null);persistLocal();track('push_ask');
+    const el=nudgeModal(`${pfOk&&pf.p?`<img src="${pimg(pf.p)}" alt="" class="bellp">`:''}<div class="ct">${pfOk?`🔔 Ti avviso quando esce il prossimo episodio di “${esc(pf.t)}”?`:'🔔 Vuoi sapere quando esce il prossimo episodio?'}</div>${pfOk&&pf.ne?`<div class="bellw">${neTxt(pf.ne)}</div>`:''}
+      <p style="margin:6px 0 10px;line-height:1.45">${ios?'Su iPhone gli avvisi funzionano solo con Divano sulla <b>schermata Home</b>: aggiungilo e poi attivali dal tuo profilo.':pfOk?'Ti arriva un avviso sul telefono il giorno in cui esce. Vale anche per le altre serie che segui.':'Ti mando un avviso il giorno in cui esce un nuovo episodio delle serie che stai guardando.'}</p>
       <button class="btn" data-pushyes="1" style="width:100%">${ios?'📲 Come aggiungerlo':'🔔 Sì, avvisami'}</button>
-      <button class="btn ghost" data-nx="1" style="width:100%;margin-top:8px;opacity:.7">No grazie</button>`);
+      <button class="btn ghost" data-nx="1" data-pushno="1" style="width:100%;margin-top:8px;opacity:.7">No grazie</button>`);
+    el.querySelector('[data-pushno]').addEventListener('click',()=>{me.pushNoN=(me.pushNoN||0)+1;persistLocal()});
     el.querySelector('[data-pushyes]').addEventListener('click',()=>{track('push_yes');el.remove();if(ios)showInstallModal(true);else pushOn()})}
 }catch(e){}},1500)}
 document.addEventListener('error',ev=>{const im=ev.target;if(!im||im.tagName!=='IMG'||im.dataset.r)return;im.dataset.r=1;const u=im.src;setTimeout(()=>{im.src=u+(u.includes('?')?'&':'?')+'r=1'},700)},true);
@@ -2012,6 +2015,7 @@ async function openDetail(kind,id){track('detail');if(kind==='manga')return open
     if(kind==='tv'&&e)e.seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);
     const meta=kind==='tv'?`${d.number_of_seasons||0} stagioni · ${d.number_of_episodes||0} episodi`:(d.runtime?d.runtime+' min':'');
     cur.seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);
+    if(kind==='tv'){const ne=d.next_episode_to_air;cur.ne=ne&&ne.air_date&&ne.season_number>0&&ne.air_date>=today()?{d:ne.air_date,s:ne.season_number,e:ne.episode_number}:null;cur.live=!!cur.ne||['Returning Series','In Production','Planned'].includes(d.status)}
     sh.innerHTML=`<button class="back" id="close">← Indietro</button>
     <div class="bdhero">${d.backdrop_path?`<img src="https://image.tmdb.org/t/p/w1280${d.backdrop_path}" alt="">`:''}<div class="grad"></div></div>
     <div class="hero"><div class="p">${x.poster?`<img src="${pimg(x.poster)}" alt="">`:''}</div>
@@ -2021,7 +2025,7 @@ async function openDetail(kind,id){track('detail');if(kind==='manga')return open
       <div class="row">${kind==='tv'?`<button class="btn" id="allShow">Ho visto tutta la serie</button>`:''}<button class="btn ghost" id="want">${e&&e.want?'In “Da vedere” ✓':'+ Da vedere'}</button>
       ${kind==='movie'?`<button class="btn ${e&&e.seen?'done':''}" id="film">${e&&e.seen?'Visto ✓':'Visto (+'+XP_FILM+' XP)'}</button>`:''}
       <button class="btn ghost" id="toList">+ Lista</button><span id="trl"></span></div></div></div>
-    <div class="body">${kind==='tv'?'<div id="nextBar"></div>':''}<div class="ct">Dove guardarlo in Italia</div><div id="prov" style="margin-bottom:16px"><div class="small">Carico…</div></div>
+    <div class="body">${kind==='tv'?'<div id="nextBar"></div><div id="bellBox"></div>':''}<div class="ct">Dove guardarlo in Italia</div><div id="prov" style="margin-bottom:16px"><div class="small">Carico…</div></div>
     <div id="listBox"></div><p>${esc(d.overview||'Trama non disponibile in italiano.')}</p>
     <div id="revBox"></div>
     <div class="ct">Cast</div><div class="chips" id="castRow"><div class="small">Carico…</div></div>
@@ -2031,7 +2035,7 @@ async function openDetail(kind,id){track('detail');if(kind==='manga')return open
     if(kind==='movie'&&e&&e.seen)drawFilmNotes();
     loadReviews(kind,id);
     getCast().then(l=>{const el=$('#castRow');if(el)el.innerHTML=l.length?l.map(c=>`<button class="chip" data-person="${c.id}">${c.p?`<img loading="lazy" src="${FACE}${c.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(c.a)}</b><span>${esc(c.c)}</span></div></button>`).join(''):'<div class="small">Cast non disponibile.</div>'});
-    loadTrailer(kind,id);loadProviders(kind,id);drawNextBar();
+    loadTrailer(kind,id);loadProviders(kind,id);drawNextBar();drawBell();
   }catch(err){sh.innerHTML=`<button class="back" id="close">← Indietro</button><div class="body"><div class="msg">${errMsg(err)}</div></div>`}
 }
 const s2n=id=>+id.split('x')[1];
@@ -2089,7 +2093,24 @@ function nextOf(id){const[s,n]=id.split('x').map(Number);const ss=(cur.seasons||
 async function goNextEp(){const nx=nextOf(epOpen);if(!nx)return;const s=nx.split('x')[0];if(!seasonCache[s]){try{seasonCache[s]=(await api('/tv/'+cur.id+'/season/'+s)).episodes}catch(e){toast('Non riesco a caricarlo');return}}openEp(nx)}
 function progHtml(tot){const n=Object.keys((lib['tv:'+cur.id]||{}).eps||{}).length;if(!tot)return '';const pc=Math.min(100,Math.round(n/tot*100));
   return `<div class="bar" style="margin-top:10px"><i style="width:${pc}%;background:var(--pink);box-shadow:0 0 8px var(--pink)"></i></div><div class="small">${n?`Hai visto il ${pc}% · ${n} episodi su ${tot}`:'Non hai ancora segnato episodi'}</div>`}
-function refreshProg(){const el=$('#showProg');if(el)el.innerHTML=progHtml(+el.dataset.tot);drawNextBar()}
+function refreshProg(){const el=$('#showProg');if(el)el.innerHTML=progHtml(+el.dataset.tot);drawNextBar();drawBell();bellHook()}
+// ---------- 6.30: campanella "Avvisami" nella pagina delle serie ancora in corso ----------
+const follows=id=>{const e=lib['tv:'+id];return !!(e&&(e.want||Object.keys(e.eps||{}).length))};
+const neDay=ne=>{const df=Math.round((new Date(ne.d+'T12:00')-new Date(today()+'T12:00'))/864e5);return df<=0?'oggi':df===1?'domani':new Date(ne.d+'T12:00').toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'})};
+const neTxt=ne=>`S${ne.s} E${ne.e} esce <b>${neDay(ne)}</b>`;
+function drawBell(){const el=$('#bellBox');if(!el||!cur||cur.kind!=='tv')return;if(!cur.live){el.innerHTML='';return}
+  const on=uid()&&pushActive()&&follows(cur.id),can=pushOk()||(isIOSdev&&!isStandalone());
+  if(!cur.ne&&!on&&!can){el.innerHTML='';return}
+  el.innerHTML=`<div class="bellc"><div>${cur.ne?neTxt(cur.ne):'Nuovi episodi in arrivo'}<div class="small">${on?'🔔 Ti avviso io il giorno in cui esce':cur.ne?'Vuoi un avviso quel giorno?':'La data non c\'è ancora: vuoi un avviso quando esce?'}</div></div>${on?'<span class="bellok">✓</span>':can?'<button class="btn" id="bellGo">🔔 Avvisami</button>':''}</div>`}
+// ricorda di quale serie parlare nella finestra delle notifiche
+function bellHook(){if(cur&&cur.kind==='tv'&&cur.live&&follows(cur.id)&&!(me.pushFs||[]).includes(+cur.id))save('divano_pushfor',{id:+cur.id,t:cur.title,p:cur.poster||'',ne:cur.ne||null})}
+function bellGo(){if(!cur||cur.kind!=='tv')return;
+  if(!follows(cur.id)){const[k,e]=ensure();e.want=true;e.seasons=cur.seasons;persist();const w=$('#want');if(w)w.textContent='In “Da vedere” ✓';toast('Aggiunta a Da vedere')}
+  bellHook();
+  if(!uid()){openAuth('up','bell');toast('Registrati gratis: così so a chi mandare l\'avviso');return}
+  if(isIOSdev&&!isStandalone()){showInstallModal(true);return}
+  if(pushOk()&&Notification.permission==='denied'){toast('Hai bloccato le notifiche: riattivale dalle impostazioni del telefono');return}
+  me.pushAskT=Date.now();persistLocal();pushOn().then(drawBell)}
 function drawNextBar(){const el=$('#nextBar');if(!el||!cur||cur.kind!=='tv')return;const e=lib['tv:'+cur.id]||{eps:{},seasons:cur.seasons};
   const tmp={...e,seasons:(e.seasons&&e.seasons.length?e.seasons:cur.seasons)};const n=nextEpId(tmp);const started=Object.keys(e.eps||{}).length;
   if(!n){el.innerHTML=started?'<div class="nextbar done">✅ Sei in pari con questa serie</div>':'';return}const[s2,ep]=n.split('x');
@@ -3499,6 +3520,7 @@ document.addEventListener('click',async ev=>{
   if(t.closest('#pkFind')){const q=$('#pkQ');if(q){q.classList.toggle('show');if(q.classList.contains('show'))q.focus()}return}
   if(t.closest('#ghStart')){openSeenPicker(guestAfterPick);return}
   if(t.closest('#ghSign')){track('signup_tap');openAuth('up');return}
+  if(t.closest('#bellGo')){bellGo();return}
   if(t.closest('#pushOn')){pushOn();return}
   if(t.closest('#pushOff')){pushOff();return}
   if(t.closest('#pushHow')){showInstallModal();return}
@@ -3610,7 +3632,7 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
   if(t.closest('[data-usephoto]')){me.avatar='photo';persist();refreshSheet();drawProfile();return}
   if(t.id==='rmPhoto'){me.photo='';me.thumb='';if(me.avatar==='photo')me.avatar='av0';persist();refreshSheet();drawProfile();return}
   if(t.id==='close'){$('#sheet').classList.remove('open');$('#epSheet').classList.remove('open');if(view!=='explore')show();return}
-  if(t.id==='want'){const[k,e]=ensure();e.want=!e.want;if(cur.kind==='tv')e.seasons=cur.seasons;cleanup(k);persist();t.textContent=e.want?'In “Da vedere” ✓':'+ Da vedere';if(e.want)toast('Aggiunto a Da vedere');return}
+  if(t.id==='want'){const[k,e]=ensure();e.want=!e.want;if(cur.kind==='tv')e.seasons=cur.seasons;cleanup(k);persist();t.textContent=e.want?'In “Da vedere” ✓':'+ Da vedere';if(e.want)toast('Aggiunto a Da vedere');if(cur.kind==='tv'){drawBell();bellHook()}return}
   if(t.id==='film'){const[k,e]=ensure();e.seen=!e.seen;if(e.seen){logAct(1);logType('fi');e.fd=today();actPush('film',k,e.title,e.poster,1,null)}cleanup(k);t.className='btn '+(e.seen?'done':'');t.textContent=e.seen?'Visto ✓':'Visto (+'+XP_FILM+' XP)';if(e.seen)toast('+'+XP_FILM+' XP · +'+C_FILM+' monete');afterChange();drawFilmNotes();return}
   const sh=t.closest('.sh');if(sh){openSeason(sh.parentElement);return}
   const oe=t.closest('[data-open]');if(oe){openEp(oe.dataset.open);return}
