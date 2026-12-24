@@ -19,7 +19,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+<style>@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(/fonts/unbounded-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Unbounded;font-weight:600;font-display:swap;src:url(/fonts/unbounded-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(/fonts/unbounded-latin-ext-800-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Unbounded;font-weight:800;font-display:swap;src:url(/fonts/unbounded-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Outfit;font-weight:400;font-display:swap;src:url(/fonts/outfit-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(/fonts/outfit-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Outfit;font-weight:600;font-display:swap;src:url(/fonts/outfit-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
 <style>
 :root{--bg:#0b0912;--card:#16121f;--line:#2a2238;--ink:#f3eefc;--mute:#a79fbb;--pink:#ff2bd6;--cyan:#22e4ff;--yellow:#ffe23d}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -702,6 +702,7 @@ html.locked,html.locked body{overflow:hidden}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
 .bellc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);background:rgba(255,255,255,.04);line-height:1.4}.bellc>div{flex:1;min-width:0}.bellc .btn{flex:0 0 auto}.bellok{color:var(--cyan);font-weight:800;font-size:20px}.bellp{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto 10px}.bellw{color:var(--cyan);margin:4px 0}
+.agel{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.45;cursor:pointer}.agel input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--pink)}.agel a,.privacy a{color:var(--cyan)}.privacy h2{font-size:16px;margin:20px 0 6px}.privacy ul{margin:0 0 14px;padding-left:20px}.privacy li{margin-bottom:6px}
 .t10h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:4px 0 8px}.t10h h2{margin:0;flex:1 1 auto}.t10sh{flex:0 0 auto;margin-left:auto}.t10tabs{display:flex;gap:6px;flex-wrap:wrap;flex:1 1 100%}.fbar{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:2px;scrollbar-width:none}.fbar::-webkit-scrollbar{display:none}.fbar .rchip{flex:0 0 auto;white-space:nowrap}.fopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.fopts .rchip{font-size:15px;padding:10px 14px}.acdays{display:flex;gap:6px;overflow-x:auto;margin:2px 0 14px;padding-bottom:4px}.acday{flex:1 0 44px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit}.acday b{font-size:13px}.acday span{font-size:12px;opacity:.7}.acday.td{border-color:#3ff0ea}.acday.on{background:#ff2e97;border-color:#ff2e97;box-shadow:0 0 14px rgba(255,46,151,.5)}.acday.on span{opacity:1}.acn{margin:10px 0 4px;opacity:.75}#acal{margin-bottom:22px}
 
 .t10row{display:flex;gap:4px;overflow-x:auto;padding:4px 0 14px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}.t10row::-webkit-scrollbar{display:none}
@@ -742,7 +743,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.30.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.31.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1675,7 +1676,7 @@ function reportErr(msg,src,line){try{
   let uidv=null;try{uidv=(typeof uid==='function'&&uid())||null}catch(e){}
   const tok=(typeof sess!=='undefined'&&sess&&sess.access_token&&uidv)?sess.access_token:SB_KEY;
   fetch(SB_URL+'/rest/v1/app_errors',{method:'POST',keepalive:true,headers:{apikey:SB_KEY,Authorization:'Bearer '+tok,'Content-Type':'application/json',Prefer:'return=minimal'},
-    body:JSON.stringify({sid:SID,uid:uidv,ver:VERSION,view:String((typeof view!=='undefined'&&view)||'').slice(0,30),msg,src:String(src||'').replace(location.origin,'').slice(0,200),line:line||null,ua:navigator.userAgent.slice(0,160)})}).catch(()=>{})
+    body:JSON.stringify({sid:uidv?'-':SID,uid:uidv,ver:VERSION,view:String((typeof view!=='undefined'&&view)||'').slice(0,30),msg,src:String(src||'').replace(location.origin,'').slice(0,200),line:line||null,ua:navigator.userAgent.slice(0,160)})}).catch(()=>{})
 }catch(e){}}
 window.addEventListener('error',e=>{if(e&&e.message)reportErr(e.message,e.filename,e.lineno)});
 window.addEventListener('unhandledrejection',e=>{const r=e&&e.reason;reportErr(r&&(r.message||r.toString&&r.toString())||'unhandled rejection',r&&r.stack&&String(r.stack).split('\n')[1],null)});
@@ -2171,7 +2172,17 @@ let profOk=false;
 async function loadMyProf(){profOk=false;if(!uid()){myProf=null;return null}try{const r=await sb('profiles?id=eq.'+uid()+'&select=*');myProf=r&&r[0]||null;profOk=Array.isArray(r)}catch(e){}return myProf}
 // chi entra con Google riceve subito un nome provvisorio, che può cambiare quando vuole
 const tmpName=()=>!!myProf&&/^divano_\d+$/.test(myProf.username);
+function askAge(){return new Promise(ok=>{const el=document.createElement('div');el.className='modal';el.id='ageM';
+  const first=()=>{el.innerHTML=`<div><div class="ct">👋 Un'ultima cosa</div><p style="margin:6px 0 14px;line-height:1.45">Divano è per chi ha almeno 14 anni. Continuando accetti i <a href="termini.html" target="_blank" rel="noopener" style="color:var(--cyan)">Termini</a> e confermi di aver letto la <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--cyan)">Privacy</a>.</p>
+   <button class="btn" data-age="1" style="width:100%">Ho almeno 14 anni, continua</button><button class="btn ghost" data-age="0" style="width:100%;margin-top:8px">Ho meno di 14 anni</button></div>`};
+  first();document.body.appendChild(el);
+  el.addEventListener('click',async ev=>{const b=ev.target.closest('[data-age]');if(!b)return;const a=b.dataset.age;
+    if(a==='1'){me.age14=today();persistLocal();el.remove();ok(true)}
+    else if(a==='b')first();
+    else if(a==='0')el.innerHTML=`<div><div class="ct">Ci vediamo più avanti</div><p style="margin:6px 0 14px;line-height:1.45">Sotto i 14 anni non puoi avere un account. Cancello subito quello appena creato: puoi comunque usare Divano senza registrarti.</p><button class="btn" data-age="x" style="width:100%">Ok, cancella l'account</button><button class="btn ghost" data-age="b" style="width:100%;margin-top:8px">Ho sbagliato, torna indietro</button></div>`;
+    else{b.disabled=true;try{await sb('rpc/delete_my_account',{method:'POST',body:{}});setSess(null);myProf=null;me.guest=1;persistLocal();el.remove();drawHud();go('explore');toast('Account cancellato');ok(false)}catch(e){b.disabled=false;toast('Non ci riesco, riprova tra poco')}}})})}
 async function autoProfile(){if(!uid()||myProf||!profOk||autoProfile.busy)return !!myProf;autoProfile.busy=true;
+  if(!me.age14&&!(await askAge())){autoProfile.busy=false;return false}
   try{for(let i=0;i<5&&!myProf;i++){try{await createProfile('divano_'+Math.floor(1000+Math.random()*(i<2?9000:900000)))}
       catch(e){if(myProf)break;await loadMyProf();if(!profOk)break}}}
   finally{autoProfile.busy=false}
@@ -2473,8 +2484,9 @@ function authCardHtml(){
    <div class="tabs" style="margin:12px 0"><button data-auth="up" class="${authMode==='up'?'on':''}">Registrati</button><button data-auth="in" class="${authMode==='in'?'on':''}">Accedi</button></div>
    <form id="authForm">${authMode==='up'?'<input class="field" id="auUser" maxlength="20" placeholder="Nome utente (es. riccardo_82)" autocomplete="off" style="margin-bottom:8px">':''}
    <input class="field" id="auMail" type="email" placeholder="Email" autocomplete="email" style="margin-bottom:8px"><div class="pwwrap"><input class="field" id="auPass" type="password" placeholder="Password (almeno 8 caratteri)" autocomplete="${authMode==='up'?'new-password':'current-password'}"><button type="button" class="pweye" data-pweye aria-label="Mostra password">👁️</button></div>
+   ${authMode==='up'?'<label class="agel"><input type="checkbox" id="auAge"><span>Ho almeno 14 anni e accetto i <a href="termini.html" target="_blank" rel="noopener">Termini</a>. Ho letto la <a href="privacy.html" target="_blank" rel="noopener">Privacy</a>.</span></label>':''}
    <div class="row"><button class="btn" type="submit">${authMode==='up'?'Crea account':'Accedi'}</button><span class="small" id="authSt"></span></div></form>
-   ${authMode==='up'?'<div class="small">Registrandoti accetti la <button class="linkbtn" id="openPrivacy" type="button">privacy policy</button>.</div>':'<div class="small"><button class="linkbtn" id="forgot" type="button">Password dimenticata?</button></div><div id="forgotBox"></div>'}
+   ${authMode==='up'?'':'<div class="small"><button class="linkbtn" id="forgot" type="button">Password dimenticata?</button></div><div id="forgotBox"></div>'}
    <div class="row"><button class="btn ghost" id="invite">Invita un amico</button></div></div>`}
 async function invite(){const url=location.origin+location.pathname+(uid()?'?ref='+uid():'');try{if(navigator.share){await navigator.share({title:'Divano',text:'Segui con me serie, anime e film su Divano! 🛋️ Iscriviti col mio link: 100 monete e un oggetto esclusivo a testa 🎁',url});return}}catch(e){if(e&&e.name==='AbortError')return}
   try{await navigator.clipboard.writeText(url);toast('Link copiato: mandalo a chi vuoi')}catch(e){toast(url)}}
@@ -3373,15 +3385,9 @@ async function reportsHtml(){if(!isAdm)return '';try{const r=await sb('reports?s
 
 // privacy
 const CONTACT='divanoserietv@gmail.com';
-function openPrivacy(){sheetKind='privacy';sheet('Privacy',`<div class="privacy">
- <p><b>Chi gestisce Divano.</b> Divano è un'app amatoriale e gratuita creata da Riccardo, senza scopo di lucro. ${CONTACT?`Per qualsiasi richiesta scrivi a <b>${esc(CONTACT)}</b>.`:'Per qualsiasi richiesta contatta l\'amministratore tramite il suo profilo nell\'app.'}</p>
- <p><b>Quali dati raccogliamo.</b> Se ti registri: email, nome utente, password (salvata cifrata: nessuno può leggerla), foto profilo e copertina se le carichi, bio, i titoli e gli episodi che segni, note, reazioni, commenti, post, mi piace, amicizie e segnalazioni. Se non ti registri, i dati restano solo sul tuo telefono.</p>
- <p><b>Perché.</b> Solo per far funzionare l'app: salvare i tuoi progressi, mostrarli sul tuo profilo, far vedere i tuoi contenuti pubblici agli altri e i tuoi contenuti "solo amici" ai tuoi amici. Niente pubblicità, niente vendita dei dati, niente profilazione.</p>
- <p><b>Cosa vedono gli altri.</b> Nome utente, avatar, copertina, bio, vetrina, livello, statistiche, commenti agli episodi e post pubblici. Email e progressi dettagliati restano privati.</p>
- <p><b>Dove sono i dati.</b> Su Supabase (database, server in Europa) e Netlify (sito). Il catalogo di film e serie arriva da TMDB e le piattaforme di streaming da JustWatch: a loro non mandiamo i tuoi dati personali.</p>
- <p><b>I tuoi diritti.</b> Puoi modificare i tuoi dati dal Profilo e cancellare il tuo account in qualsiasi momento da Impostazioni → Elimina account: verranno cancellati profilo, post, commenti, reazioni e progressi online. Puoi anche chiedere una copia dei tuoi dati (c'è il backup in Impostazioni).</p>
- <p><b>Età.</b> Divano è pensato per persone dai 14 anni in su.</p>
- <p class="small">Ultimo aggiornamento: novembre 2026.</p></div>`)}
+async function openPrivacy(){sheetKind='privacy';const alt='<div class="msg">Leggi la <a href="privacy.html" target="_blank" rel="noopener" style="color:var(--cyan)">pagina Privacy</a>.</div>';
+  if(!openPrivacy.h){sheet('Privacy','<div class="msg">Carico…</div>');try{const r=await fetch('/privacy.html');if(!r.ok)throw 0;const d=new DOMParser().parseFromString(await r.text(),'text/html');d.querySelectorAll('h1,.s,script,style').forEach(x=>x.remove());openPrivacy.h=d.body.innerHTML}catch(e){if(sheetKind==='privacy')sheet('Privacy',alt);return}}
+  if(sheetKind==='privacy')sheet('Privacy',`<div class="privacy">${openPrivacy.h}</div>`)}
 async function deleteAccount(){try{await sb('rpc/delete_my_account',{method:'POST',body:{}});setSess(null);myProf=null;$('#lSheet').classList.remove('open');drawProfile();toast('Account eliminato. I dati su questo telefono restano finché non li azzeri.')}catch(e){toast('Non riesco a eliminare l\'account, riprova')}}
 
 // recupero password
@@ -3709,7 +3715,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
     el.innerHTML='<div class="small">Cerco…</div>';try{await myFriends();const r=await sb('profiles?select=id,username,avatar,frame,photo,style,level&username=ilike.*'+encodeURIComponent(q.replace(/[*,()]/g,''))+'*&limit=20');
       el.innerHTML=r.filter(p=>p.id!==uid()).map(p=>`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${p.id}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level}</div></button>${friendBtn(p.id)}</div>`).join('')||'<div class="small">Nessun utente trovato.</div>'}catch(e){el.innerHTML='<div class="small">Ricerca non disponibile.</div>'}return}
   if(ev.target.id==='authForm'){const st=$('#authSt'),mail=$('#auMail').value.trim(),pass=$('#auPass').value;st.textContent='Un attimo…';st.style.color='';
-    try{if(authMode==='up'){const un=$('#auUser').value.trim();if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');await signUp(mail,pass,un)}else await signIn(mail,pass);
+    try{if(authMode==='up'){const un=$('#auUser').value.trim();if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');if(!$('#auAge').checked)throw new Error('Per iscriverti spunta la casella: serve avere almeno 14 anni.');me.age14=today();persistLocal();await signUp(mail,pass,un)}else await signIn(mail,pass);
       await loadSafety();checkNotif();$('#lSheet').classList.remove('open');go('profile');toast(myProf?'Benvenuto, '+myProf.username+'!':'Accesso fatto');afterAuthTutorial()}catch(e){st.textContent=authErr(e.message);st.style.color='var(--pink)';if(uid()){$('#lSheet').classList.remove('open');go('profile')}}return}
   if(ev.target.id==='renForm'){ev.preventDefault();saveRename();return}
   if(ev.target.id==='unForm'){const st=$('#authSt'),un=$('#unIn').value.trim();try{if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');await createProfile(un);drawProfile();toast('Benvenuto, '+un+'!');afterAuthTutorial()}catch(e){st.textContent=e.message;st.style.color='var(--pink)'}return}
