@@ -743,7 +743,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.31.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.32.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -858,7 +858,7 @@ SHOP.push(
  {id:'r15',k:'emblem',c:'rari',n:'Unicorno',v:'🦄',p:450},{id:'r16',k:'emblem',c:'rari',n:'Pianeta',v:'🪐',p:500},{id:'r17',k:'emblem',c:'rari',n:'Occhio magico',v:'🧿',p:450},{id:'r18',k:'emblem',c:'rari',n:'Medaglia al valore',v:'🎖️',p:600}
 );
 const KIND={box:'Sorpresa',avatar:'Avatar',frame:'Cornice',theme:'Colore app',cover:'Copertina',namec:'Colore del nome',emblem:'Emblema'};
-const coverHtml=c=>!c?'':c.startsWith('css:')?`<div class="cvx cv-${esc(c.slice(4))}"></div>`:`<img src="${coverSrc(c)}" alt="">`;
+const coverHtml=c=>!c?'':c.startsWith('css:')?`<div class="cvx cv-${esc(c.slice(4))}"></div>`:`<img src="${esc(coverSrc(c))}" alt="">`;
 let STAFF=(()=>{try{return new Set(JSON.parse(localStorage.divano_staff||'[]'))}catch(e){return new Set()}})();
 const staffB=id=>id&&STAFF.has(id)?' <span class="staffb" title="Staff di Divano">✔ Staff</span>':'';
 const uname=(p,mine)=>_uname(p,mine)+staffB(mine?uid():(p&&(p.id||p._uid)));
@@ -1145,7 +1145,7 @@ const label={serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',novel:'Novel'
 const skelGrid=(n=6)=>`<div class="sk" style="height:22px;width:55%;border-radius:8px;margin:8px 0 18px"></div><div class="grid">${Array.from({length:n},()=>'<div><div class="sk" style="aspect-ratio:2/3;border-radius:14px"></div><div class="sk" style="height:14px;width:80%;border-radius:6px;margin-top:10px"></div></div>').join('')}</div>`;
 function tile(x,sub){if(x.person)return `<button class="it" data-person="${x.id}"><div class="p">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><span class="tag" style="color:var(--ink)">Persona</span><div class="t">${esc(x.title)}</div><div class="s">${esc(x.dept==='Acting'?'Attore/attrice':x.dept||'')}</div></button>`;
   return `<button class="it" data-k="${x.kind}" data-id="${x.id}">
-  <div class="p">${x.poster||x.cat==='novel'?`<img loading="lazy" src="${pimg(x.poster||genCover(x.title))}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div>
+  <div class="p">${x.poster||x.cat==='novel'?`<img loading="lazy" src="${esc(pimg(x.poster||genCover(x.title)))}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div>
   ${label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]?`<span class="tag ${x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')}">${x.nov?'Novel':label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]}</span>`:''}${libBadge(x)}
   <div class="t">${esc(x.title)}</div><div class="s">${esc(sub??x.year)}</div></button>`}
 function libState(x){const e=lib[x.kind+':'+x.id];if(!e)return '';if(x.kind==='manga')return e.ch?(e.chTot&&e.ch>=e.chTot?'seen':'going'):e.want?'want':'';if(x.kind==='movie')return e.seen?'seen':e.want?'want':'';
@@ -1950,7 +1950,7 @@ function drawProfile(){
   return `<div class="stats st6" style="margin-top:16px"><div><b>${fmt(o.eps)}</b><span class="small">episodi</span></div><div><b>${fmt(o.films)}</b><span class="small">film</span></div><div><b>${fmt(cm)}</b><span class="small">capitoli manga</span></div><div><b>${fmt(cn)}</b><span class="small">capitoli novel${vn?' · '+vn+' vol.':''}</span></div><div><b>${fmt(o.xp)}</b><span class="small">XP</span></div><div><b>${fmt(o.coins)}</b><span class="small">monete</span></div></div>`})()}
   </div>
   <div class="card"><div class="ct">I tuoi personaggi preferiti</div>
-    ${favs.length?`<div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${FACE}${f.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div>`
+    ${favs.length?`<div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${esc(FACE+f.p)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div>`
     :'<div class="small">Quando segni un episodio, scegli il personaggio preferito: comparirà qui.</div>'}</div>
   ${uid()&&myProf?'<div id="myRevs"></div><h2 style="margin-top:22px">I tuoi post</h2><div id="myPosts"></div>':''}
   <button class="qbanner" id="openWrapped" style="border-color:var(--pink)"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo ${new Date().getFullYear()} su Divano</b><span class="small" style="display:block;color:var(--ink)">Il riepilogo del tuo anno: serie, ore, generi e personaggi. Da condividere!</span></span></button>
@@ -2274,7 +2274,7 @@ async function cloudSave(){if(!uid())return;const t=totals();
       if(!NO_XPM)sb('profiles?id=eq.'+uid(),{method:'PATCH',body:{xp_manga:t.manga,chapters:t.chapters},prefer:'return=minimal'}).catch(()=>{NO_XPM=true})}}catch(e){}}
 
 // avatar di altri utenti
-function pAvatar(p,cls=''){const f=item(p.frame||'fr0').v;const av=p.avatar==='photo'?'av0':(p.avatar||'av0');const a=p.avatar==='photo'&&p.photo?`<img src="${p.photo}" alt="">`:`<span class="${avAnim(av)}">${item(av).v}</span>`;return `<div class="av ${f} ${cls}">${a}</div>`}
+function pAvatar(p,cls=''){const f=item(p.frame||'fr0').v;const av=p.avatar==='photo'?'av0':(p.avatar||'av0');const a=p.avatar==='photo'&&p.photo?`<img src="${esc(p.photo)}" alt="">`:`<span class="${avAnim(av)}">${item(av).v}</span>`;return `<div class="av ${f} ${cls}">${a}</div>`}
 const ago=d=>{const s=(Date.now()-new Date(d))/1000;if(s<60)return 'ora';if(s<3600)return Math.floor(s/60)+' min fa';if(s<86400)return Math.floor(s/3600)+' h fa';if(s<2592000)return Math.floor(s/86400)+' g fa';return new Date(d).toLocaleDateString('it-IT')};
 
 // reazioni condivise
@@ -2296,7 +2296,7 @@ async function loadComm(kind,showId,s,e,title){commCtx={kind,showId:+showId,s:+s
       const vr=$('#voteRes');if(vr)vr.innerHTML=ftot?`<div class="small" style="margin:12px 0 4px">Classifica della community · ${ftot} ${ftot===1?'voto':'voti'}</div>`+Object.values(fv).sort((a,b)=>b.n-a.n).slice(0,5).map((f,i)=>{const pc=Math.round(f.n/ftot*100);return `<div class="row" style="justify-content:space-between;margin:6px 0 0"><span>${['🥇','🥈','🥉'][i]||'·'} ${esc(f.c||f.a)}</span><span class="small">${pc}%</span></div><div class="bar"><i style="width:${pc}%;background:var(--yellow);box-shadow:0 0 8px var(--yellow)"></i></div>`}).join(''):'';
       st.innerHTML=!n&&!ftot?'Ancora nessuna reazione: sii il primo!':
        (n?`<div class="small">${n} ${n===1?'persona ha':'persone hanno'} reagito</div>${REAC.map(([r,i,l])=>{const c=rr.filter(x=>x.reaction===r).length,pc=Math.round(c/n*100);return `<div class="row" style="justify-content:space-between;margin:8px 0 0"><span>${i} ${l}</span><span class="small">${pc}%</span></div><div class="bar"><i style="width:${pc}%;background:var(--pink);box-shadow:0 0 8px var(--pink)"></i></div>`}).join('')}`:'')+
-       (ftot?`<div class="ct" style="margin-top:14px">Personaggio preferito</div><div class="chips" style="flex-wrap:wrap">${top.map(f=>`<div class="chip">${f.p?`<img src="${FACE}${f.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${Math.round(f.n/ftot*100)}% · ${esc(f.a)}</span></div></div>`).join('')}</div>`:'')}
+       (ftot?`<div class="ct" style="margin-top:14px">Personaggio preferito</div><div class="chips" style="flex-wrap:wrap">${top.map(f=>`<div class="chip">${f.p?`<img src="${esc(FACE+f.p)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${Math.round(f.n/ftot*100)}% · ${esc(f.a)}</span></div></div>`).join('')}</div>`:'')}
     let likes=[];if(cs.length){try{likes=await sb('comment_likes?select=comment_id,user_id&comment_id=in.('+cs.map(c=>c.id).join(',')+')')}catch(e){}}
     const el=$('#cList');if(!el)return;
     const csv=cs.filter(c=>!BLK.has(c.user_id));el.innerHTML=csv.length?csv.map(c=>{const ls=likes.filter(l=>l.comment_id===c.id),mine=ls.some(l=>l.user_id===uid()),p=c.profiles||{};
@@ -2461,7 +2461,7 @@ async function openUser(id){const ps=$('#pSheet');ps.classList.add('open');ps.sc
      ${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}
      ${!uid()?`<button class="btn" data-joinapp="1" style="width:100%;margin-top:12px">Iscriviti gratis e aggiungi ${esc(p.username||'')} agli amici</button>`:''}<div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${uid()&&myProf&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${p.id}">💬 Scrivi</button>`:''}${uid()&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-gift="${p.id}" data-gname="${esc(p.username||'')}">🎁 Regalo</button>`:''}${p.id!==uid()?userMore(p):''}</div>
      <div class="frbox" data-frow="${p.id}" data-fname="${esc(p.username||'')}"></div>${libCard(p)}
-     ${(p.vetrina||[]).length?`<div class="ct" style="margin-top:14px">In vetrina</div><div class="vetrina">${p.vetrina.map(v=>`<div class="p">${v.p?`<img src="${pimg(v.p)}" alt="">`:esc(v.t)}</div>`).join('')}</div>`:''}</div></div>
+     ${(p.vetrina||[]).length?`<div class="ct" style="margin-top:14px">In vetrina</div><div class="vetrina">${p.vetrina.map(v=>`<div class="p">${v.p?`<img src="${esc(pimg(v.p))}" alt="">`:esc(v.t)}</div>`).join('')}</div>`:''}</div></div>
      <div id="uRevs"></div>
      <div class="card"><div class="ct">Ultimi commenti</div>${cs.length?cs.map(c=>`<div class="cm"><div style="flex:1"><div class="small">${esc(c.show_title||'')}${c.kind==='tv'?' · S'+c.season+' E'+c.episode:''} · ${ago(c.created_at)}</div><div class="cmb">${esc(c.body)}</div></div></div>`).join(''):'<div class="small">Nessun commento.</div>'}</div><h2 style="margin-top:22px">Post</h2><div id="uPosts"></div></div>`;loadWall('#uPosts',id);fillCounts(ps);fillFriendRows(ps);loadProfRevs(p.id,'uRevs')}
   catch(e){ps.innerHTML='<button class="back" id="pClose">← Indietro</button><div class="body"><div class="msg">Profilo non disponibile.</div></div>'}}
@@ -2507,15 +2507,15 @@ async function fetchPosts(q){const got=await sb(q);got.forEach(p=>POSTS[p.id]=p)
     sb('post_comments?select=post_id&post_id=in.('+L+')').then(c=>{ids.forEach(i=>feedCC[i]=0);c.forEach(x=>feedCC[x.post_id]=(feedCC[x.post_id]||0)+1)}))}
   if(rp.length)tasks.push(sb('posts?select='+PSEL+'&id=in.('+rp.join(',')+')').then(r=>r.forEach(p=>POSTS[p.id]=p)).catch(()=>{}));
   await Promise.all(tasks);return got}
-function tagHtml(t){return t&&t.id?`<button class="ptag" data-k="${t.kind}" data-id="${t.id}">${t.poster?`<img src="${pimg(t.poster)}" alt="">`:''}<div><div class="small">${t.kind==='tv'?'Serie':'Film'}</div><b>${esc(t.title)}</b></div></button>`:''}
+function tagHtml(t){return t&&t.id?`<button class="ptag" data-k="${t.kind}" data-id="${t.id}">${t.poster?`<img src="${esc(pimg(t.poster))}" alt="">`:''}<div><div class="small">${t.kind==='tv'?'Serie':'Film'}</div><b>${esc(t.title)}</b></div></button>`:''}
 function embedHtml(o){if(o&&BLK.has(o.user_id))return '<div class="embed small">Contenuto di un utente che hai bloccato.</div>';if(!o)return '<div class="embed small">Post originale non disponibile (eliminato o visibile solo agli amici).</div>';const pr=o.profiles||{};
   return `<div class="embed"><div class="ph2"><button class="cma" data-user="${o.user_id}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${o.user_id}">${uname(pr)}</button><div class="small">${ago(o.created_at)}</div></div></div>
-   ${o.body?`<div class="pbody">${esc(o.body)}</div>`:''}${o.image?`<img class="pimg" src="${o.image}" alt="">`:''}${tagHtml(o.tag)}</div>`}
+   ${o.body?`<div class="pbody">${esc(o.body)}</div>`:''}${o.image?`<img class="pimg" src="${esc(o.image)}" alt="">`:''}${tagHtml(o.tag)}</div>`}
 function postHtml(p){if(BLK.has(p.user_id))return '';const pr=p.profiles||{},ls=feedLikes.filter(l=>l.post_id===p.id),mine=ls.some(l=>l.user_id===uid()),cc=feedCC[p.id]||0,t=p.tag,rp=t&&t.rp;
   return `<div class="post" data-post="${p.id}"><div class="ph2"><button class="cma" data-user="${p.user_id}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${p.user_id}">${uname({...pr,_uid:p.user_id})}</button>${rp?' <span class="small">ha condiviso un post</span>':''}
     <div class="small">${ago(p.created_at)} · ${p.visibility==='friends'?'Solo amici':'Pubblico'}${t&&t.room&&ROOMS.find(r=>r[0]===t.room)?' · '+ROOMS.find(r=>r[0]===t.room).slice(1,3).join(' '):''}</div></div>${moreBtn('post',p.id,p.user_id,p.body)}</div>
    ${p.body?(p.body.startsWith('[spoiler]')?`<div class="pbody spoil" data-spoil><span class="spw">⚠️ Contiene spoiler · tocca per leggere</span><span class="spt">${esc(p.body.slice(9).trim())}</span></div>`:`<div class="pbody">${esc(p.body)}</div>`):''}
-   ${p.image?`<img class="pimg" src="${p.image}" alt="">`:''}
+   ${p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:''}
    ${rp?embedHtml(POSTS[rp]):tagHtml(t)}
    <div class="row" style="margin:10px 0 0"><button class="like ${mine?'on':''}" data-plike="${p.id}" ${uid()&&myProf?'':'disabled'}>♥ ${ls.length||''}</button><button class="like" data-pcomm="${p.id}">Commenti ${cc||''}</button><button class="like" data-pshare="${rp||p.id}">Condividi</button></div>
    <div class="pcomms" hidden></div></div>`}
