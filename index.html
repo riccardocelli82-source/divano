@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-NA6LJXkCRKy1G0WpqpieGBc+nbgb9/WDlmvFMDSWr/I='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-9Iq5+NPNzeq0XODwhwd1iE53zGykwMX+QIpG7Nm8ZmI='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -744,7 +744,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.34.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.35.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1915,7 +1915,7 @@ function openSettings(){sheetKind='settings';setTimeout(refreshSheetAdm,0);
     <label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="kShow"> Mostra la chiave</label>
     <div class="row"><button class="btn" type="submit">Salva e prova</button><span class="small" id="kSt">${key?'Chiave salvata ('+key.length+' caratteri)':'Nessuna chiave personale: usi quella di Divano'}</span></div></form></div>
   ${uid()?`<div class="card"><div class="ct">Account</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf?myProf.username:'')}</b> (${esc(sess.user.email||'')}).</div><div class="row">${myProf?'<button class="btn ghost" data-ren="1">✏️ Cambia nome utente</button>':''}<button class="btn ghost" id="logout">Esci dall'account</button></div></div>
-  <div class="card"><div class="ct">Account privato</div><label class="tgl"><input type="checkbox" id="privChk" ${myProf&&myProf.private?'checked':''}><span>Solo i tuoi amici vedono livello, liste, commenti e post. Gli altri vedono solo nome e immagine, e possono mandarti una richiesta di amicizia.</span></label></div>`:''}
+  <div class="card"><div class="ct">Account privato</div><label class="tgl"><input type="checkbox" id="privChk" ${myProf&&myProf.private?'checked':''}><span>Solo i tuoi amici vedono livello, liste, commenti e post. Gli altri vedono solo nome e immagine, e possono mandarti una richiesta di amicizia. Le tue recensioni restano visibili, ma firmate «Utente riservato».</span></label></div>`:''}
   <div id="admBox"></div>
   <div class="card"><div class="ct">Privacy</div><div class="small">Cosa fa Divano con i tuoi dati.</div><div class="row"><button class="btn ghost" id="openPrivacy">Leggi la privacy policy</button></div></div>
   ${uid()?`<div class="card"><div class="ct">Elimina account</div><div class="small">Cancella per sempre il tuo account online: profilo, post, commenti, reazioni e progressi salvati. Non si può annullare.</div><div class="row" id="delAccRow"><button class="btn ghost" id="delAcc1" style="color:var(--pink)">Elimina il mio account…</button></div></div>`:''}
@@ -2290,7 +2290,7 @@ function commHtml(){return `<div class="card" style="margin-top:20px" id="comm">
    <div id="cList" class="clist"><div class="small">Carico i commenti…</div></div></div>`}
 let commCtx=null;
 async function loadComm(kind,showId,s,e,title){commCtx={kind,showId:+showId,s:+s,e:+e,title};const q=`kind=eq.${kind}&show_id=eq.${showId}&season=eq.${s}&episode=eq.${e}`;
-  try{const[rx,cs]=await Promise.all([sb('reactions?select=reaction,fav_name,fav_actor,fav_photo&'+q),sb('comments?select=id,body,created_at,user_id,profiles!comments_user_id_fkey(username,avatar,frame,photo,style)&'+q+'&order=created_at.desc&limit=100')]);
+  try{const[rx,cs]=await Promise.all([sb('reactions_pub?select=reaction,fav_name,fav_actor,fav_photo&'+q),sb('comments?select=id,body,created_at,user_id,profiles!comments_user_id_fkey(username,avatar,frame,photo,style)&'+q+'&order=created_at.desc&limit=100')]);
     if(!commCtx||commCtx.showId!==+showId||commCtx.s!==+s||commCtx.e!==+e)return;
     const st=$('#commStats');if(st){const rr=rx.filter(x=>x.reaction),n=rr.length;const fv={};rx.filter(x=>x.fav_actor).forEach(x=>{const k=x.fav_name+'|'+x.fav_actor;(fv[k]=fv[k]||{c:x.fav_name,a:x.fav_actor,p:x.fav_photo,n:0}).n++});
       const ftot=Object.values(fv).reduce((a,b)=>a+b.n,0),top=Object.values(fv).sort((a,b)=>b.n-a.n).slice(0,3);
@@ -2437,7 +2437,7 @@ async function sendGift(btn){const t=totals();let cost=0,body={sender:uid(),rece
   btn.disabled=true;try{await sb('gifts',{method:'POST',body,prefer:'return=minimal'});me.spent=(me.spent||0)+cost;afterChange();const ls=$('#lSheet');if(ls)ls.classList.remove('open');toast('🎁 Regalo inviato a '+GIFT.name+'!')}
   catch(e){btn.disabled=false;toast(/row-level|policy|42501/i.test(e.message||'')?'Puoi fare al massimo 5 regali al giorno, e solo agli amici':'Regalo non inviato, riprova')}}
 async function checkGifts(){if(!uid())return;try{const r=await sb('gifts?receiver=eq.'+uid()+'&claimed=eq.false&select=id,kind,amount,item,note,sender,created_at&order=created_at.asc&limit=20');if(!r||!r.length)return;
-  const ps=await sb('profiles?select=id,username&id=in.('+[...new Set(r.map(g=>g.sender))].join(',')+')').catch(()=>[]);const nm=id=>((ps||[]).find(p=>p.id===id)||{}).username||'Un amico';
+  const ps=await sb('profiles_pub?select=id,username&id=in.('+[...new Set(r.map(g=>g.sender))].join(',')+')').catch(()=>[]);const nm=id=>((ps||[]).find(p=>p.id===id)||{}).username||'Un amico';
   if($('#giftM')||$('#welcome')||$('#tut')||$('#news'))return;
   const el=document.createElement('div');el.id='giftM';el.className='modal';el._g=r;
   el.innerHTML=`<div><div style="font-size:52px">🎁</div><h2 style="margin:6px 0 12px">${r.length===1?'Hai ricevuto un regalo!':'Hai ricevuto '+r.length+' regali!'}</h2>
@@ -2451,7 +2451,7 @@ async function claimGifts(){const el=$('#giftM');if(!el)return;const r=el._g||[]
   el.remove();afterChange();toast('🎁 '+[coins?'+'+coins+' monete':'',items.length?items.join(', '):''].filter(Boolean).join(' · '))}
 async function openUser(id){const ps=$('#pSheet');ps.classList.add('open');ps.scrollTop=0;ps.dataset.uid=id;
   ps.innerHTML='<button class="back" id="pClose">← Indietro</button><div class="body"><div class="msg">Carico…</div></div>';
-  try{if(uid())await myFriends().catch(()=>{});const[pr,cs]=await Promise.all([sb('profiles?id=eq.'+id+'&select=*'),sb('comments?user_id=eq.'+id+'&select=id,body,created_at,show_title,kind,show_id,season,episode&order=created_at.desc&limit=10')]);const p=pr[0];if(!p)throw 0;
+  try{if(uid())await myFriends().catch(()=>{});const[pr,cs]=await Promise.all([sb('profiles?id=eq.'+id+'&select=*'),sb('comments?user_id=eq.'+id+'&select=id,body,created_at,show_title,kind,show_id,season,episode&order=created_at.desc&limit=10')]);const p=pr[0]||(await sb('profiles_pub?id=eq.'+id+'&select=*'))[0];if(!p)throw 0;
     const isFr=p.id===uid()||(friendsCache&&friendsCache.acc.includes(p.id));
     if(p.private&&!isFr){ps.innerHTML=`<button class="back" id="pClose">← Indietro</button><div class="body" style="margin-top:12px"><div class="pcard"><div class="cover">${coverHtml(p.cover)}</div>
      <div class="pinfo">${pAvatar(p)}<div class="pname">${uname(p)}</div><div class="small" style="color:var(--cyan)"><span class="fcnt" data-fc="${esc(p.id)}"></span></div>
@@ -2603,7 +2603,7 @@ function answerAdv(d,i){const qq=ADV_QUIZ[d];if(!qq||advOpened()[d])return;const
 // ---------- 6.6: amici nel profilo ----------
 const FOF={};
 async function friendsOf(id){if(FOF[id])return FOF[id];const r=await sb('rpc/friends_of',{method:'POST',body:{u:id}});const ids=(r||[]).map(x=>x.id||x).filter(Boolean);
-  const ps=ids.length?await sb('profiles?select=id,username,avatar,frame,photo,style,level&id=in.('+ids.join(',')+')'):[];FOF[id]=ps.filter(p=>!BLK.has(p.id));return FOF[id]}
+  const ps=ids.length?await sb('profiles_pub?select=id,username,avatar,frame,photo,style,level&id=in.('+ids.join(',')+')'):[];FOF[id]=ps.filter(p=>!BLK.has(p.id));return FOF[id]}
 async function fillFriendRows(root){for(const el of (root||document).querySelectorAll('[data-frow]')){const id=el.dataset.frow;
   try{const ps=await friendsOf(id);if(!ps.length){el.innerHTML=id===uid()?'<div class="small" style="margin-top:12px">Ancora nessun amico. <button class="linkbtn" id="openFriends" style="display:inline">Cerca amici ›</button></div>':'';continue}
     el.innerHTML=`<div class="frhead"><b>Amici · ${ps.length}</b>${ps.length>6?`<button class="linkbtn" data-flist="${id}" data-fname="${esc(el.dataset.fname||'')}">Vedi tutti ›</button>`:''}</div>
@@ -2673,7 +2673,7 @@ async function makeChallenge(btn){const th=qTh(),day=today(),ck=qKey(th,day),st=
 async function checkChallenge(){const id=load('divano_sfida',null);if(!id||$('#chlM'))return;
   if($('#welcome')||$('#tut')||$('#news')||$('#giftM')||$('#advRv'))return setTimeout(checkChallenge,3000);
   try{const r=await sb('challenges?id=eq.'+(+id)+'&select=*');const c=r[0];if(!c){save('divano_sfida',null);return}
-    const pr=await sb('profiles?id=eq.'+c.sender+'&select=id,username,avatar,frame,photo,style');const p=pr[0]||{username:'Un amico'};
+    const pr=await sb('profiles_pub?id=eq.'+c.sender+'&select=id,username,avatar,frame,photo,style');const p=pr[0]||{username:'Un amico'};
     if(!localStorage.getItem('divano_ref')&&c.sender!==uid())try{localStorage.setItem('divano_ref',c.sender)}catch(e){}
     const cth=QTH[load('divano_sfidaT','sf')]?load('divano_sfidaT','sf'):'sf';c.th=cth;const mine=uid()&&c.sender===uid(),played=c.receiver!=null;
     const el=document.createElement('div');el.id='chlM';el.className='modal';
@@ -2705,7 +2705,7 @@ async function answerChallenge(i,o){if(!CHL||CHL.ans[i]!=null)return;CHL.ans[i]=
     try{await sb('challenges?id=eq.'+c.id+'&receiver=is.null',{method:'PATCH',body:{receiver:uid(),rscore:CHL.right},prefer:'return=minimal'})}catch(e){}}
   drawChallenge()}
 async function openChallengeResult(id){try{const r=await sb('challenges?id=eq.'+(+id)+'&select=*');const c=r[0];if(!c||c.rscore==null)return;
-  const pr=await sb('profiles?id=eq.'+c.receiver+'&select=id,username,avatar,frame,photo,style');const p=pr[0]||{username:'Il tuo amico'};const win=c.sscore>c.rscore,draw=c.sscore===c.rscore;
+  const pr=await sb('profiles_pub?id=eq.'+c.receiver+'&select=id,username,avatar,frame,photo,style');const p=pr[0]||{username:'Il tuo amico'};const win=c.sscore>c.rscore,draw=c.sscore===c.rscore;
   me.bonus=me.bonus||{};let got='';if(me.bonus['sfidaS_'+c.id]===undefined&&win){me.bonus['sfidaS_'+c.id]=30;afterChange();got='<div class="small" style="margin-top:6px">+30 monete per la vittoria!</div>'}
   sheetKind='';sheet('⚔️ Risultato della sfida',`<div class="card" style="text-align:center">${pAvatar(p)}<h2 style="margin:8px 0">${win?'Hai vinto!':draw?'Pareggio!':esc(p.username)+' ti ha battuto!'}</h2>
     <div>Tu <b>${c.sscore}</b> · ${esc(p.username)} <b>${c.rscore}</b></div>${got}<button class="btn gold" data-go="quiz" style="margin-top:14px">Vai al quiz</button></div>`)}catch(e){}}
@@ -3040,20 +3040,21 @@ function openFGames(){const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today(
   el.addEventListener('click',ev=>{if(ev.target===el||ev.target.closest('#fgNo')||ev.target.closest('[data-go],[data-game]'))setTimeout(()=>el.remove(),0)});document.body.appendChild(el)}
 // ---------- voti e recensioni ----------
 let REV={kind:'',id:0,mine:null,pick:0,list:[],P:{}};
+const RISERV={username:'Utente riservato'};const revWho=(id,html)=>id?`<button class="like" data-user="${esc(id)}" style="padding:0">${html}</button>`:`<span class="like" style="padding:0;cursor:default">${html}</span>`;
 const rcol=r=>r>=8?'#39ff88':r>=6?'var(--yellow)':r>=4?'#ff9f43':'var(--pink)';
 async function loadReviews(kind,id){REV={kind,id:+id,mine:null,pick:0,list:[],P:{}};const box=$('#revBox');if(!box)return;
   box.innerHTML='<div class="card revc"><div class="ct">⭐ Voti e recensioni</div><div class="small">Carico…</div></div>';
-  try{const[avg,list]=await Promise.all([sb('rpc/title_rating',{method:'POST',body:{p_kind:kind,p_id:+id}}),sb(`reviews?kind=eq.${kind}&title_id=eq.${id}&select=id,user_id,rating,body,spoiler,updated_at&order=updated_at.desc&limit=40`)]);
+  try{const[avg,list]=await Promise.all([sb('rpc/title_rating',{method:'POST',body:{p_kind:kind,p_id:+id}}),sb(`reviews_pub?kind=eq.${kind}&title_id=eq.${id}&select=id,user_id,rating,body,spoiler,updated_at&order=updated_at.desc&limit=40`)]);
     if(REV.kind!==kind||REV.id!==+id)return;
     const a=avg&&avg[0]||{};const av=$('#revAvg');if(av)av.innerHTML=+a.n?`<span class="revavg" style="--c:${rcol(+a.avg)}">⭐ <b>${String(a.avg).replace('.',',')}</b> voto di Divano <span class="small">· ${a.n} ${+a.n===1?'voto':'voti'}</span></span>`:'';
     const L=list.filter(r=>!BLK.has(r.user_id));REV.mine=uid()?L.find(r=>r.user_id===uid())||null:null;REV.pick=REV.mine?REV.mine.rating:0;
-    const ids=[...new Set(L.map(r=>r.user_id))];if(ids.length){const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}
+    const ids=[...new Set(L.map(r=>r.user_id))].filter(Boolean);if(ids.length){const ps=await sb('profiles_pub?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}
     await loadRevSocial(L.map(r=>r.id));if(REV.kind!==kind||REV.id!==+id)return;
     REV.list=L.filter(r=>r.user_id!==uid()).sort((x,y)=>(STAFF.has(y.user_id)-STAFF.has(x.user_id))||((y.body?1:0)-(x.body?1:0))||(new Date(y.updated_at)-new Date(x.updated_at)));
     drawReviews(a)}
   catch(e){box.innerHTML='<div class="card revc"><div class="ct">⭐ Voti e recensioni</div><div class="small">Le recensioni si attivano dopo aver lanciato il file SQL 21 su Supabase.</div></div>'}}
-function revItem(r,mine){const p=REV.P[r.user_id]||(mine?{...myProf,avatar:me.avatar,frame:me.frame}:{});
-  return `<div class="revi"><div class="row" style="margin:0;gap:10px;flex-wrap:nowrap;align-items:center"><button class="like" data-user="${esc(r.user_id)}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${mine?'La tua recensione':uname({...p,_uid:r.user_id})}</b><div class="small">${ago(r.updated_at)}</div></div><span class="revn" style="--c:${rcol(r.rating)}">${r.rating}<small>/10</small></span></div>
+function revItem(r,mine){const p=!r.user_id?RISERV:REV.P[r.user_id]||(mine?{...myProf,avatar:me.avatar,frame:me.frame}:{});
+  return `<div class="revi"><div class="row" style="margin:0;gap:10px;flex-wrap:nowrap;align-items:center">${revWho(r.user_id,pAvatar(p,'sm'))}<div style="flex:1;min-width:0"><b>${mine?'La tua recensione':uname({...p,_uid:r.user_id})}</b><div class="small">${ago(r.updated_at)}</div></div><span class="revn" style="--c:${rcol(r.rating)}">${r.rating}<small>/10</small></span></div>
    ${r.body?(r.spoiler&&!mine?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(r.body)}</div>`:`<div class="revb">${esc(r.body)}</div>`):''}
    ${revFoot(r)}${!mine&&isAdm?`<button class="linkbtn" data-revdel="${esc(r.id)}" style="color:var(--pink)">Elimina (admin)</button>`:''}</div>`}
 function drawReviews(a){const box=$('#revBox');if(!box)return;const m=REV.mine,ed=!m||REV.edit;
@@ -3061,29 +3062,29 @@ function drawReviews(a){const box=$('#revBox');if(!box)return;const m=REV.mine,e
    :ed?`<div class="small" style="margin-bottom:8px">${m?'Modifica il tuo voto':'Il tuo voto'}</div><div class="revpick">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rv="${n}" class="${REV.pick===n?'on':''}" style="--c:${rcol(n)}">${n}</button>`).join('')}</div>
      <textarea id="revTx" maxlength="1500" rows="3" placeholder="Cosa ne pensi? (facoltativo)">${esc(m?m.body:'')}</textarea>
      <label class="small revchk"><input type="checkbox" id="revSp" ${m&&m.spoiler?'checked':''}> Contiene spoiler</label>
-     <div class="row" style="margin:8px 0 0"><button class="btn" id="revSave">${m?'Salva':'Pubblica'}</button>${m?'<button class="btn ghost" id="revCancel">Annulla</button>':''}</div>`
+     <div class="row" style="margin:8px 0 0"><button class="btn" id="revSave">${m?'Salva':'Pubblica'}</button>${m?'<button class="btn ghost" id="revCancel">Annulla</button>':''}</div>${myProf.private?'<div class="small" style="margin-top:8px">🔒 Il tuo account è privato: chi non è tuo amico vedrà «Utente riservato».</div>':''}`
    :revItem(m,true)+`<div class="row" style="margin:10px 0 0"><button class="btn gold" id="revShare">📤 Condividi il mio voto</button><button class="btn ghost" id="revEdit">Modifica</button><button class="linkbtn" id="revDel" style="color:var(--pink)">Elimina</button></div>`;
   box.innerHTML=`<div class="card revc"><div class="ct">⭐ Voti e recensioni</div>${form}
    ${REV.list.length?`<div class="ct" style="margin:18px 0 6px;font-size:15px">Cosa ne pensano gli altri</div>`+REV.list.slice(0,20).map(r=>revItem(r,false)).join(''):`<div class="small" style="margin-top:14px">${m?'Sei il primo a votare questo titolo 🎉':'Nessuno ha ancora votato: inizia tu!'}</div>`}</div>`}
 let RLK={},RCM={};
 async function loadRevSocial(ids){ids=ids.filter(Boolean);if(!ids.length)return;
-  try{const[l,c]=await Promise.all([sb('review_likes?review_id=in.('+ids.join(',')+')&select=review_id,user_id'),sb('review_comments?review_id=in.('+ids.join(',')+')&select=id,review_id,user_id,body,created_at&order=created_at.asc&limit=1000')]);
-    ids.forEach(i=>{RLK[i]=new Set();RCM[i]=[]});l.forEach(x=>RLK[x.review_id].add(x.user_id));c.filter(x=>!BLK.has(x.user_id)).forEach(x=>RCM[x.review_id].push(x));
-    const need=[...new Set(c.map(x=>x.user_id))].filter(i=>!REV.P[i]);if(need.length){const ps=await sb('profiles?id=in.('+need.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}}catch(e){}}
+  try{const[l,c]=await Promise.all([sb('review_likes_pub?review_id=in.('+ids.join(',')+')&select=review_id,user_id'),sb('review_comments_pub?review_id=in.('+ids.join(',')+')&select=id,review_id,user_id,body,created_at&order=created_at.asc&limit=1000')]);
+    ids.forEach(i=>{RLK[i]=new Set();RCM[i]=[]});l.forEach((x,i)=>RLK[x.review_id].add(x.user_id||'r'+i));c.filter(x=>!BLK.has(x.user_id)).forEach(x=>RCM[x.review_id].push(x));
+    const need=[...new Set(c.map(x=>x.user_id))].filter(i=>i&&!REV.P[i]);if(need.length){const ps=await sb('profiles?id=in.('+need.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}}catch(e){}}
 const revFoot=r=>{const L=RLK[r.id],C=RCM[r.id];if(!L&&!C)return'';const on=L&&uid()&&L.has(uid());
   return `<div class="revft"><button class="like ${on?'on':''}" data-rlike="${esc(r.id)}" aria-label="Mi piace">${on?'❤️':'🤍'} <span>${L?L.size:0}</span></button><button class="like" data-rcm="${esc(r.id)}" aria-label="Commenti">💬 <span>${C?C.length:0}</span></button></div><div class="rcbox" id="rc${r.id}" hidden></div>`};
 function drawRc(id){const b=$('#rc'+id);if(!b)return;const C=RCM[id]||[];const rv=(REV.mine&&REV.mine.id==id)?REV.mine:REV.list.find(x=>x.id==id)||(REVL||[]).find(x=>x.id==id)||{};
-  b.innerHTML=(C.length?C.map(c=>{const p=REV.P[c.user_id]||(c.user_id===uid()?{...myProf,avatar:me.avatar,frame:me.frame}:{});const can=uid()&&(c.user_id===uid()||rv.user_id===uid()||isAdm);
-    return `<div class="rcm"><button class="like" data-user="${esc(c.user_id)}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${uname({...p,_uid:c.user_id})}</b> <span class="small">${ago(c.created_at)}</span><div class="revb" style="margin-top:2px">${esc(c.body)}</div></div>${can?`<button class="linkbtn" data-rcdel="${esc(c.id)}|${id}" aria-label="Elimina" style="color:var(--mute)">✕</button>`:''}</div>`}).join(''):'<div class="small" style="padding:6px 0">Nessun commento: scrivi il primo!</div>')
+  b.innerHTML=(C.length?C.map(c=>{const p=!c.user_id?RISERV:REV.P[c.user_id]||(c.user_id===uid()?{...myProf,avatar:me.avatar,frame:me.frame}:{});const can=uid()&&(c.user_id===uid()||rv.user_id===uid()||isAdm);
+    return `<div class="rcm">${revWho(c.user_id,pAvatar(p,'sm'))}<div style="flex:1;min-width:0"><b>${uname({...p,_uid:c.user_id})}</b> <span class="small">${ago(c.created_at)}</span><div class="revb" style="margin-top:2px">${esc(c.body)}</div></div>${can?`<button class="linkbtn" data-rcdel="${esc(c.id)}|${id}" aria-label="Elimina" style="color:var(--mute)">✕</button>`:''}</div>`}).join(''):'<div class="small" style="padding:6px 0">Nessun commento: scrivi il primo!</div>')
    +(uid()&&myProf?`<form class="rcform" data-rid="${id}"><input class="field" maxlength="500" placeholder="Scrivi un commento…" autocomplete="off"><button class="btn" type="submit" aria-label="Invia">➤</button></form>`:`<button class="linkbtn" data-dauth="up" style="margin-top:6px">Registrati per commentare</button>`)}
 function bumpFoot(id){$$(`[data-rlike="${id}"]`).forEach(b=>{const L=RLK[id]||new Set(),on=uid()&&L.has(uid());b.classList.toggle('on',!!on);b.innerHTML=`${on?'❤️':'🤍'} <span>${L.size}</span>`});$$(`[data-rcm="${id}"] span`).forEach(s=>s.textContent=(RCM[id]||[]).length)}
 let REVL=null,REVL_T=0;
-async function latestRevs(q='',limit=30){const r=await sb(`reviews?select=id,user_id,kind,title_id,title,poster,rating,body,spoiler,updated_at${q}&order=updated_at.desc&limit=${limit}`);
-  const L=r.filter(x=>!BLK.has(x.user_id));const ids=[...new Set(L.map(x=>x.user_id))].filter(i=>!REV.P[i]);
-  if(ids.length){const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}return L}
-const revCard=x=>`<button class="it revcard" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}"><span class="rcp">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}<span class="revn rcn" style="--c:${rcol(x.rating)}">${x.rating}</span></span><b>${esc(x.title)}</b><span class="small">${esc((REV.P[x.user_id]||{}).username||'utente')}${STAFF.has(x.user_id)?' ✔':''}</span></button>`;
+async function latestRevs(q='',limit=30){const r=await sb(`reviews_pub?select=id,user_id,kind,title_id,title,poster,rating,body,spoiler,updated_at${q}&order=updated_at.desc&limit=${limit}`);
+  const L=r.filter(x=>!BLK.has(x.user_id));const ids=[...new Set(L.map(x=>x.user_id))].filter(i=>i&&!REV.P[i]);
+  if(ids.length){const ps=await sb('profiles_pub?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}return L}
+const revCard=x=>`<button class="it revcard" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}"><span class="rcp">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}<span class="revn rcn" style="--c:${rcol(x.rating)}">${x.rating}</span></span><b>${esc(x.title)}</b><span class="small">${esc((x.user_id?REV.P[x.user_id]||{}:RISERV).username||'utente')}${STAFF.has(x.user_id)?' ✔':''}</span></button>`;
 const revRow=x=>`<div class="revi revrow"><button class="it rrp" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}</button><div style="flex:1;min-width:0"><div class="row" style="margin:0;justify-content:space-between;flex-wrap:nowrap;gap:8px"><b class="it" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}" style="cursor:pointer">${esc(x.title)}</b><span class="revn" style="--c:${rcol(x.rating)}">${x.rating}<small>/10</small></span></div>
-  <div class="small">${uname({...(REV.P[x.user_id]||{}),_uid:x.user_id})} · ${ago(x.updated_at)}</div>${x.body?(x.spoiler?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(x.body)}</div>`:`<div class="revb">${esc(x.body.length>280?x.body.slice(0,280)+'…':x.body)}</div>`):''}${revFoot(x)}</div></div>`;
+  <div class="small">${uname({...(x.user_id?REV.P[x.user_id]||{}:RISERV),_uid:x.user_id})} · ${ago(x.updated_at)}</div>${x.body?(x.spoiler?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(x.body)}</div>`:`<div class="revb">${esc(x.body.length>280?x.body.slice(0,280)+'…':x.body)}</div>`):''}${revFoot(x)}</div></div>`;
 async function loadRevStrip(){const el=$('#revLatest');if(!el)return;
   try{if(!REVL||Date.now()-REVL_T>5*6e4){REVL=await latestRevs('',12);REVL_T=Date.now()}const el2=$('#revLatest');if(!el2)return;
     el2.innerHTML=REVL.length?`<div class="sech"><h2>⭐ Ultime recensioni</h2><button class="linkbtn" data-dr="revs">Vedi tutte ›</button></div><div class="revstrip">${REVL.map(revCard).join('')}</div>`:''}catch(e){el.innerHTML=''}}
@@ -3121,14 +3122,14 @@ async function openChats(){if(!uid()||!myProf){openAuth('up');return}sheetKind='
   try{const[r,f]=await Promise.all([sb('rpc/my_chats',{method:'POST',body:{}}),myFriends().catch(()=>({acc:[]}))]);
     const ids=[...new Set([...r.map(c=>c.other),...(f.acc||[])])].filter(i=>!BLK.has(i));const el=$('#chatList');if(!el)return;
     if(!ids.length){el.innerHTML='<div class="msg">I messaggi si scambiano tra amici.<br>Aggiungi qualche amico e scrivigli da qui 💬</div><button class="btn" id="openFriends" style="width:100%;margin-top:10px">👥 Cerca amici</button>';return}
-    const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');const P={};ps.forEach(p=>P[p.id]=p);
+    const ps=await sb('profiles_pub?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');const P={};ps.forEach(p=>P[p.id]=p);
     const fr=(f.acc||[]).filter(i=>P[i]&&!BLK.has(i));
     const strip=fr.length?`<div class="chstrip">${fr.map(i=>`<button class="chst" data-chat="${i}" data-n="${esc((P[i].username||'').toLowerCase())}">${pAvatar(P[i],'md')}<span>${esc(P[i].username||'utente')}</span></button>`).join('')}</div>`:'';
     const rows=r.filter(c=>P[c.other]&&!BLK.has(c.other)).map(c=>{const p=P[c.other],u=+c.unread;return `<button class="chrow ${u?'unr':''}" data-chat="${esc(c.other)}" data-n="${esc((p.username||'').toLowerCase())}">${pAvatar(p,'md')}<span class="chm"><b>${esc(p.username||'utente')}</b><span class="small chl">${u>1?u+' nuovi messaggi':(c.last_mine?'Tu: ':'')+esc(c.last_body)} · ${ago(c.last_at)}</span></span>${u?'<i class="chdot"></i>':''}</button>`}).join('');
     el.innerHTML=strip+`<div class="ct" style="margin:6px 0 4px;font-size:15px">Chat</div>`+(rows||'<div class="small" style="padding:10px 0">Nessuna chat ancora: tocca un amico qui sopra per scrivergli.</div>')}
   catch(e){const el=$('#chatList');if(el)el.innerHTML='<div class="small">I messaggi si attivano dopo aver lanciato il file SQL 20 su Supabase.</div>'}}
 async function openChat(id){if(!uid()||!myProf){openAuth('up');return}
-  let p={};try{p=(await sb('profiles?id=eq.'+id+'&select=id,username,avatar,frame,photo,style'))[0]||{}}catch(e){}
+  let p={};try{p=(await sb('profiles_pub?id=eq.'+id+'&select=id,username,avatar,frame,photo,style'))[0]||{}}catch(e){}
   sheetKind='chat';chatWith=id;chatLast='';
   sheet('',`<div class="chhead"><button class="like" data-chats="1">← Messaggi</button><button class="chwho" data-user="${id}">${pAvatar(p,'sm')}<b>${esc(p.username||'utente')}</b></button></div>
    <div id="chatBox" class="chbox"><div class="small">Carico…</div></div>
@@ -3214,8 +3215,8 @@ async function openFriends(){const s=$('#lSheet');s.classList.add('open');s.scro
   s.innerHTML='<button class="back" id="lClose">← Indietro</button><div class="body"><h2 style="margin-top:16px">Amici</h2><div class="msg">Carico…</div></div>';
   if(!uid()||!myProf){s.querySelector('.body').innerHTML='<h2 style="margin-top:16px">Amici</h2><div class="msg">Per aggiungere amici <button class="linkbtn" data-dauth="up">registrati gratis</button>.</div>';return}
   try{const f=await myFriends(true);const ids=[...new Set([...f.acc,...f.inc,...f.out])];
-    const ps=ids.length?await sb('profiles?select=id,username,avatar,frame,photo,style,level&id=in.('+ids.join(',')+')'):[];const P=id=>ps.find(p=>p.id===id);
-    const row=(p,btns)=>p?`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level} · ${titleOf(p.level)}</div></button>${btns}</div>`:'';
+    const ps=ids.length?await sb('profiles_pub?select=id,username,avatar,frame,photo,style,level&id=in.('+ids.join(',')+')'):[];const P=id=>ps.find(p=>p.id===id);
+    const row=(p,btns)=>p?`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">${p.level?'Livello '+p.level:'🔒 Account privato'} · ${titleOf(p.level)}</div></button>${btns}</div>`:'';
     s.querySelector('.body').innerHTML=`<h2 style="margin-top:16px">Amici</h2>
      <form id="fSearch" class="row" style="flex-wrap:nowrap"><input class="field" id="fQ" placeholder="Cerca per nome utente" autocomplete="off"><button class="btn" type="submit">Cerca</button></form><div id="fRes" class="lists"></div>
      ${f.inc.length?`<h2 style="margin-top:22px">Richieste ricevute</h2><div class="lists">${f.inc.map(id=>row(P(id),`<button class="btn" data-facc="${id}">Accetta</button><button class="btn ghost" data-fdel="${id}">Rifiuta</button>`)).join('')}</div>`:''}
@@ -3226,9 +3227,9 @@ async function openFriends(){const s=$('#lSheet');s.classList.add('open');s.scro
     loadSugg(row);if(f.acc.length){loadWeekRank();loadActivity()}}
   catch(e){s.querySelector('.body').innerHTML='<div class="msg">Amici non disponibili in questo momento.</div>'}}
 async function loadSugg(row){const el=$('#fSugg');if(!el)return;try{const sg=await sb('rpc/suggest_friends',{method:'POST',body:{}});if(!sg||!sg.length)return;
-  const ps=await sb('profiles?select=id,username,avatar,frame,photo,style,level&id=in.('+sg.map(x=>x.id).join(',')+')');
+  const ps=await sb('profiles_pub?select=id,username,avatar,frame,photo,style,level&id=in.('+sg.map(x=>x.id).join(',')+')');
   const list=sg.map(x=>({p:ps.find(q=>q.id===x.id),m:x.mutual})).filter(x=>x.p);if(!list.length)return;
-  el.innerHTML=`<h2 style="margin-top:22px">Persone che potresti conoscere</h2><div class="lists">${list.map(({p,m})=>row(p,`<button class="btn" data-fadd="${esc(p.id)}">Aggiungi</button>`).replace(`Livello ${p.level} · ${titleOf(p.level)}`,`👥 ${m} ${m===1?'amico':'amici'} in comune`)).join('')}</div>`}catch(e){}}
+  el.innerHTML=`<h2 style="margin-top:22px">Persone che potresti conoscere</h2><div class="lists">${list.map(({p,m})=>row(p,`<button class="btn" data-fadd="${esc(p.id)}">Aggiungi</button>`).replace(`${p.level?'Livello '+p.level:'🔒 Account privato'} · ${titleOf(p.level)}`,`👥 ${m} ${m===1?'amico':'amici'} in comune`)).join('')}</div>`}catch(e){}}
 function friendBtn(id){if(!uid()||!myProf||id===uid())return '';const f=friendsCache||{acc:[],inc:[],out:[]};
   if(f.acc.includes(id))return `<button class="btn ghost" data-fdel="${id}" data-confirmtxt="Rimuovi amico">Amici ✓</button>`;
   if(f.inc.includes(id))return `<button class="btn" data-facc="${id}">Accetta richiesta</button>`;
@@ -3330,7 +3331,7 @@ let notifs=[],nUnread=0,isAdm=false,BLK=new Set();
 const NTXT={announce:'',newep:'',message:'ti ha scritto',rlike:'ha messo ❤️ alla tua recensione',rcomment:'ha commentato la tua recensione',report:'ha inviato una segnalazione 🚩 (aprila in Impostazioni)',sfida:'ha accettato la tua sfida al quiz ⚔️',gift:'ti ha fatto un regalo 🎁',friend_request:'ti ha inviato una richiesta di amicizia',friend_accept:'ha accettato la tua richiesta di amicizia',post_like:'ha messo mi piace al tuo post',post_comment:'ha commentato il tuo post',comment_like:'ha messo mi piace al tuo commento',repost:'ha condiviso il tuo post'};
 function touchSeen(){if(!uid())return;try{if(localStorage.divano_seen===today())return}catch(e){}sb('rpc/touch_seen',{method:'POST',body:{}}).then(()=>{try{localStorage.divano_seen=today()}catch(e){}}).catch(()=>{})}
 async function checkNotif(){if(!uid()||!myProf){nUnread=0;drawHud();return}checkMsgs();touchSeen();
-  try{const NS='id,type,post_id,read,created_at,actor,profiles!notifications_actor_fkey(username,avatar,frame,photo)';
+  try{const NS='id,type,post_id,read,created_at,actor,profiles:profiles_pub!notifications_actor_fkey(username,avatar,frame,photo)';
     try{notifs=await sb('notifications?select='+NS+',msg&order=created_at.desc&limit=40')}catch(e){notifs=await sb('notifications?select='+NS+'&order=created_at.desc&limit=40')}
     notifs=notifs.filter(n=>!BLK.has(n.actor));nUnread=notifs.filter(n=>!n.read).length;drawHud()}catch(e){}}
 async function openNotif(){sheetKind='notif';
@@ -3341,7 +3342,7 @@ async function openNotif(){sheetKind='notif';
 function notifGo(id){const n=notifs.find(x=>x.id===+id);if(!n||n.type==='announce')return;$('#lSheet').classList.remove('open');
   if(n.type==='newep'){openDetail('tv',n.post_id);return}
   if(n.type==='message'){openChat(n.actor);return}
-  if(n.type==='rlike'||n.type==='rcomment'){sb('reviews?id=eq.'+n.post_id+'&select=kind,title_id').then(r=>{if(r[0]){openDetail(r[0].kind,r[0].title_id);setTimeout(()=>{const b=$('#revBox');if(b)b.scrollIntoView({behavior:'smooth'})},1800)}else toast('Recensione non più disponibile')}).catch(()=>{});return}
+  if(n.type==='rlike'||n.type==='rcomment'){sb('reviews_pub?id=eq.'+n.post_id+'&select=kind,title_id').then(r=>{if(r[0]){openDetail(r[0].kind,r[0].title_id);setTimeout(()=>{const b=$('#revBox');if(b)b.scrollIntoView({behavior:'smooth'})},1800)}else toast('Recensione non più disponibile')}).catch(()=>{});return}
   if(n.type==='report')openSettings();else if(n.type==='sfida')openChallengeResult(n.post_id);else if(n.type.startsWith('friend'))openFriends();else if(n.post_id)openPostLink(n.post_id);else if(n.actor)openUser(n.actor)}
 
 // admin e blocchi
@@ -3713,8 +3714,8 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
     try{await sb('post_comments',{method:'POST',body:{post_id:pid,user_id:uid(),body},prefer:'return=minimal'});feedCC[pid]=(feedCC[pid]||0)+1;
       const post=ev.target.closest('.post'),box=post.querySelector('.pcomms');post.querySelector('[data-pcomm]').textContent='Commenti '+feedCC[pid];box.hidden=true;openPostComments(pid,box)}catch(e){toast('Non riesco a commentare, riprova')}return}
   if(ev.target.id==='fSearch'){const q=$('#fQ').value.trim(),el=$('#fRes');if(q.length<2){el.innerHTML='<div class="small">Scrivi almeno 2 lettere.</div>';return}
-    el.innerHTML='<div class="small">Cerco…</div>';try{await myFriends();const r=await sb('profiles?select=id,username,avatar,frame,photo,style,level&username=ilike.*'+encodeURIComponent(q.replace(/[*,()]/g,''))+'*&limit=20');
-      el.innerHTML=r.filter(p=>p.id!==uid()).map(p=>`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level}</div></button>${friendBtn(p.id)}</div>`).join('')||'<div class="small">Nessun utente trovato.</div>'}catch(e){el.innerHTML='<div class="small">Ricerca non disponibile.</div>'}return}
+    el.innerHTML='<div class="small">Cerco…</div>';try{await myFriends();const r=await sb('profiles_pub?select=id,username,avatar,frame,photo,style,level&username=ilike.*'+encodeURIComponent(q.replace(/[*,()]/g,''))+'*&limit=20');
+      el.innerHTML=r.filter(p=>p.id!==uid()).map(p=>`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">${p.level?'Livello '+p.level:'🔒 Account privato'}</div></button>${friendBtn(p.id)}</div>`).join('')||'<div class="small">Nessun utente trovato.</div>'}catch(e){el.innerHTML='<div class="small">Ricerca non disponibile.</div>'}return}
   if(ev.target.id==='authForm'){const st=$('#authSt'),mail=$('#auMail').value.trim(),pass=$('#auPass').value;st.textContent='Un attimo…';st.style.color='';
     try{if(authMode==='up'){const un=$('#auUser').value.trim();if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');if(!$('#auAge').checked)throw new Error('Per iscriverti spunta la casella: serve avere almeno 14 anni.');me.age14=today();persistLocal();await signUp(mail,pass,un)}else await signIn(mail,pass);
       await loadSafety();checkNotif();$('#lSheet').classList.remove('open');go('profile');toast(myProf?'Benvenuto, '+myProf.username+'!':'Accesso fatto');afterAuthTutorial()}catch(e){st.textContent=authErr(e.message);st.style.color='var(--pink)';if(uid()){$('#lSheet').classList.remove('open');go('profile')}}return}
@@ -3774,7 +3775,7 @@ applyTheme();drawHud();
 go(startView());
 try{const sp=new URLSearchParams(location.search);const sf=sp.get('sfida');if(sf&&/^\d+$/.test(sf)){save('divano_sfida',sf);save('divano_sfidaT',QTH[sp.get('t')]?sp.get('t'):'sf');history.replaceState(null,'',location.pathname)}const rf=sp.get('ref');if(rf&&/^[0-9a-f-]{36}$/i.test(rf))localStorage.divano_ref=rf;if(sp.has('v')||sp.has('check')||rf)history.replaceState(null,'',location.pathname)}catch(e){}
 var VIAPROF=null;try{const un=new URLSearchParams(location.search).get('u');if(un&&/^[A-Za-z0-9_.]{3,20}$/.test(un)){VIAPROF=un;window.VIAPROF_SKIP=1;history.replaceState(null,'',location.pathname);
-  setTimeout(async()=>{try{const r=await sb('profiles?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
+  setTimeout(async()=>{try{const r=await sb('profiles_pub?username=eq.'+encodeURIComponent(un)+'&select=id&limit=1');if(r[0])openUser(r[0].id);else toast('Profilo non trovato')}catch(e){toast('Profilo non trovato')}},900)}}catch(e){}
 track('open');if(INAPP)track('inapp');
 touchSeen();
 sb('rpc/staff_ids',{method:'POST',body:{}}).then(r=>{if(Array.isArray(r)){STAFF=new Set(r.map(x=>typeof x==='string'?x:(x&&x.staff_ids)||'').filter(Boolean));try{localStorage.divano_staff=JSON.stringify([...STAFF])}catch(e){}}}).catch(()=>{});
