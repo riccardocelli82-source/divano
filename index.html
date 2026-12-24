@@ -743,7 +743,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.32.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.33.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -2234,9 +2234,9 @@ function mergeState(c){
   base.sdle={...(cm.sdle||{})};for(const[d,o]of Object.entries(me.sdle||{}))if(!base.sdle[d]||(o.g||[]).length>=(base.sdle[d].g||[]).length)base.sdle[d]=o;
   {const a=cm.hl||{},b=me.hl||{},c={...(a.c||{})};for(const[d,v]of Object.entries(b.c||{}))c[d]=Math.max(v,c[d]||0);base.hl={best:Math.max(a.best||0,b.best||0),c}}
   me=Object.assign(freshMe(),base)}
-async function checkInvites(){if(!uid())return;try{const r=await sb('profiles?invited_by=eq.'+uid()+'&select=id,username&order=created_at.asc&limit=100');me.bonus=me.bonus||{};let n=[];
+async function checkInvites(){if(!uid())return;try{const rf=await sb('referrals?select=user_id,invited_by,profiles!referrals_user_id_fkey(username)&order=created_at.asc&limit=200')||[];const r=rf.filter(x=>x.invited_by===uid()).map(x=>({id:x.user_id,username:(x.profiles||{}).username||'Un amico'})).slice(0,100);me.bonus=me.bonus||{};let n=[];
   me.invN=(r||[]).length;const won=INV_STEPS().filter(s=>me.invN>=s.inv&&!me.owned.includes(s.id));
-  if(myProf&&myProf.invited_by&&!me.owned.includes('iv0'))won.unshift(item('iv0'));
+  if(rf.some(x=>x.user_id===uid())&&!me.owned.includes('iv0'))won.unshift(item('iv0'));
   if(won.length){for(const s of won)me.owned.push(s.id);persistLocal();scheduleSync();const s=won[won.length-1];
     setTimeout(()=>advReveal(s.k==='avatar'||s.k==='emblem'?s.v:'🎁','Nuovo oggetto esclusivo!','Hai sbloccato: <b>'+esc(s.n)+'</b>'+(won.length>1?' (e altri '+(won.length-1)+')':''),'Lo trovi nel Negozio, nella sezione Amici: premi “Usa” per metterlo.','Fantastico! ✨'),1200)}
   for(const p of r||[])if(!me.bonus['inv_'+p.id]){me.bonus['inv_'+p.id]=100;n.push(p.username)}
