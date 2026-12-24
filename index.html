@@ -2,6 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-NA6LJXkCRKy1G0WpqpieGBc+nbgb9/WDlmvFMDSWr/I='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -743,12 +744,12 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.33.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.34.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
 const IMG='https://image.tmdb.org/t/p/w342', FACE='https://image.tmdb.org/t/p/w92';
-const pimg=p=>p&&/^(https?|data):/.test(p)?p:IMG+(p||'');const XP_CH=2,XP_NCH=1;const XP_EP=10, XP_FILM=30, C_EP=2, C_FILM=5, C_LV=50, C_QUIZ=10;
+const pimg=p=>(p&&/^(https?|data):/.test(p)?p:IMG+(p||'')).replace(/["'<>`]/g,c=>'%'+c.charCodeAt(0).toString(16));const XP_CH=2,XP_NCH=1;const XP_EP=10, XP_FILM=30, C_EP=2, C_FILM=5, C_LV=50, C_QUIZ=10;
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1143,10 +1144,10 @@ const SRC={
 };
 const label={serie:'Serie',anime:'Anime',film:'Film',manga:'Manga',novel:'Novel'};
 const skelGrid=(n=6)=>`<div class="sk" style="height:22px;width:55%;border-radius:8px;margin:8px 0 18px"></div><div class="grid">${Array.from({length:n},()=>'<div><div class="sk" style="aspect-ratio:2/3;border-radius:14px"></div><div class="sk" style="height:14px;width:80%;border-radius:6px;margin-top:10px"></div></div>').join('')}</div>`;
-function tile(x,sub){if(x.person)return `<button class="it" data-person="${x.id}"><div class="p">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><span class="tag" style="color:var(--ink)">Persona</span><div class="t">${esc(x.title)}</div><div class="s">${esc(x.dept==='Acting'?'Attore/attrice':x.dept||'')}</div></button>`;
-  return `<button class="it" data-k="${x.kind}" data-id="${x.id}">
+function tile(x,sub){if(x.person)return `<button class="it" data-person="${esc(x.id)}"><div class="p">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><span class="tag" style="color:var(--ink)">Persona</span><div class="t">${esc(x.title)}</div><div class="s">${esc(x.dept==='Acting'?'Attore/attrice':x.dept||'')}</div></button>`;
+  return `<button class="it" data-k="${esc(x.kind)}" data-id="${esc(x.id)}">
   <div class="p">${x.poster||x.cat==='novel'?`<img loading="lazy" src="${esc(pimg(x.poster||genCover(x.title)))}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div>
-  ${label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]?`<span class="tag ${x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')}">${x.nov?'Novel':label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]}</span>`:''}${libBadge(x)}
+  ${label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]?`<span class="tag ${esc(x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie'))}">${x.nov?'Novel':label[x.cat||(x.kind==='movie'?'film':x.kind==='manga'?'manga':'serie')]}</span>`:''}${libBadge(x)}
   <div class="t">${esc(x.title)}</div><div class="s">${esc(sub??x.year)}</div></button>`}
 function libState(x){const e=lib[x.kind+':'+x.id];if(!e)return '';if(x.kind==='manga')return e.ch?(e.chTot&&e.ch>=e.chTot?'seen':'going'):e.want?'want':'';if(x.kind==='movie')return e.seen?'seen':e.want?'want':'';
   const n=Object.keys(e.eps||{}).length;if(n)return nextEpId(e)?'going':'seen';return e.want?'want':''}
@@ -1186,7 +1187,7 @@ async function loadTop10(){const box=$('#top10');if(!box)return;const k=t10k();
   const head=`<div class="t10h"><h2>🏆 Top 10 ${tab==='novel'?'light novel ':''}${t10w(k)}</h2><button class="rchip t10sh" data-t10share="1" aria-label="Condividi la Top 10">📤 Condividi</button>${tab==='novel'?'':`<div class="t10tabs">${Object.entries(T10L).map(([x,l])=>`<button class="rchip ${k===x?'on':''}" data-t10="${x}">${l}</button>`).join('')}</div>`}</div>`;
   box.innerHTML=head+`<div class="t10row">${Array.from({length:5},()=>'<div class="t10c"><span class="t10n"></span><div class="it"><div class="p sk"></div></div></div>').join('')}</div>`;
   try{const L=await top10Data(k);if(!box.isConnected||t10k()!==k)return;if(!L.length)throw 0;
-    box.innerHTML=head+`<div class="t10row">${L.map((x,i)=>`<div class="t10c"><span class="t10n">${i+1}</span><button class="it" data-k="${x.kind}" data-id="${x.id}" aria-label="${esc(x.title)}"><div class="p"><img loading="lazy" src="${pimg(x.poster)}" alt="">${libBadge(x)}</div></button></div>`).join('')}</div>`}
+    box.innerHTML=head+`<div class="t10row">${L.map((x,i)=>`<div class="t10c"><span class="t10n">${i+1}</span><button class="it" data-k="${esc(x.kind)}" data-id="${esc(x.id)}" aria-label="${esc(x.title)}"><div class="p"><img loading="lazy" src="${pimg(x.poster)}" alt="">${libBadge(x)}</div></button></div>`).join('')}</div>`}
   catch(e){if(box.isConnected&&t10k()===k)box.innerHTML=tab==='novel'?'':head+'<div class="small" style="padding:6px 0 14px">Non riesco a caricare questa Top 10. Riprova tra un minuto.</div>'}}
 
 // ---------- 6.20: calendario anime (AniList) ----------
@@ -1201,7 +1202,7 @@ async function acalData(k){if(ACC[k])return ACC[k];
     return ACC[k]=out.filter(x=>x.media&&!x.media.isAdult&&x.media.countryOfOrigin==='JP'&&(x.media.popularity||0)>=3000&&x.media.format!=='MOVIE').map(x=>({id:x.media.id,title:alTitle(x.media),poster:(x.media.coverImage||{}).large||'',ep:x.episode,at:x.airingAt*1000}))}
   const ns=nextSeason();const d=await al(`query($s:MediaSeason,$y:Int){Page(perPage:40){media(season:$s,seasonYear:$y,type:ANIME,sort:POPULARITY_DESC,isAdult:false,countryOfOrigin:"JP",format_in:[TV,TV_SHORT,ONA]){id title{romaji english} coverImage{large} startDate{year month day}}}}`,{s:ns.s,y:ns.y});
   return ACC[k]=d.Page.media.map(m=>({id:m.id,title:alTitle(m),poster:(m.coverImage||{}).large||'',sd:m.startDate||{}}))}
-const acTile=(x,sub)=>`<button class="it ac" data-alid="${x.id}" data-alt="${esc(x.title)}" aria-label="${esc(x.title)}"><div class="p">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><div class="t">${esc(x.title)}</div><div class="s">${sub}</div></button>`;
+const acTile=(x,sub)=>`<button class="it ac" data-alid="${esc(x.id)}" data-alt="${esc(x.title)}" aria-label="${esc(x.title)}"><div class="p">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><div class="t">${esc(x.title)}</div><div class="s">${sub}</div></button>`;
 async function loadACal(){const box=$('#acal');if(!box)return;const ns=nextSeason();
   const head=`<div class="t10h"><h2>📅 Calendario anime</h2><div class="t10tabs">${[['week','📅 Questa settimana'],['next','🌸 '+AL_SIT[ns.s]+' '+ns.y]].map(([k,l])=>`<button class="rchip ${ACK===k?'on':''}" data-ack="${k}">${l}</button>`).join('')}</div></div>`;
   box.innerHTML=head+'<div class="grid">'+Array.from({length:4},()=>'<div class="it"><div class="p sk"></div></div>').join('')+'</div>';
@@ -1375,8 +1376,8 @@ function drawMine(){
   const sec=(h,list,empty,f,key)=>{LIBSEC[key]={h,list,f};return `<div class="sech"><h2>${h} <span class="small">· ${list.length}</span></h2>${list.length>4?`<button class="linkbtn" data-libsec="${key}">${key==='films'?'Vedi tutti':'Vedi tutte'} ›</button>`:''}</div>`+(list.length?`<div class="grid">${list.slice(0,4).map(f).join('')}</div>`:`<div class="msg">${empty}</div>`)};
   const follow=all.filter(e=>e.kind==='tv'&&Object.keys(e.eps||{}).length&&!nextEpId(e)).sort((a,b)=>lastAct(b)-lastAct(a)).slice(0,40);
   const now=going.map(e=>({e,n:nextEpId(e)})).filter(x=>x.n);
-  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Tocca le locandine o importa da altre app</span></span><span>›</span></button><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${e.id}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
-     <button class="tx" data-k="tv" data-id="${e.id}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}<span class="nwb" data-nw="${e.id}"></span></div></button>
+  $('#main').innerHTML=`${guestHeroHtml()}${pushAskHtml()}${libSearchHtml()}<div id="libMain"><button class="pkopen" id="openPick">➕ <span><b>Aggiungi quello che hai già visto</b><span class="small">Tocca le locandine o importa da altre app</span></span><span>›</span></button><h2>▶️ Stai guardando <span class="small">· ${now.length}</span></h2>${now.length?`<div class="now">${now.map(({e,n})=>{const[s,ep]=n.split('x');return `<div class="nowr"><button class="th" data-k="tv" data-id="${esc(e.id)}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:''}</button>
+     <button class="tx" data-k="tv" data-id="${esc(e.id)}"><div style="font-weight:600">${esc(e.title)}</div><div class="small">S${s} E${ep}<span class="nwb" data-nw="${esc(e.id)}"></span></div></button>
      <button class="btn" data-quick="${e.id}:${n}">Visto</button></div>`}).join('')}</div>`:'<div class="msg">Apri una serie da Scopri e spunta gli episodi che hai visto: qui trovi sempre il prossimo da guardare e lo segni con un tocco.</div>'}
   <h2 style="margin-top:26px">📅 In arrivo</h2><div class="small" style="margin:-6px 0 10px">Nuovi episodi, nuove stagioni e film in uscita di quello che segui</div><div id="cal" class="cal"><div class="small">Cerco cosa sta per uscire…</div></div>`+sec('Serie finite',done,'Quando completi tutti gli episodi usciti di una serie, la trovi qui.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},(n=>'✓ '+n+(n===1?' episodio':' episodi'))(Object.keys(e.eps).length)),'done')
    +sec('Da vedere',want,'Nessun titolo salvato. Nella scheda di una serie o di un film premi “Da vedere”.',e=>tile({id:e.id,kind:e.kind,title:e.title,poster:e.poster,cat:e.cat},'Da vedere'),'want')
@@ -1789,14 +1790,14 @@ function drawShop(){
   const card=s=>{const own=s.k!=='box'&&s.p===0&&!s.lv&&!s.tm&&!s.x||me.owned.includes(s.id)||(s.lv&&t.lv>=s.lv)||(s.tm&&t.minutes>=s.tm),on=isOn(s);
     const pic=s.k==='box'?`<div class="emprev boxprev">${s.v}</div>`:s.k==='avatar'?avatarHtml(s.id,'fr0'):s.k==='frame'?avatarHtml(me.avatar,s.id):s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div>`:s.k==='emblem'?`<div class="emprev">${s.v||'—'}</div>`:`<div class="sw" style="background:radial-gradient(circle at 35% 35%,${s.v.p},${s.v.b||'#0b0912'} 75%);box-shadow:0 0 16px ${s.v.p};border:3px solid ${s.v.c||'#22e4ff'}"></div>`;
     let b;if(on)b=`<button class="btn done" disabled>In uso</button>`;
-    else if(own)b=`<button class="btn ghost" data-use="${s.id}">Usa</button>`;
+    else if(own)b=`<button class="btn ghost" data-use="${esc(s.id)}">Usa</button>`;
     else if(s.inv||s.invw)b=`<div class="lock">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'} · ${Math.min(me.invN||0,s.inv)}/${s.inv}`}</div>${uid()&&s.inv?'<button class="btn ghost" data-invite="1">Invita</button>':''}`;
     else if(s.x)b=`<div class="lock">🎄 Si vince nel Calendario dell’Avvento</div>`;
     else if(s.lv)b=`<div class="lock">Si sblocca al livello ${s.lv}</div>`;
     else if(s.tm)b=`<div class="lock">Solo per le Leggende del tempo (5 anni di visione)</div>`;
-    else b=`<button class="btn gold" data-buy="${s.id}" ${t.coins<s.p?'disabled':''}>${s.p} monete</button>`;
-    if(!own&&['avatar','frame','namec','cover','emblem'].includes(s.k))b+=`<button class="btn ghost trybtn" data-try="${s.id}">👀 Prova</button>`;
-    if(s.k==='box')b=`<button class="btn gold" data-buy="${s.id}" ${t.coins<s.p?'disabled':''}>Apri · ${s.p} monete</button><div class="small" style="margin-top:4px">${s.id==='box2'?'Un oggetto raro o di lusso a caso':'Un oggetto a caso del negozio'}</div>`;
+    else b=`<button class="btn gold" data-buy="${esc(s.id)}" ${t.coins<s.p?'disabled':''}>${s.p} monete</button>`;
+    if(!own&&['avatar','frame','namec','cover','emblem'].includes(s.k))b+=`<button class="btn ghost trybtn" data-try="${esc(s.id)}">👀 Prova</button>`;
+    if(s.k==='box')b=`<button class="btn gold" data-buy="${esc(s.id)}" ${t.coins<s.p?'disabled':''}>Apri · ${s.p} monete</button><div class="small" style="margin-top:4px">${s.id==='box2'?'Un oggetto raro o di lusso a caso':'Un oggetto a caso del negozio'}</div>`;
     return `<div class="item">${pic}<b>${esc(s.n)}</b><div class="kind">${KIND[s.k]}</div>${b}</div>`};
   $('#main').innerHTML=`<div class="card big">${avatarHtml()}<div><div class="ct" style="font:600 18px Unbounded,sans-serif">${t.coins} monete</div>
    <div class="small">Guadagni monete con episodi (${C_EP}), film (${C_FILM}), livelli (${C_LV}), quiz (${C_QUIZ} per risposta giusta), medaglie (${C_MEDAL}) e ogni giorno in cui usi Divano (${C_DAY}).</div></div></div>`
@@ -1817,7 +1818,7 @@ function tryItem(id){const s=item(id);if(!s)return;$('#tryM')?.remove();
   el.innerHTML=`<div><div class="ct" style="text-align:center;margin-bottom:10px">👀 Anteprima: ${esc(s.n)}</div>
    <div class="trycard"><div class="trycv ${cvCls}"></div><div class="tryav">${avatarHtml(av,fr)}</div>
     <div class="trynm ${nc}">${esc(me.name||(myProf&&myProf.username)||'Tu')} ${em?`<span>${em}</span>`:''}</div><div class="small" style="text-align:center">Così ti vedrebbero gli altri</div></div>
-   <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.x?'<div class="small" style="flex:1">🎄 Si vince nel Calendario dell’Avvento</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=s.p?`<button class="btn gold" data-buy="${s.id}" style="flex:1">Compra · ${s.p} monete</button>`:`<div class="small" style="flex:1">Ti servono ${s.p} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
+   <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.x?'<div class="small" style="flex:1">🎄 Si vince nel Calendario dell’Avvento</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=s.p?`<button class="btn gold" data-buy="${esc(s.id)}" style="flex:1">Compra · ${s.p} monete</button>`:`<div class="small" style="flex:1">Ti servono ${s.p} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
   document.body.appendChild(el)}
 function buy(id){const s=item(id),t=totals();if(s.k==='box')return openBox(s);if(t.coins<s.p)return;me.spent+=s.p;me.owned.push(id);setItem(s);applyTheme();afterChange();toast('Comprato: '+s.n);drawShop()}
 function use(id){const s=item(id);setItem(s);applyTheme();persist();drawShop()}
@@ -1855,20 +1856,20 @@ function openAvatarSheet(){sheetKind='avatar';const av=ownedOf('avatar'),fr=owne
    <div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">${me.photo?'Cambia foto':'Scegli una foto'}<input type="file" id="photoIn" accept="image/*" hidden></label>
    ${me.photo?`<button class="btn ghost" data-usephoto="1" ${me.avatar==='photo'?'disabled':''}>${me.avatar==='photo'?'In uso':'Usa la foto'}</button><button class="btn ghost" id="rmPhoto">Rimuovi foto</button>`:''}</div>
    <div class="ct" style="margin-top:18px">I tuoi avatar</div>
-   <div class="shop">${av.map(s=>`<button class="item ${me.avatar===s.id?'sel':''}" data-pickav="${s.id}">${avatarHtml(s.id,'fr0')}<b>${esc(s.n)}</b></button>`).join('')}</div>
+   <div class="shop">${av.map(s=>`<button class="item ${me.avatar===s.id?'sel':''}" data-pickav="${esc(s.id)}">${avatarHtml(s.id,'fr0')}<b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="ct" style="margin-top:18px">Le tue cornici</div>
-   <div class="shop">${fr.map(s=>`<button class="item ${me.frame===s.id?'sel':''}" data-pickfr="${s.id}">${avatarHtml(me.avatar,s.id)}<b>${esc(s.n)}</b></button>`).join('')}</div>
+   <div class="shop">${fr.map(s=>`<button class="item ${me.frame===s.id?'sel':''}" data-pickfr="${esc(s.id)}">${avatarHtml(me.avatar,s.id)}<b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="ct" style="margin-top:18px">Colore del nome</div>
-   <div class="shop">${SHOP.filter(s=>s.k==='namec'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${s.id}"><div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
+   <div class="shop">${SHOP.filter(s=>s.k==='namec'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${esc(s.id)}"><div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="ct" style="margin-top:18px">Emblema</div>
-   <div class="shop">${SHOP.filter(s=>s.k==='emblem'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${s.id}"><div class="emprev">${s.v||'—'}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
+   <div class="shop">${SHOP.filter(s=>s.k==='emblem'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${esc(s.id)}"><div class="emprev">${s.v||'—'}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="row" style="margin-top:18px"><button class="btn gold" data-go="shop">Altri avatar, cornici, nomi ed emblemi nel Negozio</button></div>`)}
 function openCoverSheet(){sheetKind='cover';const bds=Object.entries(lib).filter(([k,e])=>e.bd);
   sheet('Copertina',`${me.cover?`<div class="cover" style="border-radius:14px">${coverHtml(me.cover)}</div>`:''}
    <div class="row"><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Usa una tua foto<input type="file" id="coverIn" accept="image/*" hidden></label>${me.cover?'<button class="btn ghost" data-cover="">Togli copertina</button>':''}</div>
    ${(()=>{const cv=SHOP.filter(s=>s.k==='cover'&&me.owned.includes(s.id));return `<div class="ct" style="margin-top:16px">Le tue copertine animate</div>${cv.length?`<div class="pick wide">${cv.map(s=>`<button data-cover="css:${s.v}" class="${me.cover==='css:'+s.v?'on':''}"><div class="cvx cv-${s.v}"></div><span>${esc(s.n)}</span></button>`).join('')}</div>`:''}<div class="row"><button class="btn gold" data-go="shop">Copertine animate nel Negozio</button></div>`})()}
    <div class="ct" style="margin-top:16px">Oppure scegli un'immagine dalle tue serie e dai tuoi film</div>
-   ${bds.length?`<div class="pick wide">${bds.map(([k,e])=>`<button data-cover="${e.bd}" class="${me.cover===e.bd?'on':''}"><img loading="lazy" src="https://image.tmdb.org/t/p/w300${e.bd}" alt=""><span>${esc(e.title)}</span></button>`).join('')}</div>`:'<div class="small">Apri la scheda di qualche serie o film che hai visto: le loro immagini compariranno qui.</div>'}`)}
+   ${bds.length?`<div class="pick wide">${bds.map(([k,e])=>`<button data-cover="${esc(e.bd)}" class="${me.cover===e.bd?'on':''}"><img loading="lazy" src="https://image.tmdb.org/t/p/w300${e.bd}" alt=""><span>${esc(e.title)}</span></button>`).join('')}</div>`:'<div class="small">Apri la scheda di qualche serie o film che hai visto: le loro immagini compariranno qui.</div>'}`)}
 let vetQ='',vetCat='all';
 function vetGrid(){const ent=Object.entries(lib).filter(([k,e])=>e.poster&&(vetCat==='all'||e.cat===vetCat)&&(!vetQ||e.title.toLowerCase().includes(vetQ.toLowerCase())));
   return ent.length?`<div class="pick2">${ent.map(([k,e])=>{const i=me.show.indexOf(k);return `<button data-show="${k}" class="${i>=0?'on':''}"><div class="pp"><img loading="lazy" src="${pimg(e.poster)}" alt="">${i>=0?`<span class="num">${i+1}</span>`:''}</div><span class="tt">${esc(e.title)}</span></button>`}).join('')}</div>`
@@ -1939,7 +1940,7 @@ function drawProfile(){
    <div class="row"><button class="btn ghost" id="edit">${editing?'Salva':'Modifica nome e bio'}</button></div>${uid()&&myProf?`<div class="frbox" data-frow="${uid()}" data-fname="${esc(myProf.username)}"></div>`:''}
    <div class="row" style="justify-content:space-between;margin:14px 0 0"><div class="ct" style="margin:0">In vetrina</div><button class="like" id="editVetrina">Modifica</button></div>
    <div class="small">I tuoi 3 titoli preferiti, visibili a tutti.</div>
-   <div class="vetrina">${[0,1,2].map(i=>{const e=lib[me.show[i]];return e?`<button class="p it" data-k="${e.kind}" data-id="${me.show[i].split(':')[1]}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:esc(e.title)}</button>`:'<button class="p" data-addvet="1">+ Aggiungi</button>'}).join('')}</div></div></div>
+   <div class="vetrina">${[0,1,2].map(i=>{const e=lib[me.show[i]];return e?`<button class="p it" data-k="${esc(e.kind)}" data-id="${me.show[i].split(':')[1]}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:esc(e.title)}</button>`:'<button class="p" data-addvet="1">+ Aggiungi</button>'}).join('')}</div></div></div>
   <div class="card"><div class="big">
     <div class="ring" style="background:conic-gradient(var(--cyan) ${L.next?L.cur/L.next*360:360}deg,var(--line) 0)"><div>${L.l}</div></div>
     <div><div style="font:600 19px Unbounded,sans-serif">Livello ${L.l}</div><div class="small" style="color:var(--yellow);font-weight:600">${titleOf(L.l)}</div><div class="small">${leagueOf(L.l).ic} Lega ${leagueOf(L.l).n}</div>
@@ -2031,11 +2032,11 @@ async function openDetail(kind,id){track('detail');if(kind==='manga')return open
     <div id="revBox"></div>
     <div class="ct">Cast</div><div class="chips" id="castRow"><div class="small">Carico…</div></div>
     ${kind==='movie'?`<div id="filmNotes"></div>`:''}
-    ${kind==='tv'?(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>`<div class="season" data-s="${s.season_number}" data-n="${s.episode_count}">
+    ${kind==='tv'?(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>`<div class="season" data-s="${esc(s.season_number)}" data-n="${esc(s.episode_count)}">
       <button class="sh"><span>${esc(s.name)}</span><span class="cnt">${seenIn(k,s.season_number)} / ${s.episode_count}</span></button><div class="eps" hidden></div></div>`).join(''):''}</div>`;
     if(kind==='movie'&&e&&e.seen)drawFilmNotes();
     loadReviews(kind,id);
-    getCast().then(l=>{const el=$('#castRow');if(el)el.innerHTML=l.length?l.map(c=>`<button class="chip" data-person="${c.id}">${c.p?`<img loading="lazy" src="${FACE}${c.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(c.a)}</b><span>${esc(c.c)}</span></div></button>`).join(''):'<div class="small">Cast non disponibile.</div>'});
+    getCast().then(l=>{const el=$('#castRow');if(el)el.innerHTML=l.length?l.map(c=>`<button class="chip" data-person="${esc(c.id)}">${c.p?`<img loading="lazy" src="${FACE}${c.p}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(c.a)}</b><span>${esc(c.c)}</span></div></button>`).join(''):'<div class="small">Cast non disponibile.</div>'});
     loadTrailer(kind,id);loadProviders(kind,id);drawNextBar();drawBell();
   }catch(err){sh.innerHTML=`<button class="back" id="close">← Indietro</button><div class="body"><div class="msg">${errMsg(err)}</div></div>`}
 }
@@ -2300,8 +2301,8 @@ async function loadComm(kind,showId,s,e,title){commCtx={kind,showId:+showId,s:+s
     let likes=[];if(cs.length){try{likes=await sb('comment_likes?select=comment_id,user_id&comment_id=in.('+cs.map(c=>c.id).join(',')+')')}catch(e){}}
     const el=$('#cList');if(!el)return;
     const csv=cs.filter(c=>!BLK.has(c.user_id));el.innerHTML=csv.length?csv.map(c=>{const ls=likes.filter(l=>l.comment_id===c.id),mine=ls.some(l=>l.user_id===uid()),p=c.profiles||{};
-      return `<div class="cm"><button class="cma" data-user="${c.user_id}">${pAvatar(p,'sm')}</button><div style="flex:1"><div><button class="cmu" data-user="${c.user_id}">${uname(p)}</button> <span class="small">${ago(c.created_at)}</span></div>
-       <div class="cmb">${esc(c.body)}</div><div class="row" style="margin:4px 0 0"><button class="like ${mine?'on':''}" data-like="${c.id}" ${uid()&&myProf?'':'disabled'}>♥ ${ls.length||''}</button>${moreBtn('comment',c.id,c.user_id,c.body)}</div></div></div>`}).join('')
+      return `<div class="cm"><button class="cma" data-user="${esc(c.user_id)}">${pAvatar(p,'sm')}</button><div style="flex:1"><div><button class="cmu" data-user="${esc(c.user_id)}">${uname(p)}</button> <span class="small">${ago(c.created_at)}</span></div>
+       <div class="cmb">${esc(c.body)}</div><div class="row" style="margin:4px 0 0"><button class="like ${mine?'on':''}" data-like="${esc(c.id)}" ${uid()&&myProf?'':'disabled'}>♥ ${ls.length||''}</button>${moreBtn('comment',c.id,c.user_id,c.body)}</div></div></div>`}).join('')
       :'<div class="small">Nessun commento ancora. Scrivi il primo!</div>';
   }catch(e){const el=$('#commStats');if(el)el.textContent='Community non raggiungibile in questo momento.';const l=$('#cList');if(l)l.innerHTML=''}}
 const reloadComm=()=>commCtx&&loadComm(commCtx.kind,commCtx.showId,commCtx.s,commCtx.e,commCtx.title);
@@ -2312,7 +2313,7 @@ let topLg=null,NO_XPM=false;
 async function drawTop(){const m=$('#main');const T0=totals(),cat=topTab==='xp'?null:topTab.slice(3),myL=cat?catLevel(T0[cat]).l:T0.lv;
   if(!topLg)topLg=uid()?leagueOf(myL).id:'all';const lg=LEAGUES.find(x=>x.id===topLg);
   m.innerHTML=`<div class="ucount" id="ucTop"></div><h2>Classifica</h2><div class="tabs toptabs" style="margin-bottom:10px">${[['xp','Generale'],['xp_serie','Serie TV'],['xp_anime','Anime'],['xp_film','Film'],['xp_manga','Manga']].map(([k,l])=>`<button data-top="${k}" class="${topTab===k?'on':''}">${l}</button>`).join('')}</div>
-   <div class="sfilt">${[{id:'all',ic:'🌍',n:'Tutti'},...LEAGUES].map(x=>`<button class="rchip ${topLg===x.id?'on':''}" data-lg="${x.id}">${x.ic} ${x.n}</button>`).join('')}</div>
+   <div class="sfilt">${[{id:'all',ic:'🌍',n:'Tutti'},...LEAGUES].map(x=>`<button class="rchip ${topLg===x.id?'on':''}" data-lg="${esc(x.id)}">${x.ic} ${x.n}</button>`).join('')}</div>
    ${lg?`<div class="lghead"><span class="lgic">${lg.ic}</span><div><b>Lega ${lg.n}</b><div class="small">${cat?'Livello '+KCATS.find(x=>x[0]===cat)[1]:'Livello generale'} da ${lg.a} a ${lg.z>=MAXLV?MAXLV:lg.z}${uid()?` · tu sei ${leagueOf(myL).id===lg.id?'qui':'in Lega '+leagueOf(myL).n} (liv. ${myL})`:''}</div></div></div>`:''}
    <div id="topList"><div class="msg">Carico…</div></div>
    ${uid()?'':'<div class="msg" style="margin-top:14px">Per comparire in classifica <button class="linkbtn" data-dauth="up">registrati gratis</button>.</div>'}`;
@@ -2322,13 +2323,13 @@ async function drawTop(){const m=$('#main');const T0=totals(),cat=topTab==='xp'?
     let r;try{r=await sb('profiles?select='+sel+'&order='+topTab+'.desc&limit=50'+f)}catch(e){if(NO_XPM)throw e;NO_XPM=true;if(topTab==='xp_manga'){const el=$('#topList');if(el)el.innerHTML='<div class="msg">La classifica dei manga si attiva a breve.</div>';return}return drawTop()}
     const el=$('#topList');if(!el)return;
     if(!r.length){el.innerHTML=`<div class="msg">${lg?'Ancora nessuno in questa lega: '+(uid()&&leagueOf(myL).id===lg.id?'sei il primo!':'arrivaci tu per primo!'):'Ancora nessuno in classifica.'}</div>`;return}
-    el.innerHTML=r.length?`<div class="lists">${r.map((p,i)=>`<button class="calr ${p.id===uid()?'me':''}" data-user="${p.id}"><div class="d" style="width:44px"><b style="font-size:17px">${i+1}</b></div>${pAvatar(p,'sm')}
+    el.innerHTML=r.length?`<div class="lists">${r.map((p,i)=>`<button class="calr ${p.id===uid()?'me':''}" data-user="${esc(p.id)}"><div class="d" style="width:44px"><b style="font-size:17px">${i+1}</b></div>${pAvatar(p,'sm')}
       <div style="flex:1;min-width:0"><div style="font-weight:600">${uname(p)}</div><div class="small">${cat?(()=>{const cl=catLevel(p[topTab]||0).l;return leagueOf(cl).ic+' Liv. '+cl+' · '+esc(cTitle(cat,cl))})():leagueOf(p.level).ic+' Livello '+p.level+' · '+titleOf(p.level)}</div></div><div class="small" style="color:var(--cyan);white-space:nowrap">${p[topTab]||0} XP</div></button>`).join('')}</div>`:'<div class="msg">Ancora nessuno in classifica.</div>'}
   catch(e){const el=$('#topList');if(el)el.innerHTML='<div class="msg">Classifica non raggiungibile in questo momento.</div>'}}
 
 // profilo pubblico
 function libCard(p){if(!uid())return '';const fr=p.id===uid()||(friendsCache&&friendsCache.acc.includes(p.id));
-  return fr?`<button class="libcard" data-flib="${p.id}" data-fname="${esc(p.username)}"><span class="lci">📚</span><span><b>Vedi le liste di ${esc(p.username)}</b><span class="small">Serie in corso, film visti, da vedere e liste personali</span></span><span class="lca">›</span></button>`
+  return fr?`<button class="libcard" data-flib="${esc(p.id)}" data-fname="${esc(p.username)}"><span class="lci">📚</span><span><b>Vedi le liste di ${esc(p.username)}</b><span class="small">Serie in corso, film visti, da vedere e liste personali</span></span><span class="lca">›</span></button>`
    :`<div class="libcard off"><span class="lci">🔒</span><span><b>Le liste di ${esc(p.username)}</b><span class="small">Diventate amici per vederle</span></span></div>`}
 async function openFriendLib(id,name){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;sheetKind='';
   s.innerHTML='<button class="back" id="lClose">← Indietro</button><div class="body"><div class="msg">Carico le liste…</div></div>';
@@ -2341,7 +2342,7 @@ async function openFriendLib(id,name){const s=$('#lSheet');s.classList.add('open
       ${sec('Sta guardando',d.w||[],a=>a[5]+' episodi visti')}${sec('Film visti',d.f||[],()=>'Visto')}${(d.m||[]).length?sec('Manga',d.m,a=>'Cap. '+a[5]+(a[6]?' / '+a[6]:'')):''}${sec('Da vedere',d.d||[],()=>'Da vedere')}
       <h2 style="margin-top:22px">Liste personali</h2>${s._fl.length?`<div class="lists">${s._fl.map((l,i)=>`<div class="lst"><div class="row" style="justify-content:space-between;margin:0"><div><b>${esc(l.n)}</b><div class="small">${l.items.length} titoli</div></div><button class="btn ghost" data-flopen="${i}">Apri</button></div></div>`).join('')}</div>`:'<div class="msg">Nessuna lista personale.</div>'}</div>`}
   catch(e){s.innerHTML='<button class="back" id="lClose">← Indietro</button><div class="body"><div class="msg">Le liste sono visibili solo agli amici.</div></div>'}}
-const userMore=p=>`<button class="btn ghost" data-more="user|${p.id}|${p.id}" data-prev="${esc(p.username||'')}">⋯ Blocca o segnala</button>`;
+const userMore=p=>`<button class="btn ghost" data-more="user|${esc(p.id)}|${p.id}" data-prev="${esc(p.username||'')}">⋯ Blocca o segnala</button>`;
 let FC={};
 async function fillCounts(root){const els=[...(root||document).querySelectorAll('[data-fc]')];for(const el of els){const id=el.dataset.fc;
   try{if(FC[id]===undefined)FC[id]=await sb('rpc/friend_count',{method:'POST',body:{u:id}});const n=+FC[id]||0;el.dataset.flist=id;el.setAttribute('role','button');el.textContent=(el.parentNode.textContent.trim().length>0&&el.parentNode.textContent.trim()!==el.textContent?' · ':'')+n+(n===1?' amico':' amici')}catch(e){}}}
@@ -2385,7 +2386,7 @@ async function loadAdmUsers(q){const el=$('#admUsers');if(!el)return;
   try{const r=await sb('rpc/admin_users',{method:'POST',body:{p_q:q,p_limit:60}});if(!$('#admUsers'))return;
     el.innerHTML=r.length?`<div class="small" style="margin-bottom:6px">${r.length} ${r.length===1?'utente':'utenti'}${q?'':' · i più recenti'}</div>`+r.map(u=>`<div class="admu"><div style="flex:1;min-width:0"><b>${esc(u.username||'utente')}</b>${STAFF.has(u.id)?' <span class="staffb">✔ Staff</span>':''}${u.banned?' <span class="banb">escluso</span>':''}
       <div class="small">Liv. ${u.level||1} · iscritto ${ago(u.created_at)} · attivo ${u.updated_at?ago(u.updated_at):'—'}</div></div>
-      <div class="admub"><button class="like" data-user="${u.id}" title="Vedi profilo">👤</button><button class="like" data-agift="${u.id}|${esc(u.username||'')}" title="Regala">🎁</button>${u.id===uid()?'':u.banned?`<button class="like" data-aunban="${u.id}" title="Riammetti">✅</button>`:`<button class="like" data-aban="${u.id}" title="Escludi" style="color:var(--pink)">🚫</button>`}</div></div>`).join(''):'<div class="small">Nessun utente trovato.</div>'}
+      <div class="admub"><button class="like" data-user="${esc(u.id)}" title="Vedi profilo">👤</button><button class="like" data-agift="${esc(u.id)}|${esc(u.username||'')}" title="Regala">🎁</button>${u.id===uid()?'':u.banned?`<button class="like" data-aunban="${esc(u.id)}" title="Riammetti">✅</button>`:`<button class="like" data-aban="${esc(u.id)}" title="Escludi" style="color:var(--pink)">🚫</button>`}</div></div>`).join(''):'<div class="small">Nessun utente trovato.</div>'}
   catch(e){el.innerHTML='<div class="small">Per vedere la lista lancia prima il file SQL 16 su Supabase.</div>'}}
 function openAdmGift(id,name){const el=document.createElement('div');el.className='modal';el.id='agM';
   const its=SHOP.filter(s=>s.k!=='box'&&s.k!=='theme'&&s.p>0||s.x||s.inv);
@@ -2427,7 +2428,7 @@ function drawGift(){const t=totals(),c=t.coins;sheetKind='';
   sheet('🎁 Regalo per '+GIFT.name,`<div class="small" style="margin-bottom:10px">Hai <b>${c} monete</b>. Il regalo si paga con le tue monete e il tuo amico lo trova appena apre Divano. Massimo 5 regali al giorno.</div>
    <div class="tabs" style="margin-bottom:12px"><button data-gk="coins" class="${GIFT.kind==='coins'?'on':''}">🪙 Monete</button><button data-gk="item" class="${GIFT.kind==='item'?'on':''}">🛍️ Oggetto del negozio</button></div>
    ${GIFT.kind==='coins'?`<div class="gamts">${amounts.map(a=>`<button class="${GIFT.amount===a?'sel':''}" data-gamt="${a}" ${a>c?'disabled':''}>${a}</button>`).join('')}</div>`
-     :items.length?`<div class="shop">${items.slice(0,60).map(s=>`<button class="item ${GIFT.item===s.id?'sel':''}" data-gitem="${s.id}">${s.k==='avatar'?`<div class="av">${s.v}</div>`:s.k==='emblem'?`<div class="emprev">${s.v}</div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(GIFT.name)}</div>`:s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='frame'?avatarHtml(me.avatar,s.id):`<div class="sw" style="background:${s.v.p}"></div>`}<b>${esc(s.n)}</b><div class="kind">${KIND[s.k]} · ${s.p} monete</div></button>`).join('')}</div>`:'<div class="msg">Non hai abbastanza monete per regalare un oggetto.</div>'}
+     :items.length?`<div class="shop">${items.slice(0,60).map(s=>`<button class="item ${GIFT.item===s.id?'sel':''}" data-gitem="${esc(s.id)}">${s.k==='avatar'?`<div class="av">${s.v}</div>`:s.k==='emblem'?`<div class="emprev">${s.v}</div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(GIFT.name)}</div>`:s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='frame'?avatarHtml(me.avatar,s.id):`<div class="sw" style="background:${s.v.p}"></div>`}<b>${esc(s.n)}</b><div class="kind">${KIND[s.k]} · ${s.p} monete</div></button>`).join('')}</div>`:'<div class="msg">Non hai abbastanza monete per regalare un oggetto.</div>'}
    <input class="field" id="gNote" maxlength="120" placeholder="Messaggio (facoltativo), es. Buon Natale!" style="margin-top:12px">
    <button class="btn" id="gSend" style="width:100%;margin-top:12px">Invia il regalo</button>`)}
 async function sendGift(btn){const t=totals();let cost=0,body={sender:uid(),receiver:GIFT.to,claimed:false,note:($('#gNote').value||'').trim().slice(0,120)||null};
@@ -2453,14 +2454,14 @@ async function openUser(id){const ps=$('#pSheet');ps.classList.add('open');ps.sc
   try{if(uid())await myFriends().catch(()=>{});const[pr,cs]=await Promise.all([sb('profiles?id=eq.'+id+'&select=*'),sb('comments?user_id=eq.'+id+'&select=id,body,created_at,show_title,kind,show_id,season,episode&order=created_at.desc&limit=10')]);const p=pr[0];if(!p)throw 0;
     const isFr=p.id===uid()||(friendsCache&&friendsCache.acc.includes(p.id));
     if(p.private&&!isFr){ps.innerHTML=`<button class="back" id="pClose">← Indietro</button><div class="body" style="margin-top:12px"><div class="pcard"><div class="cover">${coverHtml(p.cover)}</div>
-     <div class="pinfo">${pAvatar(p)}<div class="pname">${uname(p)}</div><div class="small" style="color:var(--cyan)"><span class="fcnt" data-fc="${p.id}"></span></div>
-     <div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${p.id!==uid()&&isFr&&myProf&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${p.id}">💬 Scrivi</button>`:''}${uid()?userMore(p):''}</div>
+     <div class="pinfo">${pAvatar(p)}<div class="pname">${uname(p)}</div><div class="small" style="color:var(--cyan)"><span class="fcnt" data-fc="${esc(p.id)}"></span></div>
+     <div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${p.id!==uid()&&isFr&&myProf&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${esc(p.id)}">💬 Scrivi</button>`:''}${uid()?userMore(p):''}</div>
      <div class="libcard off"><span class="lci">🔒</span><span><b>Account privato</b><span class="small">Diventate amici per vedere livello, liste, commenti e post</span></span></div></div></div></div>`;fillCounts(ps);return}
     ps.innerHTML=`<button class="back" id="pClose">← Indietro</button><div class="body" style="margin-top:12px"><div class="pcard"><div class="cover">${coverHtml(p.cover)}</div>
-     <div class="pinfo">${pAvatar(p)}<div class="pname">${uname(p)}</div>${titleBadge(p.level)}<div class="small" style="color:var(--cyan)">Livello ${p.level} · ${p.medals} medaglie · ${p.eps} episodi · ${p.films} film${p.minutes?' · '+fmtTime(p.minutes)+' guardati':''}<span class="fcnt" data-fc="${p.id}"></span></div>${catChips(p)}${legendBadge(p.minutes||0)}
+     <div class="pinfo">${pAvatar(p)}<div class="pname">${uname(p)}</div>${titleBadge(p.level)}<div class="small" style="color:var(--cyan)">Livello ${p.level} · ${p.medals} medaglie · ${p.eps} episodi · ${p.films} film${p.minutes?' · '+fmtTime(p.minutes)+' guardati':''}<span class="fcnt" data-fc="${esc(p.id)}"></span></div>${catChips(p)}${legendBadge(p.minutes||0)}
      ${p.bio?`<div class="bio">${esc(p.bio)}</div>`:''}
-     ${!uid()?`<button class="btn" data-joinapp="1" style="width:100%;margin-top:12px">Iscriviti gratis e aggiungi ${esc(p.username||'')} agli amici</button>`:''}<div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${uid()&&myProf&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${p.id}">💬 Scrivi</button>`:''}${uid()&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-gift="${p.id}" data-gname="${esc(p.username||'')}">🎁 Regalo</button>`:''}${p.id!==uid()?userMore(p):''}</div>
-     <div class="frbox" data-frow="${p.id}" data-fname="${esc(p.username||'')}"></div>${libCard(p)}
+     ${!uid()?`<button class="btn" data-joinapp="1" style="width:100%;margin-top:12px">Iscriviti gratis e aggiungi ${esc(p.username||'')} agli amici</button>`:''}<div class="row" style="margin-top:12px">${BLK.has(p.id)?'<span class="small" style="color:var(--pink)">Hai bloccato questo utente</span>':friendBtn(p.id)}${uid()&&myProf&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-chat="${esc(p.id)}">💬 Scrivi</button>`:''}${uid()&&p.id!==uid()&&isFr&&!BLK.has(p.id)?`<button class="btn ghost" data-gift="${esc(p.id)}" data-gname="${esc(p.username||'')}">🎁 Regalo</button>`:''}${p.id!==uid()?userMore(p):''}</div>
+     <div class="frbox" data-frow="${esc(p.id)}" data-fname="${esc(p.username||'')}"></div>${libCard(p)}
      ${(p.vetrina||[]).length?`<div class="ct" style="margin-top:14px">In vetrina</div><div class="vetrina">${p.vetrina.map(v=>`<div class="p">${v.p?`<img src="${esc(pimg(v.p))}" alt="">`:esc(v.t)}</div>`).join('')}</div>`:''}</div></div>
      <div id="uRevs"></div>
      <div class="card"><div class="ct">Ultimi commenti</div>${cs.length?cs.map(c=>`<div class="cm"><div style="flex:1"><div class="small">${esc(c.show_title||'')}${c.kind==='tv'?' · S'+c.season+' E'+c.episode:''} · ${ago(c.created_at)}</div><div class="cmb">${esc(c.body)}</div></div></div>`).join(''):'<div class="small">Nessun commento.</div>'}</div><h2 style="margin-top:22px">Post</h2><div id="uPosts"></div></div>`;loadWall('#uPosts',id);fillCounts(ps);fillFriendRows(ps);loadProfRevs(p.id,'uRevs')}
@@ -2507,17 +2508,17 @@ async function fetchPosts(q){const got=await sb(q);got.forEach(p=>POSTS[p.id]=p)
     sb('post_comments?select=post_id&post_id=in.('+L+')').then(c=>{ids.forEach(i=>feedCC[i]=0);c.forEach(x=>feedCC[x.post_id]=(feedCC[x.post_id]||0)+1)}))}
   if(rp.length)tasks.push(sb('posts?select='+PSEL+'&id=in.('+rp.join(',')+')').then(r=>r.forEach(p=>POSTS[p.id]=p)).catch(()=>{}));
   await Promise.all(tasks);return got}
-function tagHtml(t){return t&&t.id?`<button class="ptag" data-k="${t.kind}" data-id="${t.id}">${t.poster?`<img src="${esc(pimg(t.poster))}" alt="">`:''}<div><div class="small">${t.kind==='tv'?'Serie':'Film'}</div><b>${esc(t.title)}</b></div></button>`:''}
+function tagHtml(t){return t&&t.id?`<button class="ptag" data-k="${esc(t.kind)}" data-id="${esc(t.id)}">${t.poster?`<img src="${esc(pimg(t.poster))}" alt="">`:''}<div><div class="small">${t.kind==='tv'?'Serie':'Film'}</div><b>${esc(t.title)}</b></div></button>`:''}
 function embedHtml(o){if(o&&BLK.has(o.user_id))return '<div class="embed small">Contenuto di un utente che hai bloccato.</div>';if(!o)return '<div class="embed small">Post originale non disponibile (eliminato o visibile solo agli amici).</div>';const pr=o.profiles||{};
-  return `<div class="embed"><div class="ph2"><button class="cma" data-user="${o.user_id}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${o.user_id}">${uname(pr)}</button><div class="small">${ago(o.created_at)}</div></div></div>
+  return `<div class="embed"><div class="ph2"><button class="cma" data-user="${esc(o.user_id)}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${esc(o.user_id)}">${uname(pr)}</button><div class="small">${ago(o.created_at)}</div></div></div>
    ${o.body?`<div class="pbody">${esc(o.body)}</div>`:''}${o.image?`<img class="pimg" src="${esc(o.image)}" alt="">`:''}${tagHtml(o.tag)}</div>`}
 function postHtml(p){if(BLK.has(p.user_id))return '';const pr=p.profiles||{},ls=feedLikes.filter(l=>l.post_id===p.id),mine=ls.some(l=>l.user_id===uid()),cc=feedCC[p.id]||0,t=p.tag,rp=t&&t.rp;
-  return `<div class="post" data-post="${p.id}"><div class="ph2"><button class="cma" data-user="${p.user_id}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${p.user_id}">${uname({...pr,_uid:p.user_id})}</button>${rp?' <span class="small">ha condiviso un post</span>':''}
+  return `<div class="post" data-post="${esc(p.id)}"><div class="ph2"><button class="cma" data-user="${esc(p.user_id)}">${pAvatar(pr,'sm')}</button><div style="flex:1"><button class="cmu" data-user="${esc(p.user_id)}">${uname({...pr,_uid:p.user_id})}</button>${rp?' <span class="small">ha condiviso un post</span>':''}
     <div class="small">${ago(p.created_at)} · ${p.visibility==='friends'?'Solo amici':'Pubblico'}${t&&t.room&&ROOMS.find(r=>r[0]===t.room)?' · '+ROOMS.find(r=>r[0]===t.room).slice(1,3).join(' '):''}</div></div>${moreBtn('post',p.id,p.user_id,p.body)}</div>
    ${p.body?(p.body.startsWith('[spoiler]')?`<div class="pbody spoil" data-spoil><span class="spw">⚠️ Contiene spoiler · tocca per leggere</span><span class="spt">${esc(p.body.slice(9).trim())}</span></div>`:`<div class="pbody">${esc(p.body)}</div>`):''}
    ${p.image?`<img class="pimg" src="${esc(p.image)}" alt="">`:''}
    ${rp?embedHtml(POSTS[rp]):tagHtml(t)}
-   <div class="row" style="margin:10px 0 0"><button class="like ${mine?'on':''}" data-plike="${p.id}" ${uid()&&myProf?'':'disabled'}>♥ ${ls.length||''}</button><button class="like" data-pcomm="${p.id}">Commenti ${cc||''}</button><button class="like" data-pshare="${rp||p.id}">Condividi</button></div>
+   <div class="row" style="margin:10px 0 0"><button class="like ${mine?'on':''}" data-plike="${esc(p.id)}" ${uid()&&myProf?'':'disabled'}>♥ ${ls.length||''}</button><button class="like" data-pcomm="${esc(p.id)}">Commenti ${cc||''}</button><button class="like" data-pshare="${rp||p.id}">Condividi</button></div>
    <div class="pcomms" hidden></div></div>`}
 let feedPin=null;
 async function loadFeed(more){const el=$('#feed');if(!el)return;
@@ -2606,11 +2607,11 @@ async function friendsOf(id){if(FOF[id])return FOF[id];const r=await sb('rpc/fri
 async function fillFriendRows(root){for(const el of (root||document).querySelectorAll('[data-frow]')){const id=el.dataset.frow;
   try{const ps=await friendsOf(id);if(!ps.length){el.innerHTML=id===uid()?'<div class="small" style="margin-top:12px">Ancora nessun amico. <button class="linkbtn" id="openFriends" style="display:inline">Cerca amici ›</button></div>':'';continue}
     el.innerHTML=`<div class="frhead"><b>Amici · ${ps.length}</b>${ps.length>6?`<button class="linkbtn" data-flist="${id}" data-fname="${esc(el.dataset.fname||'')}">Vedi tutti ›</button>`:''}</div>
-     <div class="frow">${ps.slice(0,6).map(p=>`<button class="frav" data-user="${p.id}">${pAvatar(p,'sm')}<span>${esc(p.username)}</span></button>`).join('')}</div>`}catch(e){el.innerHTML=''}}}
+     <div class="frow">${ps.slice(0,6).map(p=>`<button class="frav" data-user="${esc(p.id)}">${pAvatar(p,'sm')}<span>${esc(p.username)}</span></button>`).join('')}</div>`}catch(e){el.innerHTML=''}}}
 async function openFriendList(id,name){sheetKind='';sheet('Amici'+(name?' di '+name:''),'<div class="msg">Carico…</div>');
   try{const ps=await friendsOf(id);const s=$('#lSheet');if(!s.classList.contains('open'))return;
     sheet('Amici'+(name?' di '+name:''),flHtml(ps))}catch(e){sheet('Amici','<div class="msg">Lista non disponibile.</div>')}}
-const flHtml=ps=>ps.length?`<div class="lists">${ps.map(p=>`<button class="calr" data-user="${p.id}">${pAvatar(p,'sm')}<div style="flex:1;text-align:left"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level||1}</div></div></button>`).join('')}</div>`:'<div class="msg">Nessun amico da mostrare.</div>';
+const flHtml=ps=>ps.length?`<div class="lists">${ps.map(p=>`<button class="calr" data-user="${esc(p.id)}">${pAvatar(p,'sm')}<div style="flex:1;text-align:left"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level||1}</div></div></button>`).join('')}</div>`:'<div class="msg">Nessun amico da mostrare.</div>';
 
 // ---------- 6.6: attività degli amici ----------
 let ACTQ={},ACTT=null;
@@ -2655,7 +2656,7 @@ async function loadWeekRank(){const el=$('#wkBox');if(!el)return;
     if(!$('#wkBox'))return;
     el.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;margin:0"><div class="ct" style="margin:0">🏆 Classifica amici della settimana</div><span class="small">${left===1?'ultimo giorno':'ancora '+left+' giorni'}</span></div>
      <div class="small" style="margin:4px 0 10px">1 punto per ogni episodio o film. Lunedì premi ai primi 3: 🥇 ${WK_PRIZE[0]} · 🥈 ${WK_PRIZE[1]} · 🥉 ${WK_PRIZE[2]} monete</div>
-     <div class="wkl">${cur2.slice(0,8).map((x,i)=>`<button class="wkr ${x.p.id===uid()?'me':''}" data-user="${x.p.id}"><span class="wkn">${x.v?['🥇','🥈','🥉'][i]||i+1:'–'}</span>${pAvatar(x.p,'sm')}<span class="wku">${esc(x.p.id===uid()?'Tu':x.p.username)}</span><b>${x.v}</b></button>`).join('')}</div></div>`}
+     <div class="wkl">${cur2.slice(0,8).map((x,i)=>`<button class="wkr ${x.p.id===uid()?'me':''}" data-user="${esc(x.p.id)}"><span class="wkn">${x.v?['🥇','🥈','🥉'][i]||i+1:'–'}</span>${pAvatar(x.p,'sm')}<span class="wku">${esc(x.p.id===uid()?'Tu':x.p.username)}</span><b>${x.v}</b></button>`).join('')}</div></div>`}
   catch(e){el.innerHTML=''}}
 
 // ---------- 6.6: sfida un amico al quiz ----------
@@ -2906,7 +2907,7 @@ async function drawSdle(){const m=$('#main'),d=today();me.sdle=me.sdle||{};const
    <div class="sdpos"><img src="${pimg(t.poster)}" alt="" style="filter:blur(${blur}px)"></div>
    ${st.done?`<div class="card" style="text-align:center"><div style="font-size:40px">${st.won?'🎉':'😅'}</div><h2 style="margin:4px 0">${st.won?'Indovinata in '+n+'!':'Era…'}</h2><div style="font-weight:700;font-size:18px">${esc(t.title)}</div>
       <div class="small" style="margin:6px 0 12px">${st.won?'+'+sdlePrize(n)+' monete':'Domani una nuova serie'} · Seriedle #${sdleNum(d)}</div>
-      <div class="sdshare">${sdleGrid(st,gs,t)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="sdShare">📤 Condividi</button><button class="btn wa" data-wa="sdle">WhatsApp</button><button class="btn ghost" data-k="tv" data-id="${t.id}">Apri la serie</button></div></div>`
+      <div class="sdshare">${sdleGrid(st,gs,t)}</div><div class="row" style="justify-content:center"><button class="btn gold" id="sdShare">📤 Condividi</button><button class="btn wa" data-wa="sdle">WhatsApp</button><button class="btn ghost" data-k="tv" data-id="${esc(t.id)}">Apri la serie</button></div></div>`
    :`<div class="small" style="margin-bottom:6px">Tentativo ${n+1} di ${SDLE_MAX}</div><div class="sdin"><input class="field" id="sdQ" placeholder="Scrivi il nome di una serie…" autocomplete="off"><div id="sdSug"></div></div>
      ${hints.length?`<div class="sdh">${hints.map(h=>'💡 '+esc(h)).join('<br>')}</div>`:''}`}
    ${n?`<div class="sdhead"><span>Anno</span><span class="wide">Genere</span><span>Stagioni</span><span>Paese</span><span class="wide">Rete</span></div>${rows}`:''}
@@ -2917,7 +2918,7 @@ function sdleGrid(st,gs,t){return gs.map(g=>{const gi=g.genres.filter(x=>t.genre
 let sdT=null;
 function sdleSuggest(q){clearTimeout(sdT);const box=$('#sdSug');if(!box)return;if(q.trim().length<2){box.innerHTML='';return}
   sdT=setTimeout(async()=>{try{const r=await api('/search/tv',{query:q.trim(),page:1});const b=$('#sdSug');if(!b)return;
-    b.innerHTML=(r.results||[]).slice(0,6).map(x=>`<button class="sdsug" data-sdg="${x.id}">${x.poster_path?`<img src="${pimg(x.poster_path)}" alt="">`:''}<span>${esc(x.name)} <span class="small">${(x.first_air_date||'').slice(0,4)}</span></span></button>`).join('')}catch(e){}},300)}
+    b.innerHTML=(r.results||[]).slice(0,6).map(x=>`<button class="sdsug" data-sdg="${esc(x.id)}">${x.poster_path?`<img src="${pimg(x.poster_path)}" alt="">`:''}<span>${esc(x.name)} <span class="small">${(x.first_air_date||'').slice(0,4)}</span></span></button>`).join('')}catch(e){}},300)}
 async function sdleGuess(id){const d=today(),st=me.sdle[d];if(!SDLE||st.done||st.g.includes(+id))return;
   try{const g=await tvBrief(+id);st.g.push(g.id);SDLE.gs.push(g);
     if(g.id===SDLE.t.id){st.done=true;st.won=true;me.bonus=me.bonus||{};me.bonus['sdle_'+d]=sdlePrize(st.g.length);toast('🎉 Indovinata! +'+sdlePrize(st.g.length)+' monete')}
@@ -3008,7 +3009,7 @@ function guestHeroHtml(){if(uid())return '';
 let ghCache=null;
 async function loadGuestHero(){const tr=$('#ghTrack');if(!tr)return;
   try{if(!ghCache){const r=await api('/trending/all/week');ghCache=(r.results||[]).filter(x=>x.poster_path&&(x.media_type==='tv'||x.media_type==='movie')).slice(0,14)}
-    const tl=ghCache.map(x=>`<button class="gh-p" data-k="${x.media_type}" data-id="${x.id}"><img loading="eager" src="${IMG}${x.poster_path}" alt="${esc(x.title||x.name||'')}"></button>`).join('');
+    const tl=ghCache.map(x=>`<button class="gh-p" data-k="${esc(x.media_type)}" data-id="${esc(x.id)}"><img loading="eager" src="${IMG}${x.poster_path}" alt="${esc(x.title||x.name||'')}"></button>`).join('');
     const el=$('#ghTrack');if(el&&tl)el.innerHTML=tl+tl}catch(e){}}
 function startView(){return 'explore'}
 async function drawHome(){const m=$('#main');const t=totals();const q=me.quiz[today()];const qDone=qAny();
@@ -3052,9 +3053,9 @@ async function loadReviews(kind,id){REV={kind,id:+id,mine:null,pick:0,list:[],P:
     drawReviews(a)}
   catch(e){box.innerHTML='<div class="card revc"><div class="ct">⭐ Voti e recensioni</div><div class="small">Le recensioni si attivano dopo aver lanciato il file SQL 21 su Supabase.</div></div>'}}
 function revItem(r,mine){const p=REV.P[r.user_id]||(mine?{...myProf,avatar:me.avatar,frame:me.frame}:{});
-  return `<div class="revi"><div class="row" style="margin:0;gap:10px;flex-wrap:nowrap;align-items:center"><button class="like" data-user="${r.user_id}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${mine?'La tua recensione':uname({...p,_uid:r.user_id})}</b><div class="small">${ago(r.updated_at)}</div></div><span class="revn" style="--c:${rcol(r.rating)}">${r.rating}<small>/10</small></span></div>
+  return `<div class="revi"><div class="row" style="margin:0;gap:10px;flex-wrap:nowrap;align-items:center"><button class="like" data-user="${esc(r.user_id)}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${mine?'La tua recensione':uname({...p,_uid:r.user_id})}</b><div class="small">${ago(r.updated_at)}</div></div><span class="revn" style="--c:${rcol(r.rating)}">${r.rating}<small>/10</small></span></div>
    ${r.body?(r.spoiler&&!mine?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(r.body)}</div>`:`<div class="revb">${esc(r.body)}</div>`):''}
-   ${revFoot(r)}${!mine&&isAdm?`<button class="linkbtn" data-revdel="${r.id}" style="color:var(--pink)">Elimina (admin)</button>`:''}</div>`}
+   ${revFoot(r)}${!mine&&isAdm?`<button class="linkbtn" data-revdel="${esc(r.id)}" style="color:var(--pink)">Elimina (admin)</button>`:''}</div>`}
 function drawReviews(a){const box=$('#revBox');if(!box)return;const m=REV.mine,ed=!m||REV.edit;
   const form=!uid()||!myProf?`<div class="small" style="margin-bottom:8px">Dai il tuo voto da 1 a 10 e scrivi cosa ne pensi.</div><button class="btn" data-dauth="up">Registrati per votare</button>`
    :ed?`<div class="small" style="margin-bottom:8px">${m?'Modifica il tuo voto':'Il tuo voto'}</div><div class="revpick">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-rv="${n}" class="${REV.pick===n?'on':''}" style="--c:${rcol(n)}">${n}</button>`).join('')}</div>
@@ -3070,18 +3071,18 @@ async function loadRevSocial(ids){ids=ids.filter(Boolean);if(!ids.length)return;
     ids.forEach(i=>{RLK[i]=new Set();RCM[i]=[]});l.forEach(x=>RLK[x.review_id].add(x.user_id));c.filter(x=>!BLK.has(x.user_id)).forEach(x=>RCM[x.review_id].push(x));
     const need=[...new Set(c.map(x=>x.user_id))].filter(i=>!REV.P[i]);if(need.length){const ps=await sb('profiles?id=in.('+need.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}}catch(e){}}
 const revFoot=r=>{const L=RLK[r.id],C=RCM[r.id];if(!L&&!C)return'';const on=L&&uid()&&L.has(uid());
-  return `<div class="revft"><button class="like ${on?'on':''}" data-rlike="${r.id}" aria-label="Mi piace">${on?'❤️':'🤍'} <span>${L?L.size:0}</span></button><button class="like" data-rcm="${r.id}" aria-label="Commenti">💬 <span>${C?C.length:0}</span></button></div><div class="rcbox" id="rc${r.id}" hidden></div>`};
+  return `<div class="revft"><button class="like ${on?'on':''}" data-rlike="${esc(r.id)}" aria-label="Mi piace">${on?'❤️':'🤍'} <span>${L?L.size:0}</span></button><button class="like" data-rcm="${esc(r.id)}" aria-label="Commenti">💬 <span>${C?C.length:0}</span></button></div><div class="rcbox" id="rc${r.id}" hidden></div>`};
 function drawRc(id){const b=$('#rc'+id);if(!b)return;const C=RCM[id]||[];const rv=(REV.mine&&REV.mine.id==id)?REV.mine:REV.list.find(x=>x.id==id)||(REVL||[]).find(x=>x.id==id)||{};
   b.innerHTML=(C.length?C.map(c=>{const p=REV.P[c.user_id]||(c.user_id===uid()?{...myProf,avatar:me.avatar,frame:me.frame}:{});const can=uid()&&(c.user_id===uid()||rv.user_id===uid()||isAdm);
-    return `<div class="rcm"><button class="like" data-user="${c.user_id}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${uname({...p,_uid:c.user_id})}</b> <span class="small">${ago(c.created_at)}</span><div class="revb" style="margin-top:2px">${esc(c.body)}</div></div>${can?`<button class="linkbtn" data-rcdel="${c.id}|${id}" aria-label="Elimina" style="color:var(--mute)">✕</button>`:''}</div>`}).join(''):'<div class="small" style="padding:6px 0">Nessun commento: scrivi il primo!</div>')
+    return `<div class="rcm"><button class="like" data-user="${esc(c.user_id)}" style="padding:0">${pAvatar(p,'sm')}</button><div style="flex:1;min-width:0"><b>${uname({...p,_uid:c.user_id})}</b> <span class="small">${ago(c.created_at)}</span><div class="revb" style="margin-top:2px">${esc(c.body)}</div></div>${can?`<button class="linkbtn" data-rcdel="${esc(c.id)}|${id}" aria-label="Elimina" style="color:var(--mute)">✕</button>`:''}</div>`}).join(''):'<div class="small" style="padding:6px 0">Nessun commento: scrivi il primo!</div>')
    +(uid()&&myProf?`<form class="rcform" data-rid="${id}"><input class="field" maxlength="500" placeholder="Scrivi un commento…" autocomplete="off"><button class="btn" type="submit" aria-label="Invia">➤</button></form>`:`<button class="linkbtn" data-dauth="up" style="margin-top:6px">Registrati per commentare</button>`)}
 function bumpFoot(id){$$(`[data-rlike="${id}"]`).forEach(b=>{const L=RLK[id]||new Set(),on=uid()&&L.has(uid());b.classList.toggle('on',!!on);b.innerHTML=`${on?'❤️':'🤍'} <span>${L.size}</span>`});$$(`[data-rcm="${id}"] span`).forEach(s=>s.textContent=(RCM[id]||[]).length)}
 let REVL=null,REVL_T=0;
 async function latestRevs(q='',limit=30){const r=await sb(`reviews?select=id,user_id,kind,title_id,title,poster,rating,body,spoiler,updated_at${q}&order=updated_at.desc&limit=${limit}`);
   const L=r.filter(x=>!BLK.has(x.user_id));const ids=[...new Set(L.map(x=>x.user_id))].filter(i=>!REV.P[i]);
   if(ids.length){const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');ps.forEach(p=>REV.P[p.id]=p)}return L}
-const revCard=x=>`<button class="it revcard" data-k="${x.kind}" data-id="${x.title_id}"><span class="rcp">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}<span class="revn rcn" style="--c:${rcol(x.rating)}">${x.rating}</span></span><b>${esc(x.title)}</b><span class="small">${esc((REV.P[x.user_id]||{}).username||'utente')}${STAFF.has(x.user_id)?' ✔':''}</span></button>`;
-const revRow=x=>`<div class="revi revrow"><button class="it rrp" data-k="${x.kind}" data-id="${x.title_id}">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}</button><div style="flex:1;min-width:0"><div class="row" style="margin:0;justify-content:space-between;flex-wrap:nowrap;gap:8px"><b class="it" data-k="${x.kind}" data-id="${x.title_id}" style="cursor:pointer">${esc(x.title)}</b><span class="revn" style="--c:${rcol(x.rating)}">${x.rating}<small>/10</small></span></div>
+const revCard=x=>`<button class="it revcard" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}"><span class="rcp">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}<span class="revn rcn" style="--c:${rcol(x.rating)}">${x.rating}</span></span><b>${esc(x.title)}</b><span class="small">${esc((REV.P[x.user_id]||{}).username||'utente')}${STAFF.has(x.user_id)?' ✔':''}</span></button>`;
+const revRow=x=>`<div class="revi revrow"><button class="it rrp" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}">${x.poster?`<img loading="lazy" src="${pimg(x.poster)}" alt="">`:''}</button><div style="flex:1;min-width:0"><div class="row" style="margin:0;justify-content:space-between;flex-wrap:nowrap;gap:8px"><b class="it" data-k="${esc(x.kind)}" data-id="${esc(x.title_id)}" style="cursor:pointer">${esc(x.title)}</b><span class="revn" style="--c:${rcol(x.rating)}">${x.rating}<small>/10</small></span></div>
   <div class="small">${uname({...(REV.P[x.user_id]||{}),_uid:x.user_id})} · ${ago(x.updated_at)}</div>${x.body?(x.spoiler?`<button class="revsp" data-revsp="1">⚠️ Contiene spoiler · tocca per leggere</button><div class="revb" hidden>${esc(x.body)}</div>`:`<div class="revb">${esc(x.body.length>280?x.body.slice(0,280)+'…':x.body)}</div>`):''}${revFoot(x)}</div></div>`;
 async function loadRevStrip(){const el=$('#revLatest');if(!el)return;
   try{if(!REVL||Date.now()-REVL_T>5*6e4){REVL=await latestRevs('',12);REVL_T=Date.now()}const el2=$('#revLatest');if(!el2)return;
@@ -3123,7 +3124,7 @@ async function openChats(){if(!uid()||!myProf){openAuth('up');return}sheetKind='
     const ps=await sb('profiles?id=in.('+ids.join(',')+')&select=id,username,avatar,frame,photo,style');const P={};ps.forEach(p=>P[p.id]=p);
     const fr=(f.acc||[]).filter(i=>P[i]&&!BLK.has(i));
     const strip=fr.length?`<div class="chstrip">${fr.map(i=>`<button class="chst" data-chat="${i}" data-n="${esc((P[i].username||'').toLowerCase())}">${pAvatar(P[i],'md')}<span>${esc(P[i].username||'utente')}</span></button>`).join('')}</div>`:'';
-    const rows=r.filter(c=>P[c.other]&&!BLK.has(c.other)).map(c=>{const p=P[c.other],u=+c.unread;return `<button class="chrow ${u?'unr':''}" data-chat="${c.other}" data-n="${esc((p.username||'').toLowerCase())}">${pAvatar(p,'md')}<span class="chm"><b>${esc(p.username||'utente')}</b><span class="small chl">${u>1?u+' nuovi messaggi':(c.last_mine?'Tu: ':'')+esc(c.last_body)} · ${ago(c.last_at)}</span></span>${u?'<i class="chdot"></i>':''}</button>`}).join('');
+    const rows=r.filter(c=>P[c.other]&&!BLK.has(c.other)).map(c=>{const p=P[c.other],u=+c.unread;return `<button class="chrow ${u?'unr':''}" data-chat="${esc(c.other)}" data-n="${esc((p.username||'').toLowerCase())}">${pAvatar(p,'md')}<span class="chm"><b>${esc(p.username||'utente')}</b><span class="small chl">${u>1?u+' nuovi messaggi':(c.last_mine?'Tu: ':'')+esc(c.last_body)} · ${ago(c.last_at)}</span></span>${u?'<i class="chdot"></i>':''}</button>`}).join('');
     el.innerHTML=strip+`<div class="ct" style="margin:6px 0 4px;font-size:15px">Chat</div>`+(rows||'<div class="small" style="padding:10px 0">Nessuna chat ancora: tocca un amico qui sopra per scrivergli.</div>')}
   catch(e){const el=$('#chatList');if(el)el.innerHTML='<div class="small">I messaggi si attivano dopo aver lanciato il file SQL 20 su Supabase.</div>'}}
 async function openChat(id){if(!uid()||!myProf){openAuth('up');return}
@@ -3206,7 +3207,7 @@ async function resizePost(file){return new Promise((ok,ko)=>{const img=new Image
   let q=.75,d=c.toDataURL('image/jpeg',q);while(d.length>420000&&q>.3){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};img.onerror=ko;img.src=URL.createObjectURL(file)})}
 async function openPostComments(id,box){box.hidden=!box.hidden;if(box.hidden)return;box.innerHTML='<div class="small">Carico…</div>';
   try{const cs=await sb('post_comments?post_id=eq.'+id+'&select=id,body,created_at,user_id,profiles!post_comments_user_id_fkey(username,avatar,frame,photo,style)&order=created_at.asc');
-    box.innerHTML=cs.filter(c=>!BLK.has(c.user_id)).map(c=>{const p=c.profiles||{};return `<div class="cm"><button class="cma" data-user="${c.user_id}">${pAvatar(p,'sm')}</button><div style="flex:1"><div><button class="cmu" data-user="${c.user_id}">${uname(p)}</button> <span class="small">${ago(c.created_at)}</span> ${moreBtn('post_comment',c.id,c.user_id,c.body)}</div><div class="cmb">${esc(c.body)}</div></div></div>`}).join('')
+    box.innerHTML=cs.filter(c=>!BLK.has(c.user_id)).map(c=>{const p=c.profiles||{};return `<div class="cm"><button class="cma" data-user="${esc(c.user_id)}">${pAvatar(p,'sm')}</button><div style="flex:1"><div><button class="cmu" data-user="${esc(c.user_id)}">${uname(p)}</button> <span class="small">${ago(c.created_at)}</span> ${moreBtn('post_comment',c.id,c.user_id,c.body)}</div><div class="cmb">${esc(c.body)}</div></div></div>`}).join('')
       +(uid()&&myProf?`<form class="pcForm row" data-pid="${id}" style="flex-wrap:nowrap"><input class="field" maxlength="1000" placeholder="Scrivi un commento…"><button class="btn" type="submit">Invia</button></form>`:'<div class="small">Entra nella community per commentare.</div>')}
   catch(e){box.innerHTML='<div class="small">Commenti non disponibili.</div>'}}
 async function openFriends(){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
@@ -3214,7 +3215,7 @@ async function openFriends(){const s=$('#lSheet');s.classList.add('open');s.scro
   if(!uid()||!myProf){s.querySelector('.body').innerHTML='<h2 style="margin-top:16px">Amici</h2><div class="msg">Per aggiungere amici <button class="linkbtn" data-dauth="up">registrati gratis</button>.</div>';return}
   try{const f=await myFriends(true);const ids=[...new Set([...f.acc,...f.inc,...f.out])];
     const ps=ids.length?await sb('profiles?select=id,username,avatar,frame,photo,style,level&id=in.('+ids.join(',')+')'):[];const P=id=>ps.find(p=>p.id===id);
-    const row=(p,btns)=>p?`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${p.id}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level} · ${titleOf(p.level)}</div></button>${btns}</div>`:'';
+    const row=(p,btns)=>p?`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level} · ${titleOf(p.level)}</div></button>${btns}</div>`:'';
     s.querySelector('.body').innerHTML=`<h2 style="margin-top:16px">Amici</h2>
      <form id="fSearch" class="row" style="flex-wrap:nowrap"><input class="field" id="fQ" placeholder="Cerca per nome utente" autocomplete="off"><button class="btn" type="submit">Cerca</button></form><div id="fRes" class="lists"></div>
      ${f.inc.length?`<h2 style="margin-top:22px">Richieste ricevute</h2><div class="lists">${f.inc.map(id=>row(P(id),`<button class="btn" data-facc="${id}">Accetta</button><button class="btn ghost" data-fdel="${id}">Rifiuta</button>`)).join('')}</div>`:''}
@@ -3227,7 +3228,7 @@ async function openFriends(){const s=$('#lSheet');s.classList.add('open');s.scro
 async function loadSugg(row){const el=$('#fSugg');if(!el)return;try{const sg=await sb('rpc/suggest_friends',{method:'POST',body:{}});if(!sg||!sg.length)return;
   const ps=await sb('profiles?select=id,username,avatar,frame,photo,style,level&id=in.('+sg.map(x=>x.id).join(',')+')');
   const list=sg.map(x=>({p:ps.find(q=>q.id===x.id),m:x.mutual})).filter(x=>x.p);if(!list.length)return;
-  el.innerHTML=`<h2 style="margin-top:22px">Persone che potresti conoscere</h2><div class="lists">${list.map(({p,m})=>row(p,`<button class="btn" data-fadd="${p.id}">Aggiungi</button>`).replace(`Livello ${p.level} · ${titleOf(p.level)}`,`👥 ${m} ${m===1?'amico':'amici'} in comune`)).join('')}</div>`}catch(e){}}
+  el.innerHTML=`<h2 style="margin-top:22px">Persone che potresti conoscere</h2><div class="lists">${list.map(({p,m})=>row(p,`<button class="btn" data-fadd="${esc(p.id)}">Aggiungi</button>`).replace(`Livello ${p.level} · ${titleOf(p.level)}`,`👥 ${m} ${m===1?'amico':'amici'} in comune`)).join('')}</div>`}catch(e){}}
 function friendBtn(id){if(!uid()||!myProf||id===uid())return '';const f=friendsCache||{acc:[],inc:[],out:[]};
   if(f.acc.includes(id))return `<button class="btn ghost" data-fdel="${id}" data-confirmtxt="Rimuovi amico">Amici ✓</button>`;
   if(f.inc.includes(id))return `<button class="btn" data-facc="${id}">Accetta richiesta</button>`;
@@ -3261,7 +3262,7 @@ function challengesHtml(){const wk=weekKey(),cl=(me.ch||{})[wk]||{};const left=7
   return `<div class="card chal"><div class="row" style="justify-content:space-between;margin:0"><div class="ct" style="margin:0">Sfide della settimana</div><span class="small">${left===1?'ultimo giorno':'ancora '+left+' giorni'}</span></div>
    ${weekChallenges().map(c=>{const p=Math.min(chProgress(c),c.goal),done=p>=c.goal,got=cl[c.id];
      return `<div class="chrow"><div style="flex:1"><div style="font-weight:600">${c.t}</div><div class="bar"><i style="width:${Math.round(p/c.goal*100)}%;background:${done?'var(--yellow)':'var(--cyan)'}"></i></div><div class="small">${p} / ${c.goal}</div></div>
-      ${got?'<span class="small" style="color:var(--yellow)">Riscattata ✓</span>':done?`<button class="btn gold" data-claim="${c.id}">+${c.c}</button>`:`<span class="small" style="color:var(--yellow);white-space:nowrap">${c.c} monete</span>`}</div>`}).join('')}</div>`}
+      ${got?'<span class="small" style="color:var(--yellow)">Riscattata ✓</span>':done?`<button class="btn gold" data-claim="${esc(c.id)}">+${c.c}</button>`:`<span class="small" style="color:var(--yellow);white-space:nowrap">${c.c} monete</span>`}</div>`}).join('')}</div>`}
 function claim(id){const c=CH_POOL.find(x=>x.id===id),wk=weekKey();if(!c||chProgress(c)<c.goal)return;me.ch=me.ch||{};me.ch[wk]=me.ch[wk]||{};if(me.ch[wk][id])return;me.ch[wk][id]=c.c;afterChange();toast('Sfida completata! +'+c.c+' monete');if(view==='home')drawHome()}
 
 // riepilogo dell'anno
@@ -3335,7 +3336,7 @@ async function checkNotif(){if(!uid()||!myProf){nUnread=0;drawHud();return}check
 async function openNotif(){sheetKind='notif';
   const groups=[];for(const n of notifs){const g=['post_like','comment_like','post_comment','repost'].includes(n.type)&&n.post_id&&groups.find(x=>x.type===n.type&&x.post_id===n.post_id);if(g){if(!g.others.some(o=>o.actor===n.actor))g.others.push(n);if(!n.read)g.read=false}else groups.push({...n,others:[]})}
   const GTXT={post_like:'hanno messo mi piace al tuo post',comment_like:'hanno messo mi piace al tuo commento',post_comment:'hanno commentato il tuo post',repost:'hanno condiviso il tuo post'};
-  sheet('Notifiche',groups.length?`<div class="lists">${groups.map(n=>{const p=n.profiles||{},k=n.others.length;return `<button class="calr ${n.read?'':'me'}" data-notif="${n.id}">${n.type==='newep'?'<span class="nep">📺</span>':pAvatar(p,'sm')}<div style="flex:1;text-align:left">${n.type==='announce'?`<b>📢 Divano</b> <span class="small" style="color:var(--yellow)">annuncio</span><div style="margin-top:3px">${esc(n.msg||'')}</div>`:n.type==='newep'?`<b>📺 Nuovo episodio oggi</b><div style="margin-top:3px">${esc(n.msg||'')}</div>`:`<b>${esc(p.username||'Qualcuno')}</b>`}${n.type==='message'?` ti ha scritto<div class="small" style="margin-top:3px">${esc(n.msg||'')}</div>`:n.type==='rcomment'?` ha commentato la tua recensione<div class="small" style="margin-top:3px">${esc(n.msg||'')}</div>`:''}${n.type==='announce'||n.type==='newep'||n.type==='message'||n.type==='rcomment'?'':k?` e ${k===1?'<b>'+esc((n.others[0].profiles||{}).username||'un altro')+'</b>':'altri <b>'+k+'</b>'} ${GTXT[n.type]}`:' '+(NTXT[n.type]||'')}<div class="small">${ago(n.created_at)}</div></div></button>`}).join('')}</div>`:'<div class="msg">Nessuna notifica per ora.</div>');
+  sheet('Notifiche',groups.length?`<div class="lists">${groups.map(n=>{const p=n.profiles||{},k=n.others.length;return `<button class="calr ${n.read?'':'me'}" data-notif="${esc(n.id)}">${n.type==='newep'?'<span class="nep">📺</span>':pAvatar(p,'sm')}<div style="flex:1;text-align:left">${n.type==='announce'?`<b>📢 Divano</b> <span class="small" style="color:var(--yellow)">annuncio</span><div style="margin-top:3px">${esc(n.msg||'')}</div>`:n.type==='newep'?`<b>📺 Nuovo episodio oggi</b><div style="margin-top:3px">${esc(n.msg||'')}</div>`:`<b>${esc(p.username||'Qualcuno')}</b>`}${n.type==='message'?` ti ha scritto<div class="small" style="margin-top:3px">${esc(n.msg||'')}</div>`:n.type==='rcomment'?` ha commentato la tua recensione<div class="small" style="margin-top:3px">${esc(n.msg||'')}</div>`:''}${n.type==='announce'||n.type==='newep'||n.type==='message'||n.type==='rcomment'?'':k?` e ${k===1?'<b>'+esc((n.others[0].profiles||{}).username||'un altro')+'</b>':'altri <b>'+k+'</b>'} ${GTXT[n.type]}`:' '+(NTXT[n.type]||'')}<div class="small">${ago(n.created_at)}</div></div></button>`}).join('')}</div>`:'<div class="msg">Nessuna notifica per ora.</div>');
   if(nUnread){try{await sb('notifications?user_id=eq.'+uid()+'&read=eq.false',{method:'PATCH',body:{read:true},prefer:'return=minimal'});notifs.forEach(n=>n.read=true);nUnread=0;drawHud()}catch(e){}}}
 function notifGo(id){const n=notifs.find(x=>x.id===+id);if(!n||n.type==='announce')return;$('#lSheet').classList.remove('open');
   if(n.type==='newep'){openDetail('tv',n.post_id);return}
@@ -3381,7 +3382,7 @@ const moreBtn=(kind,id,user,preview)=>`<button class="like" data-more="${kind}|$
 async function reportsHtml(){if(!isAdm)return '';try{const r=await sb('reports?select=*&order=created_at.desc&limit=50');
   return `<div class="card"><div class="ct">Segnalazioni (amministratore) · ${r.length}</div>${r.length?r.map(x=>`<div class="cm"><div style="flex:1"><div class="small">${{post:'Post',comment:'Commento episodio',post_comment:'Commento a un post',user:'Utente'}[x.kind]} · ${ago(x.created_at)}</div>
     <div class="cmb">${esc(x.preview||'')}</div><div class="small" style="color:var(--pink)">${esc(x.reason||'')}</div>
-    <div class="row" style="margin:6px 0 0">${x.kind!=='user'?`<button class="like" data-adel="${x.kind}|${x.target_id}|${x.id}">Elimina contenuto</button>`:''}${x.target_user?`<button class="like" data-user="${x.target_user}">Vedi utente</button>`:''}${x.target_user?`<button class="like" data-aban="${x.target_user}" style="color:var(--pink)">🚫 Escludi utente</button>`:''}<button class="like" data-rdis="${x.id}">Ignora</button></div></div></div>`).join(''):'<div class="small">Nessuna segnalazione.</div>'}</div>`}catch(e){return ''}}
+    <div class="row" style="margin:6px 0 0">${x.kind!=='user'?`<button class="like" data-adel="${esc(x.kind)}|${x.target_id}|${x.id}">Elimina contenuto</button>`:''}${x.target_user?`<button class="like" data-user="${esc(x.target_user)}">Vedi utente</button>`:''}${x.target_user?`<button class="like" data-aban="${esc(x.target_user)}" style="color:var(--pink)">🚫 Escludi utente</button>`:''}<button class="like" data-rdis="${esc(x.id)}">Ignora</button></div></div></div>`).join(''):'<div class="small">Nessuna segnalazione.</div>'}</div>`}catch(e){return ''}}
 
 // privacy
 const CONTACT='divanoserietv@gmail.com';
@@ -3713,7 +3714,7 @@ document.addEventListener('submit',async ev=>{ev.preventDefault();
       const post=ev.target.closest('.post'),box=post.querySelector('.pcomms');post.querySelector('[data-pcomm]').textContent='Commenti '+feedCC[pid];box.hidden=true;openPostComments(pid,box)}catch(e){toast('Non riesco a commentare, riprova')}return}
   if(ev.target.id==='fSearch'){const q=$('#fQ').value.trim(),el=$('#fRes');if(q.length<2){el.innerHTML='<div class="small">Scrivi almeno 2 lettere.</div>';return}
     el.innerHTML='<div class="small">Cerco…</div>';try{await myFriends();const r=await sb('profiles?select=id,username,avatar,frame,photo,style,level&username=ilike.*'+encodeURIComponent(q.replace(/[*,()]/g,''))+'*&limit=20');
-      el.innerHTML=r.filter(p=>p.id!==uid()).map(p=>`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${p.id}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level}</div></button>${friendBtn(p.id)}</div>`).join('')||'<div class="small">Nessun utente trovato.</div>'}catch(e){el.innerHTML='<div class="small">Ricerca non disponibile.</div>'}return}
+      el.innerHTML=r.filter(p=>p.id!==uid()).map(p=>`<div class="calr">${pAvatar(p,'sm')}<button style="flex:1;text-align:left" data-user="${esc(p.id)}"><div style="font-weight:600">${uname(p)}</div><div class="small">Livello ${p.level}</div></button>${friendBtn(p.id)}</div>`).join('')||'<div class="small">Nessun utente trovato.</div>'}catch(e){el.innerHTML='<div class="small">Ricerca non disponibile.</div>'}return}
   if(ev.target.id==='authForm'){const st=$('#authSt'),mail=$('#auMail').value.trim(),pass=$('#auPass').value;st.textContent='Un attimo…';st.style.color='';
     try{if(authMode==='up'){const un=$('#auUser').value.trim();if(!/^[A-Za-z0-9_.]{3,20}$/.test(un))throw new Error('Nome utente: da 3 a 20 caratteri, solo lettere, numeri, _ e punto.');if(!$('#auAge').checked)throw new Error('Per iscriverti spunta la casella: serve avere almeno 14 anni.');me.age14=today();persistLocal();await signUp(mail,pass,un)}else await signIn(mail,pass);
       await loadSafety();checkNotif();$('#lSheet').classList.remove('open');go('profile');toast(myProf?'Benvenuto, '+myProf.username+'!':'Accesso fatto');afterAuthTutorial()}catch(e){st.textContent=authErr(e.message);st.style.color='var(--pink)';if(uid()){$('#lSheet').classList.remove('open');go('profile')}}return}
