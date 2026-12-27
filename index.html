@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-ggwCupehM2LqH5kP7fIljM0e4cjKGRBTACNOOuX+v5Q='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-r3f7R1FgLeumSZrxG9NMwPh0Iz72UFGsu3RiOVWhCmQ='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -724,6 +724,11 @@ html.locked,html.locked body{overflow:hidden}
 .igbtn.fb{border-color:rgba(80,140,255,.55);background:linear-gradient(135deg,rgba(60,120,255,.16),rgba(176,77,255,.10));box-shadow:0 0 12px rgba(60,120,255,.18)}.igbtn.fb svg{color:#6ea2ff}
 .socrow,.socrow.wide{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;max-width:380px;margin:0 auto}.socrow .igbtn,.socrow.wide .igbtn{flex:1;min-width:0;justify-content:center;padding:9px 4px;font-size:13px;gap:5px}.socrow .igbtn svg{width:16px;height:16px}
 .fbbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:10px;padding:13px 16px;border-radius:14px;border:0;background:#1877F2;color:#fff;font:600 16px/1.2 inherit;font-family:inherit;cursor:pointer;box-shadow:0 0 16px rgba(24,119,242,.35)}
+.pk-later{display:block;width:100%;background:none;border:0;color:#a9a2bc;font:600 14px inherit;font-family:inherit;padding:12px 0 0;cursor:pointer}
+.pkw{display:flex;gap:12px;align-items:center;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.pkw img{width:54px;height:81px;object-fit:cover;border-radius:10px;flex:none}.pkw b{line-height:1.25}
+.pkwb{display:flex;gap:6px;margin-top:8px}.pkwb button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--mute);font:600 13px inherit;font-family:inherit;white-space:nowrap}.pkwb button.on{border-color:var(--pink);color:#fff;background:rgba(255,43,214,.18)}
+.pkws{display:flex;gap:6px;align-items:center;margin-top:8px}.pkws .small{flex:none}.pkws select{flex:1;min-width:0;padding:8px 6px;font-size:14px}
+.pkr img{width:44px;height:66px}.pkri{font-size:24px}.pk-wrap .pfn{margin-bottom:14px}
 .pk-imp{display:block;margin:0 auto 12px;background:none;border:1px dashed rgba(63,240,234,.45);color:var(--ink);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.pk-imp b{color:#3ff0ea}
 .bellc{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--cyan) 45%,transparent);background:rgba(255,255,255,.04);line-height:1.4}.bellc>div{flex:1;min-width:0}.bellc .btn{flex:0 0 auto}.bellok{color:var(--cyan);font-weight:800;font-size:20px}.bellp{width:84px;aspect-ratio:2/3;object-fit:cover;border-radius:10px;display:block;margin:0 auto 10px}.bellw{color:var(--cyan);margin:4px 0}
 .agel{display:flex;gap:10px;align-items:flex-start;margin:12px 0 4px;font-size:14px;line-height:1.45;cursor:pointer}.agel input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--pink)}.agel a,.privacy a{color:var(--cyan)}.privacy h2{font-size:16px;margin:20px 0 6px}.privacy ul{margin:0 0 14px;padding-left:20px}.privacy li{margin-bottom:6px}
@@ -767,7 +772,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.41.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.42.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1111,7 +1116,7 @@ function afterChange(){
   else if(nm.length){const m=MEDALS.find(x=>x.id===nm[0]);toast('Medaglia: '+m.n+'! +'+C_MEDAL+' monete')}
   const cl=catLvs(t);if(!(t.L.l>lastLevel)&&!nm.length){const i=cl.findIndex((v,j)=>v>lastCL[j]);if(i>=0){const[c,n,ic]=KCATS[i];const nt=cTitle(c,cl[i])!==cTitle(c,lastCL[i]);toast(ic+' '+n+' livello '+cl[i]+(nt?' · nuovo soprannome: '+cTitle(c,cl[i]):''))}}
   lastLevel=t.L.l;lastMedals=new Set(t.medals);lastCL=cl;drawHud();
-  if(!uid()&&t.eps>=3&&!me.nudgeEps){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici, classifica e il Calendario dell’Avvento.','nudge_eps'),1200)}
+  if(!uid()&&t.eps>=3&&(!me.nudgeEps||typeof me.nudgeEps==='string'&&me.nudgeEps<today())){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici, classifica e il Calendario dell’Avvento.','nudge_eps'),1200)}
 }
 function drawHud(){const t=totals();$('#hud').innerHTML=`${typeof uid==='function'&&uid()&&myProf?`<button class="bell" id="bell" aria-label="Notifiche">🔔${nUnread?`<span class="badge">${nUnread>9?'9+':nUnread}</span>`:''}</button><button class="bell dmb" data-chats="1" aria-label="Messaggi${MSGN?': '+MSGN+' non letti':''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 3 9.2 10.6"/><path d="M22 3 15 21l-5.8-10.4L2 7.6z"/></svg>${MSGN?`<span class="badge">${MSGN>9?'9+':MSGN}</span>`:''}</button>`:''}${t.dayRun>=2?`<span class="fire" title="Giorni di fila">🔥${t.dayRun}</span>`:''}<span class="coin">🪙 ${t.coins}<span class="cw"> monete</span></span><span class="lvb">LV ${t.L.l}</span><button class="hudme" id="openDrawer" aria-label="Apri il menu">${avatarHtml(me.avatar,me.frame,'xs')}<span class="mlines"><span></span><span></span><span></span></span><i id="drDot" ${drTodo()?'':'hidden'}></i></button>`}
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -1620,13 +1625,12 @@ function pickWhenFree(n=0){pickWait=true;setTimeout(()=>{if(sheetKind==='pick'&&
 function starterPick(){if(!uid()||!myProf||!cloudOk||Object.keys(lib).length||me.pkAskT>Date.now()-2*864e5)return;if(new URLSearchParams(location.search).get('post')||window.VIAPROF_SKIP)return;pickWhenFree()}
 function openSeenPicker(then){me.pkAskT=Date.now();persistLocal();pickSnap.clear();pickJobs.clear();pickSaved=false;pickAdded=0;track('pick_open');pickSel=new Map();pickTab='serie';pickThen=then||null;pickQ='';sheetKind='pick';pickHinted=false;
   const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
-  s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i></i></div><button class="pk-skip" id="pkSkip">Salta</button></div>
-   <h2 class="pk-h">Cosa hai già visto?</h2>
-   <p class="pk-sub">Tocca le locandine che conosci 👆<br>Le salvo subito: puoi fermarti quando vuoi.</p>
-   <button class="pk-imp" id="openImport" type="button">📥 Hai una lista o un backup? <b>Importa da altre app</b></button>
+  s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i></i><i></i></div><button class="pk-skip" id="pkSkip">Salta</button></div>
+   <h2 class="pk-h">Cosa guardi?</h2>
+   <p class="pk-sub">Tocca quello che hai visto o stai guardando 👆<br>Ti dico io qual è il prossimo episodio.</p>
    <div class="pk-tabs" id="pkTabs">${[['serie','📺 Serie TV'],['anime','🗾 Anime'],['film','🎬 Film']].map(([k,l])=>`<button data-pk="${k}" class="${k===pickTab?'on':''}">${l}</button>`).join('')}<button class="pk-find" id="pkFind" aria-label="Cerca">🔍</button></div>
    <input class="field pk-q" id="pkQ" type="search" placeholder="Scrivi il titolo…" autocomplete="off">
-   <div id="pkGrid" class="pkgrid">${'<div class="pk-sk"></div>'.repeat(12)}</div><div style="height:120px"></div></div>
+   <div id="pkGrid" class="pkgrid">${'<div class="pk-sk"></div>'.repeat(12)}</div><button class="pk-imp" id="openImport" type="button" style="margin-top:18px">📥 Hai una lista o un backup? <b>Importa da altre app</b></button><div style="height:120px"></div></div>
    <div class="pkbar"><div class="pk-count" id="pkCount">Nessun titolo scelto</div><button class="pk-go" id="pkDone" disabled>Tocca almeno una locandina</button></div>`;
   drawPick()}
 let pickHinted=false,pickSaved=false;const pickSnap=new Map(),pickJobs=new Map();
@@ -1642,17 +1646,18 @@ async function drawPick(){const g=$('#pkGrid');if(!g)return;const tb=pickTab,q=p
       return `<button class="pk ${pickSel.has(k)?'on':''} ${had?'had':''} ${!pickHinted&&!pickSel.size&&!q&&i<3?'hint':''}" data-pki="${k}" style="animation-delay:${Math.min(i,12)*30}ms"><img loading="eager" src="${pimg(x.poster)}" alt=""><span class="pkt">${esc(x.title)}</span><span class="ck">✓</span>${!pickHinted&&!pickSel.size&&!q&&i===0?'<span class="pk-finger">👆</span>':''}</button>`}).join(''):'<div class="msg">Nessun risultato. Prova a scriverlo in un altro modo.</div>'}
   catch(e){g.innerHTML='<div class="msg">Catalogo non raggiungibile, riprova tra poco.</div>'}}
 function pkBar(){const n=pickSel.size,d=$('#pkDone'),c=$('#pkCount');if(!d||!c)return;
-  d.disabled=!n;d.classList.toggle('ready',!!n);d.textContent=n?'Ho finito ✓':'Tocca almeno una locandina';const sk=$('#pkSkip');if(sk)sk.textContent=n?'Fine':'Salta';
-  c.innerHTML=n?`✓ <b>${n}</b> ${n===1?'salvato':'salvati'}${n<3?` · ancora ${3-n} per un bel salto di livello 🚀`:' · ottimo! 🔥'}`:'Nessun titolo scelto'}
+  d.disabled=!n;d.classList.toggle('ready',!!n);d.textContent=n?'Continua ›':'Tocca almeno una locandina';const sk=$('#pkSkip');if(sk)sk.style.visibility=n?'hidden':'';
+  c.innerHTML=n?`✓ <b>${n}</b> ${n===1?'titolo scelto':'titoli scelti'}`:'Nessun titolo scelto'}
 function pickToggle(k){const x=pickItems.find(i=>i.kind+':'+i.id===k)||pickSel.get(k);if(!x)return;if(pickSel.has(k)){pickSel.delete(k);pickUndo(k)}else{pickSel.set(k,x);pickSave(k,x)}
   if(!pickHinted){pickHinted=true;$$('.pk.hint').forEach(b=>b.classList.remove('hint'));$$('.pk-finger').forEach(f=>f.remove())}
   const b=document.querySelector(`[data-pki="${k}"]`);if(b){b.classList.toggle('on',pickSel.has(k));if(pickSel.has(k)){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}}}
   pkBar()}
-async function markShowById(it){const d=await api('/tv/'+it.id);const seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);
+const pkNe=new Map(),pkAir=new Map();
+async function markShowById(it){const d=await api('/tv/'+it.id);{const ne=d.next_episode_to_air;pkNe.set('tv:'+it.id,ne&&ne.air_date&&ne.season_number>0&&ne.air_date>=today()?{d:ne.air_date,s:ne.season_number,e:ne.episode_number}:null)}const seasons=(d.seasons||[]).filter(s=>s.season_number>0&&s.episode_count>0).map(s=>[s.season_number,s.episode_count]);
   const res=await Promise.all(seasons.map(([s])=>api('/tv/'+it.id+'/season/'+s).then(x=>[s,x.episodes]).catch(()=>[s,null])));
   const k='tv:'+it.id;const e=lib[k]||(lib[k]={title:it.title,poster:it.poster,kind:'tv',cat:it.cat,eps:{},seen:false});e.eps=e.eps||{};e.notes=e.notes||{};e.seasons=seasons;e.g=(d.genres||[]).map(g=>g.name);e.want=false;
   const td=today();let n=0;for(const[s,eps]of res){if(!eps)continue;for(const ep of eps){if(ep.air_date&&ep.air_date>td)continue;const id=s+'x'+ep.episode_number;if(!e.eps[id])n++;e.eps[id]=ep.runtime||e.eps[id]||40}}
-  return n}
+  pkAir.set(k,new Set(Object.keys(e.eps)));return n}
 function guestAfterPick(){const n=pickAdded;
   if(uid())return;if(n){const t=totals();setTimeout(()=>signupNudge('🎉','Hai aggiunto '+n+(n===1?' titolo':' titoli')+' · livello '+t.lv+'!','Registrati gratis per salvarli: senza account restano solo su questo telefono. Poi segna gli episodi nuovi, sfida gli amici al quiz e apri il regalo di oggi 🎁','nudge_pick'),900)}
   else{try{if(advNow().phase==='on')setTimeout(openAdv,400)}catch(e){}}}
@@ -1668,7 +1673,47 @@ function pickBack(k,o){if(o)lib[k]=JSON.parse(o);else delete lib[k];persist()}
 function pickUndo(k){if(!pickJobs.has(k))pickBack(k,pickSnap.get(k))}
 async function pickDone(){const btn=$('#pkDone');if(btn){btn.disabled=true;btn.textContent='Un attimo…'}
   await Promise.race([Promise.all([...pickJobs.values()]),new Promise(ok=>setTimeout(ok,12000))]);
-  const n=pickSel.size;pickAdded=n;closePick();if(!n)return;afterChange();toast('Fatto! '+n+(n===1?' titolo salvato':' titoli salvati')+' nella tua Libreria')}
+  const n=pickSel.size;pickAdded=n;if(!n){closePick();return}
+  if(sheetKind!=='pick'||!$('#lSheet').classList.contains('open')){afterChange();return}
+  const tv=[...pickSel.keys()].filter(k=>k.startsWith('tv:')&&lib[k]&&Object.keys(lib[k].eps||{}).length);if(tv.length)pkWhere(tv);else pkReady()}
+// passo 2: a che punto sei di ogni serie
+const pkCmp=(a,b)=>{const[x,y]=a.split('x').map(Number),[z,w]=b.split('x').map(Number);return x-z||y-w};
+function pkWhere(tv){const st=new Map();for(const k of tv){const all=Object.keys(lib[k].eps).sort(pkCmp);let at='';
+    try{const o=pickSnap.get(k)?JSON.parse(pickSnap.get(k)):null,had=o?Object.keys(o.eps||{}).sort(pkCmp):[];if(had.length&&had.length<all.length)at=had[had.length-1]}catch(e){}
+    st.set(k,{full:{...lib[k].eps},all,at})}
+  const seas=x=>[...new Set(x.all.map(i=>+i.split('x')[0]))],epsOf=(x,s)=>x.all.filter(i=>+i.split('x')[0]===s).map(i=>+i.split('x')[1]);
+  const put=k=>{const x=st.get(k),e=lib[k];if(!e)return;e.eps=x.at?Object.fromEntries(Object.entries(x.full).filter(([i])=>pkCmp(i,x.at)<=0)):{...x.full};persist()};
+  const row=k=>{const x=st.get(k),e=lib[k],[cs,ce]=(x.at||'0x0').split('x').map(Number);
+    return `<div class="pkw" data-w="${esc(k)}"><img src="${pimg(e.poster)}" alt=""><div style="flex:1;min-width:0"><b>${esc(e.title)}</b>
+     <div class="pkwb"><button type="button" data-wall class="${x.at?'':'on'}">✓ ${pkNe.get(k)?'Sono in pari':'Vista tutta'}</button><button type="button" data-wat class="${x.at?'on':''}">▶ Sono a metà</button></div>
+     ${x.at?`<div class="pkws"><span class="small">Ultimo visto</span><select class="field" data-ws aria-label="Stagione">${seas(x).map(s=>`<option value="${s}" ${s===cs?'selected':''}>Stag. ${s}</option>`).join('')}</select><select class="field" data-we aria-label="Episodio">${epsOf(x,cs).map(n=>`<option value="${n}" ${n===ce?'selected':''}>Ep. ${n}</option>`).join('')}</select></div>`:''}</div></div>`};
+  const s=$('#lSheet');s.scrollTop=0;
+  s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i class="on"></i><i></i></div></div>
+   <h2 class="pk-h">A che punto sei?</h2><p class="pk-sub">Se una serie non l'hai finita, dimmi l'ultimo episodio che hai visto.</p><div id="pkW">${tv.map(row).join('')}</div><div style="height:120px"></div></div>
+   <div class="pkbar"><button class="pk-go ready" id="pkW2">Continua ›</button></div>`;
+  tv.forEach(k=>{if(st.get(k).at)put(k)});
+  const box=$('#pkW'),re=(w,k)=>{const d=document.createElement('div');d.innerHTML=row(k);w.replaceWith(d.firstElementChild)};
+  box.addEventListener('click',ev=>{const w=ev.target.closest('.pkw');if(!w)return;const k=w.dataset.w,x=st.get(k);
+    if(ev.target.closest('[data-wall]')){x.at='';put(k);re(w,k)}else if(ev.target.closest('[data-wat]')&&!x.at){x.at=x.all[0];put(k);re(w,k)}});
+  box.addEventListener('change',ev=>{const w=ev.target.closest('.pkw');if(!w)return;ev.stopPropagation();const k=w.dataset.w,x=st.get(k),sn=+w.querySelector('[data-ws]').value;
+    if(ev.target.matches('[data-ws]'))x.at=sn+'x'+epsOf(x,sn)[0];else x.at=sn+'x'+w.querySelector('[data-we]').value;put(k);re(w,k)});
+  $('#pkW2').onclick=()=>pkReady()}
+// passo 3: cosa ti dà Divano, con le tue serie
+function pkReady(){const t=totals(),ks=[...pickSel.keys()].filter(k=>lib[k]);
+  lastLevel=t.L.l;lastMedals=new Set(t.medals);lastCL=catLvs(t);if(!uid())me.nudgeEps=today();afterChange();
+  const L=ks.filter(k=>k.startsWith('tv:')).map(k=>{const e=lib[k],n0=nextEpId(e),air=pkAir.get(k),nx=n0&&(!air||air.has(n0))?n0:null,ne=pkNe.get(k);
+    return nx?{o:1,e,k,h:`Il prossimo è <b>S${nx.split('x')[0]} E${nx.split('x')[1]}</b>`,i:'▶️'}:ne?{o:0,e,k,h:neTxt(ne),i:'🔔'}:{o:2,e,k,h:n0?'Sei in pari':'Vista tutta',i:'✅'}}).sort((a,b)=>a.o-b.o);
+  const act=L.filter(x=>x.o<2).length,g=!uid(),ask=!g&&L.length&&!pushActive()&&pushOk()&&Notification.permission==='default',s=$('#lSheet');s.scrollTop=0;
+  s.innerHTML=`<div class="pk-wrap"><div class="pk-head"><div class="pk-step"><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+   <h2 class="pk-h">Il tuo Divano è pronto</h2><p class="pk-sub">${act?'Da ora il segno lo tengo io:':'Ecco da dove parti:'}</p>
+   ${pfNumsHtml(pfNums(t.minutes,t.eps,t.films,0))}
+   ${L.slice(0,6).map(x=>`<div class="pkw pkr"><img src="${pimg(x.e.poster)}" alt=""><div style="flex:1;min-width:0"><b>${esc(x.e.title)}</b><div class="small">${x.h}</div></div><span class="pkri">${x.i}</span></div>`).join('')}${L.length>6?`<div class="small" style="text-align:center">e altre ${L.length-6} nella tua Libreria</div>`:''}
+   <div style="height:190px"></div></div>
+   <div class="pkbar" style="margin-top:-180px">${g?`<div class="pk-count">${INAPP?`⚠️ Sei dentro ${inappName()}: se lo chiudi, <b>si perde tutto</b>`:'Senza account resta solo su questo telefono'}</div><button class="pk-go ready" id="pkSave">Salva gratis il mio Divano</button><button class="pk-later" id="pkGo">Continua senza account</button>`
+     :ask?`<button class="pk-go ready" id="pkBell">🔔 Avvisami quando escono</button><button class="pk-later" id="pkGo">Vai alla mia Libreria</button>`:`<button class="pk-go ready" id="pkGo">Vai alla mia Libreria</button>`}</div>`;
+  if(g){track('nudge_pick');if(INAPP)try{sessionStorage.dv_save_n=1}catch(e){}}
+  const end=()=>{pickThen=null;closePick();go('mine')};
+  $('#pkGo').onclick=end;const sv=$('#pkSave');if(sv)sv.onclick=()=>{track('nudge_go');end();openAuth('up')};const bl=$('#pkBell');if(bl)bl.onclick=()=>{track('push_yes');end();pushOn()}}
 
 // avviso nuova versione
 let newVer=null;
