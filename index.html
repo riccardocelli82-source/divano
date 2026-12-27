@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-/bf5vDVCoIGDEvr3v98VkwurGrqhLFaHKZEuwTqZPxs='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-vuzT/V1/0Ez+JKsJyrYaHP5MIrmXvgjCaFaLlRjnai8='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -744,7 +744,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.36.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.37.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1194,18 +1194,19 @@ async function loadTop10(){const box=$('#top10');if(!box)return;const k=t10k();
 // ---------- 6.20: calendario anime (AniList) ----------
 let ACK='week',ACD=null;const ACC={};
 const AL_SEAS=['WINTER','SPRING','SUMMER','FALL'],AL_SIT={WINTER:'Inverno',SPRING:'Primavera',SUMMER:'Estate',FALL:'Autunno'};
-function nextSeason(){const d=new Date();let i=Math.floor(d.getMonth()/3)+1,y=d.getFullYear();if(i>3){i=0;y++}return{s:AL_SEAS[i],y}}
+const AL_EMO={WINTER:'❄️',SPRING:'🌸',SUMMER:'☀️',FALL:'🍂'};
+function nextSeason(n=1){const d=new Date();let i=Math.floor(d.getMonth()/3)+n,y=d.getFullYear();if(i>3){i=0;y++}return{s:AL_SEAS[i],y}}
 const alTitle=m=>(m.title&&(m.title.english||m.title.romaji))||'';
 async function acalData(k){if(ACC[k])return ACC[k];
   if(k==='week'){const a=Math.floor(weekStart()/1000),b=a+7*86400;let out=[];
     for(let p=1;p<=5;p++){const d=await al(`query($a:Int,$b:Int,$p:Int){Page(page:$p,perPage:50){pageInfo{hasNextPage} airingSchedules(airingAt_greater:$a,airingAt_lesser:$b,sort:TIME){airingAt episode media{id title{romaji english} coverImage{large} isAdult popularity countryOfOrigin format}}}}`,{a,b,p});
       out=out.concat(d.Page.airingSchedules);if(!d.Page.pageInfo.hasNextPage)break}
     return ACC[k]=out.filter(x=>x.media&&!x.media.isAdult&&x.media.countryOfOrigin==='JP'&&(x.media.popularity||0)>=3000&&x.media.format!=='MOVIE').map(x=>({id:x.media.id,title:alTitle(x.media),poster:(x.media.coverImage||{}).large||'',ep:x.episode,at:x.airingAt*1000}))}
-  const ns=nextSeason();const d=await al(`query($s:MediaSeason,$y:Int){Page(perPage:40){media(season:$s,seasonYear:$y,type:ANIME,sort:POPULARITY_DESC,isAdult:false,countryOfOrigin:"JP",format_in:[TV,TV_SHORT,ONA]){id title{romaji english} coverImage{large} startDate{year month day}}}}`,{s:ns.s,y:ns.y});
+  const ns=nextSeason(k==='cur'?0:1);const d=await al(`query($s:MediaSeason,$y:Int){Page(perPage:40){media(season:$s,seasonYear:$y,type:ANIME,sort:POPULARITY_DESC,isAdult:false,countryOfOrigin:"JP",format_in:[TV,TV_SHORT,ONA]){id title{romaji english} coverImage{large} startDate{year month day}}}}`,{s:ns.s,y:ns.y});
   return ACC[k]=d.Page.media.map(m=>({id:m.id,title:alTitle(m),poster:(m.coverImage||{}).large||'',sd:m.startDate||{}}))}
 const acTile=(x,sub)=>`<button class="it ac" data-alid="${esc(x.id)}" data-alt="${esc(x.title)}" aria-label="${esc(x.title)}"><div class="p">${x.poster?`<img loading="lazy" src="${esc(x.poster)}" alt="">`:`<div class="noimg">${esc(x.title)}</div>`}</div><div class="t">${esc(x.title)}</div><div class="s">${sub}</div></button>`;
-async function loadACal(){const box=$('#acal');if(!box)return;const ns=nextSeason();
-  const head=`<div class="t10h"><h2>📅 Calendario anime</h2><div class="t10tabs">${[['week','📅 Questa settimana'],['next','🌸 '+AL_SIT[ns.s]+' '+ns.y]].map(([k,l])=>`<button class="rchip ${ACK===k?'on':''}" data-ack="${k}">${l}</button>`).join('')}</div></div>`;
+async function loadACal(){const box=$('#acal');if(!box)return;const sl=n=>{const x=nextSeason(n);return AL_EMO[x.s]+' '+AL_SIT[x.s]+' '+x.y};
+  const head=`<div class="t10h"><h2>📅 Calendario anime</h2><div class="t10tabs">${[['week','📅 Questa settimana'],['cur',sl(0)],['next',sl(1)]].map(([k,l])=>`<button class="rchip ${ACK===k?'on':''}" data-ack="${k}">${l}</button>`).join('')}</div></div>`;
   box.innerHTML=head+'<div class="grid">'+Array.from({length:4},()=>'<div class="it"><div class="p sk"></div></div>').join('')+'</div>';
   try{const L=await acalData(ACK);if(!$('#acal'))return;let body='';
     if(ACK==='week'){const ws=weekStart(),td=(new Date().getDay()+6)%7;if(ACD===null)ACD=td;const DN=['Lun','Mar','Mer','Gio','Ven','Sab','Dom'];
