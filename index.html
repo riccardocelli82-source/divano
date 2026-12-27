@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-U89LHnopZ5wrHSpJ+cUilzpouVZiz7Q2b8qfCUwS0uw='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-I8oFtvi4h1eptOdeYP9pIZn+x9TmqC+NSmNonPu5Ifc='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -288,6 +288,15 @@ textarea{width:100%;min-height:76px;border-radius:12px;border:1px solid var(--li
 select.field{appearance:auto}
 @media(max-width:420px){.quick{gap:8px}.qc{padding:10px}.qc b{font-size:14px}}
 .pcard{position:relative}
+.pf .cover{height:118px}.pf .pbtn{display:flex;gap:8px;margin-top:12px}.pf .pbtn .btn{flex:1;padding-left:8px;padding-right:8px;font-size:14px}
+.pfl{display:block;width:100%;padding:0;text-align:left;margin-top:14px;color:var(--ink)}.pfl span{display:flex;justify-content:space-between;gap:10px;font-size:14px}.pfl .clbar{height:8px}.pfl .clbar i{background:linear-gradient(90deg,var(--pink),var(--cyan))}
+.pfn{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:16px}.pfn div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 6px;text-align:center}.pfn b{display:block;font:800 18px/1.2 Unbounded,sans-serif}.pfn span{font-size:13px;color:var(--mute)}
+.pfh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}.pfh .linkbtn{text-decoration:none;font-weight:600;white-space:nowrap}
+.pft{font:600 18px/1.4 Unbounded,sans-serif;margin:8px 0 14px}.pft b{color:var(--cyan)}.pft i{font-style:normal;color:var(--pink)}
+.pfb{display:flex;gap:3px;height:12px}.pfb i{border-radius:4px;min-width:4px}.pfk{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--mute)}.pfk i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.pfk b{color:var(--ink)}
+.pfg{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.pfg span{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;font-weight:600}
+.pfr{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin-top:12px}.pfr::-webkit-scrollbar{display:none}.pfr .it{flex:0 0 84px;width:84px;padding:0}
+.pfm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px;width:100%;color:var(--ink)}.pfm div{text-align:center;font-size:12px;line-height:1.25}.pfm i{display:block;font-style:normal;font-size:32px;line-height:1.3}
 .cover{display:block;width:100%;padding:0;text-align:left}
 .chipbtn{position:absolute;left:10px;top:10px;z-index:2;background:rgba(11,9,18,.75);border:1px solid var(--line);border-radius:14px;padding:4px 10px;font-size:13px;font-weight:600;color:var(--ink)}
 .gear{position:absolute;top:10px;right:10px;background:rgba(11,9,18,.75);border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-size:13px;font-weight:600;z-index:2}
@@ -748,7 +757,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.38.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.39.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -1931,39 +1940,52 @@ function openSettings(){sheetKind='settings';setTimeout(refreshSheetAdm,0);
   <div class="ver">Divano · versione ${VERSION}</div>${TMDB_NOTE}`)}
 function refreshSheetAdm(){if(sheetKind==='settings'&&isAdm)loadAdmin();if(sheetKind==='settings'&&isAdm)reportsHtml().then(x=>{const b=$('#admBox');if(b)b.innerHTML=x})}
 function refreshSheet(){const s=$('#lSheet');if(!s.classList.contains('open'))return;const y=s.scrollTop;({avatar:openAvatarSheet,cover:openCoverSheet,vetrina:openVetrinaSheet,settings:openSettings,notif:openNotif,wrapped:openWrapped,privacy:openPrivacy})[sheetKind]?.();refreshSheetAdm();s.scrollTop=y}
+function lvInfoHtml(o){const L=o.L;return `<div class="card"><div class="big"><div class="ring" style="background:conic-gradient(var(--cyan) ${L.next?L.cur/L.next*360:360}deg,var(--line) 0)"><div>${L.l}</div></div>
+    <div style="flex:1;min-width:150px"><div style="font:600 19px Unbounded,sans-serif">${titleOf(L.l)}</div><div class="small">${leagueOf(L.l).ic} Lega ${leagueOf(L.l).n}</div><div class="small">${L.next?`${L.cur} / ${L.next} XP per il livello ${L.l+1}`:'Livello massimo raggiunto'}</div>${nextTitleLv(L.l)?`<div class="small">Prossimo soprannome al livello ${nextTitleLv(L.l)}: <b style="color:var(--ink)">${titleOf(nextTitleLv(L.l))}</b></div>`:''}</div></div>
+    <div class="small" style="margin-top:12px">Ogni episodio vale ${XP_EP} XP, ogni film ${XP_FILM} XP, ogni capitolo ${XP_CH} XP (novel ${XP_NCH} XP).</div></div>
+    <div class="card"><div class="ct">Tutti i soprannomi</div><div class="titles">${TITLES.map((n,i)=>`<div class="${L.l>=lvOfIdx(i)?'on':''}"><span class="small">Liv. ${lvOfIdx(i)}</span><b>${n}</b></div>`).join('')}</div></div>`}
+// quando hai toccato l'ultima volta un titolo (episodi, film o capitoli)
+const pfLast=e=>Math.max(lastAct(e),+new Date(e.fd||0)||0,+new Date(e.ld||0)||0);
+const pfN=e=>e.kind==='tv'?Object.keys(e.eps||{}).length:e.kind==='manga'?(e.ch||0)+(e.nch||0):(e.seen?1:0);
+const pfTile=([k,e],sub)=>`<button class="it" data-k="${esc(e.kind)}" data-id="${esc(k.split(':')[1])}" aria-label="${esc(e.title)}"><div class="p">${e.poster?`<img loading="lazy" src="${esc(pimg(e.poster))}" alt="">`:`<div class="noimg">${esc(e.title)}</div>`}</div>${sub?`<div class="s">${esc(sub)}</div>`:''}</button>`;
+function pfTaste(o){const C=KCATS.map(([c,n,,col])=>[n,o[c],col]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]),tot=C.reduce((a,x)=>a+x[1],0),gs=Object.entries(o.genres).filter(g=>g[0]&&!/^anima/i.test(g[0])).sort((a,b)=>b[1]-a[1]).slice(0,4);if(!tot)return '';
+  const p=x=>Math.round(x[1]/tot*100),w={'Serie TV':'serie TV',Anime:'anime',Film:'film',Manga:'manga'};
+  const one=p(C[0])>=85?`Quasi solo <b>${w[C[0][0]]}</b>`:C[1]&&p(C[0])-p(C[1])<=10?`Metà <b>${w[C[0][0]]}</b>, metà <b>${w[C[1][0]]}</b>`:`Soprattutto <b>${w[C[0][0]]}</b>`;
+  return `<div class="card"><div class="pfh"><div class="ct" style="margin:0">I miei gusti</div><button class="linkbtn" data-dr="stats">Statistiche ›</button></div>
+   <div class="pft">${one}${gs[0]?`.<br>Genere preferito: <i>${esc(gs[0][0])}</i>`:''}</div>
+   <div class="pfb">${C.map(x=>`<i style="flex:${x[1]};background:${x[2]}"></i>`).join('')}</div><div class="pfk">${C.map(x=>`<span><i style="background:${x[2]}"></i>${x[0]} <b>${p(x)||'<1'}%</b></span>`).join('')}</div>
+   ${gs.length>1?`<div class="pfg">${gs.slice(1).map(g=>`<span>${esc(g[0])}</span>`).join('')}</div>`:''}</div>`}
 function drawProfile(){
-  const o=totals(),L=o.L,max=Math.max(o.serie,o.anime,o.film,1);
-  const bar=(n,c,col)=>`<div class="row" style="justify-content:space-between;margin:12px 0 0"><span>${n}</span><span class="small">${c} XP</span></div><div class="bar"><i style="width:${Math.round(c/max*100)}%;background:${col};box-shadow:0 0 8px ${col}"></i></div>`;
-  const favs=favTally();
+  const o=totals(),L=o.L,favs=favTally(),me1=uid()&&myProf;
+  const all=Object.entries(lib).filter(([,e])=>e&&pfN(e)>0),sh=me.show.filter(k=>lib[k]),auto=!sh.length;
+  const top=auto?all.filter(([,e])=>e.poster).sort((a,b)=>pfN(b[1])-pfN(a[1])).slice(0,3):sh.map(k=>[k,lib[k]]);
+  const rec=all.filter(([,e])=>pfLast(e)).sort((a,b)=>pfLast(b[1])-pfLast(a[1])).slice(0,10);
+  const fmt=n=>n>=10000?Math.round(n/1000)+'k':n.toLocaleString('it-IT');
+  const nums=[(()=>{const a=fmtTime(o.minutes).split(' ');return [o.minutes?a[0]:'',a[1]+' di visione']})(),[o.eps?fmt(o.eps):'',o.eps===1?'episodio':'episodi'],[o.films?fmt(o.films):'','film'],[o.chapters?fmt(o.chapters):'',o.chapters===1?'capitolo':'capitoli']].filter(x=>x[0]);
+  const med=MEDALS.filter(m=>o.medals.includes(m.id)).slice(-4).reverse();
   $('#main').innerHTML=`
-  <div class="pcard"><button class="cover" id="editCover" aria-label="Cambia copertina">${coverHtml(me.cover)}<span class="chipbtn">Cambia copertina</span></button>
+  <div class="pcard pf"><button class="cover" id="editCover" aria-label="Cambia copertina">${coverHtml(me.cover)}<span class="chipbtn">Cambia copertina</span></button>
    <button class="gear" id="openSettings" aria-label="Impostazioni">⚙ Impostazioni</button>
    <div class="pinfo"><button id="editAvatar" class="avbtn" aria-label="Cambia immagine del profilo">${avatarHtml()}<span class="pen">✎</span></button><div class="pname">${uname({},true)}</div>
-   ${titleBadge(L.l)}<div class="small" style="color:var(--cyan)">Livello ${L.l} · ${o.medals.length} medaglie · ${o.eps} episodi · ${fmtTime(o.minutes)} guardati${uid()?`<span class="fcnt" data-fc="${uid()}"></span>`:''}</div>${legendBadge(o.minutes)}
-   ${me.bio?`<div class="bio">${esc(me.bio)}</div>`:(editing?'':`<button class="bioadd" id="editBio">✏️ Scrivi qualcosa su di te</button>`)}
+   ${titleBadge(L.l)}${legendBadge(o.minutes)}${me1?`<div class="small" style="color:var(--cyan);margin-top:6px"><span class="fcnt" data-fc="${uid()}"></span></div>`:''}
+   ${me.bio&&!editing?`<div class="bio">${esc(me.bio)}</div>`:''}
    ${editing?`<div style="margin-top:12px"><label class="small" for="nmIn">Nome</label><input class="field" id="nmIn" maxlength="24" placeholder="Come ti chiami?" value="${esc(me.name)}">
      <label class="small" for="bioIn" style="display:block;margin-top:10px">Bio</label><textarea id="bioIn" maxlength="160" placeholder="Es. Divoratore di anime, fan delle serie crime">${esc(me.bio)}</textarea></div>`:''}
-   <div class="row"><button class="btn ghost" id="edit">${editing?'Salva':'Modifica nome e bio'}</button></div>${uid()&&myProf?`<div class="frbox" data-frow="${uid()}" data-fname="${esc(myProf.username)}"></div>`:''}
-   <div class="row" style="justify-content:space-between;margin:14px 0 0"><div class="ct" style="margin:0">In vetrina</div><button class="like" id="editVetrina">Modifica</button></div>
-   <div class="small">I tuoi 3 titoli preferiti, visibili a tutti.</div>
-   <div class="vetrina">${[0,1,2].map(i=>{const e=lib[me.show[i]];return e?`<button class="p it" data-k="${esc(e.kind)}" data-id="${me.show[i].split(':')[1]}" style="padding:0">${e.poster?`<img src="${pimg(e.poster)}" alt="">`:esc(e.title)}</button>`:'<button class="p" data-addvet="1">+ Aggiungi</button>'}).join('')}</div></div></div>
-  <div class="card"><div class="big">
-    <div class="ring" style="background:conic-gradient(var(--cyan) ${L.next?L.cur/L.next*360:360}deg,var(--line) 0)"><div>${L.l}</div></div>
-    <div><div style="font:600 19px Unbounded,sans-serif">Livello ${L.l}</div><div class="small" style="color:var(--yellow);font-weight:600">${titleOf(L.l)}</div><div class="small">${leagueOf(L.l).ic} Lega ${leagueOf(L.l).n}</div>
-    <div class="small">${L.next?`${L.cur} / ${L.next} XP per il livello ${L.l+1}`:'Livello massimo raggiunto'}</div>
-    <div class="small">Ogni episodio vale ${XP_EP} XP, ogni film ${XP_FILM} XP, ogni capitolo ${XP_CH} XP (novel ${XP_NCH} XP).</div>${nextTitleLv(L.l)?`<div class="small">Prossimo soprannome al livello ${nextTitleLv(L.l)}: <b style="color:var(--ink)">${titleOf(nextTitleLv(L.l))}</b></div>`:''}</div></div>
-    <details style="margin-top:12px"><summary class="small" style="cursor:pointer">Tutti i soprannomi</summary><div class="titles">${TITLES.map((n,i)=>`<div class="${L.l>=lvOfIdx(i)?'on':''}"><span class="small">Liv. ${lvOfIdx(i)}</span><b>${n}</b></div>`).join('')}</div></details>
-    ${(()=>{const M=Object.values(lib).filter(e=>e&&e.kind==='manga'),cm=M.filter(e=>!e.nov).reduce((a,e)=>a+(e.ch||0),0),cn=M.filter(e=>e.nov).reduce((a,e)=>a+(e.nch||0),0),vn=M.filter(e=>e.nov).reduce((a,e)=>a+(e.ch||0),0),fmt=n=>n>=10000?Math.round(n/1000)+'k':n>=1000?(n/1000).toFixed(1).replace('.',',')+'k':n;
-  return `<div class="stats st6" style="margin-top:16px"><div><b>${fmt(o.eps)}</b><span class="small">episodi</span></div><div><b>${fmt(o.films)}</b><span class="small">film</span></div><div><b>${fmt(cm)}</b><span class="small">capitoli manga</span></div><div><b>${fmt(cn)}</b><span class="small">capitoli novel${vn?' · '+vn+' vol.':''}</span></div><div><b>${fmt(o.xp)}</b><span class="small">XP</span></div><div><b>${fmt(o.coins)}</b><span class="small">monete</span></div></div>`})()}
-  </div>
-  <div class="card"><div class="ct">I tuoi personaggi preferiti</div>
-    ${favs.length?`<div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${esc(FACE+f.p)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div>`
-    :'<div class="small">Quando segni un episodio, scegli il personaggio preferito: comparirà qui.</div>'}</div>
-  ${uid()&&myProf?'<div id="myRevs"></div><h2 style="margin-top:22px">I tuoi post</h2><div id="myPosts"></div>':''}
-  <button class="qbanner" id="openWrapped" style="border-color:var(--pink)"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo ${new Date().getFullYear()} su Divano</b><span class="small" style="display:block;color:var(--ink)">Il riepilogo del tuo anno: serie, ore, generi e personaggi. Da condividere!</span></span></button>
+   <button class="pfl" data-dr="lv"><span><b>Livello ${L.l}</b><span class="small">${L.next?`${L.cur} / ${L.next} XP`:'Massimo'} ›</span></span><span class="clbar"><i style="width:${L.next?Math.round(L.cur/L.next*100):100}%"></i></span></button>
+   <div class="pbtn"><button class="btn ${editing?'':'ghost'}" id="edit">${editing?'Salva':me.bio?'✏️ Modifica':'✏️ Nome e bio'}</button>${me1&&!editing?`<button class="btn ghost" data-user="${uid()}">👁️ Come ti vedono</button>`:''}</div>
+   ${me1?`<div class="frbox" data-frow="${uid()}" data-fname="${esc(myProf.username)}"></div>`:''}</div></div>
+  ${nums.length?`<div class="pfn">${nums.map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('')}</div>`:`<div class="card" style="text-align:center"><div style="font-size:40px">🍿</div><div class="ct">Il tuo profilo si riempie da solo</div><div class="small" style="margin-bottom:12px">Segna quello che hai già visto: qui compaiono i tuoi gusti, le ore passate a guardare e i tuoi preferiti.</div><button class="btn" id="openPick" style="width:100%">Aggiungi i primi titoli</button></div>`}
+  ${top.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">${auto?'I miei più visti':'I miei preferiti'}</div><button class="linkbtn" id="editVetrina">${auto?'Scegli i preferiti ›':'Modifica ›'}</button></div>
+   <div class="vetrina">${top.map(x=>`<button class="p it" data-k="${esc(x[1].kind)}" data-id="${esc(x[0].split(':')[1])}" aria-label="${esc(x[1].title)}" style="padding:0">${x[1].poster?`<img src="${esc(pimg(x[1].poster))}" alt="">`:esc(x[1].title)}</button>`).join('')}${!auto&&top.length<3?'<button class="p" data-addvet="1">+ Aggiungi</button>'.repeat(3-top.length):''}</div></div>`:''}
+  ${pfTaste(o)}
+  ${rec.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">Visti di recente</div><button class="linkbtn" data-go="mine">Libreria ›</button></div><div class="pfr">${rec.map(x=>pfTile(x,ago(new Date(pfLast(x[1])).toISOString()))).join('')}</div></div>`:''}
+  ${med.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">Medaglie <span class="small">${o.medals.length} su ${MEDALS.length}</span></div><button class="linkbtn" data-dr="med">Tutte ›</button></div><button class="pfm" data-dr="med">${med.map(m=>`<div><i>${m.ic}</i>${esc(m.n)}</div>`).join('')}</button></div>`:''}
+  ${favs.length?`<div class="card"><div class="ct">Personaggi preferiti</div><div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${esc(FACE+f.p)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div></div>`:''}
+  ${nums.length?`<button class="qbanner" id="openWrapped" style="border-color:var(--pink)"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo ${new Date().getFullYear()} su Divano</b><span class="small" style="display:block;color:var(--ink)">Il riepilogo del tuo anno, da condividere</span></span></button>`:''}
   ${accountHtml()}
+  ${me1?'<div id="myRevs"></div><h2 style="margin-top:22px">I tuoi post</h2><div id="myPosts"></div>':''}
   ${TMDB_NOTE}`;
-  if(uid()&&myProf){loadWall('#myPosts',uid());loadProfRevs(uid(),'myRevs')}
+  if(me1){loadWall('#myPosts',uid());loadProfRevs(uid(),'myRevs')}
   fillCounts($('#main'));fillFriendRows($('#main'));showUserCount('#ucAuth');
 }
 const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o))));
@@ -2481,7 +2503,7 @@ function openAuth(mode,src){if(uid()&&myProf){go('profile');return}if(uid()&&!my
   setTimeout(()=>{const f=$(authMode==='in'?'#auMail':'#auUser');if(f)f.focus({preventScroll:true})},350)}
 function accountHtml(){
   if(uid()&&myProf)return `<div class="card"><div class="ct">🔗 Condividi e invita</div><div class="small">Sei dentro come <b style="color:var(--ink)">${esc(myProf.username)}</b>. I tuoi progressi si salvano online in automatico.</div>${tmpName()?'<div class="small" style="margin-top:8px;color:var(--yellow)">È un nome provvisorio: scegline uno tuo, così gli amici ti trovano.</div>':''}<div class="row"><button class="btn ${tmpName()?'':'ghost'}" data-ren="1">✏️ Cambia nome utente</button></div>
-    <div class="row"><button class="btn ghost" data-user="${uid()}">Vedi il mio profilo pubblico</button><button class="btn ghost" id="invite">Invita un amico</button></div>
+    <div class="row"><button class="btn ghost" id="invite">Invita un amico</button></div>
     <div class="plink"><span class="small">Il tuo link</span><b>divano.app/@${esc(myProf.username)}</b><button class="btn" id="shareProf">🔗 Condividi</button></div></div>`;
   if(uid()&&!myProf)return `<div class="card"><div class="ct">Scegli il tuo nome utente</div><form id="unForm"><input class="field" id="unIn" maxlength="20" placeholder="es. riccardo_82" autocomplete="off"><div class="row"><button class="btn" type="submit">Conferma</button><span class="small" id="authSt"></span></div></form><div class="small" style="margin-top:8px">Sei dentro come ${esc((sess&&sess.user&&sess.user.email)||"")}. Non sei tu? <button data-dout="1" type="button" style="background:none;border:0;color:var(--cy,#3ff0ea);text-decoration:underline;padding:0;font:inherit;cursor:pointer">Esci</button></div></div>`;
   return '';}
@@ -3210,6 +3232,7 @@ function closeDrawer(nav){const d=$('#drawer');if(!d||!d.classList.contains('ope
 function openDrSheet(k){const t=totals();
   if(k==='stats')sheet('📊 Le mie statistiche',statsHtml(t)+catLvHtml(t)+`<div class="card"><div class="ct">Dove hai guadagnato punti</div>${[['Serie TV',t.serie,'var(--cyan)'],['Anime',t.anime,'var(--pink)'],['Film',t.film,'var(--yellow)']].map(([n,c,col])=>`<div class="row" style="justify-content:space-between;margin:12px 0 0"><span>${n}</span><span class="small">${c} XP</span></div><div class="bar"><i style="width:${Math.round(c/Math.max(t.serie,t.anime,t.film,1)*100)}%;background:${col}"></i></div>`).join('')}</div>`);
   else if(k==='med')sheet('🏅 Medaglie',medalsHtml(t));
+  else if(k==='lv')sheet('⭐ Il tuo livello',lvInfoHtml(t));
   else if(k==='revs'){openRevs()}
   else if(k==='frw'){sheet('🏆 Amici',`<div id="wkBox"><div class="small">Carico…</div></div><div id="actBox"></div>`);loadWeekRank();loadActivity();setTimeout(()=>{const w=$('#wkBox'),a=$('#actBox');if(w&&a&&!w.textContent.trim()&&!a.textContent.trim())w.innerHTML='<div class="msg">Aggiungi qualche amico per vedere la classifica della settimana e cosa stanno guardando.</div>'},2500)}
   else if(k==='streak')sheet('🔥 Giorni di fila',streakHtml(t)||'<div class="msg">Segna un episodio o fai il quiz per iniziare.</div>')}
