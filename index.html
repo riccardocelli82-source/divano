@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-r3f7R1FgLeumSZrxG9NMwPh0Iz72UFGsu3RiOVWhCmQ='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-iQN0iGyPKfC/Qx9OpmDftAurtbgWOIbKsaGqAApcoAw='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -235,13 +235,6 @@ textarea{width:100%;min-height:76px;border-radius:12px;border:1px solid var(--li
 .nc-snow{background:linear-gradient(90deg,#ffffff,#bfe9ff,#ffffff,#9fd8ff,#ffffff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:cvmove 4s linear infinite;text-shadow:none}
 .av.f-xmas{border:5px solid #1f8f4e;box-shadow:0 0 0 3px #d62839 inset,0 0 18px #3ddc84,0 0 30px rgba(214,40,57,.6);background:radial-gradient(circle,#2a0a0f,#0b0912)}
 .cv-xmas{background:radial-gradient(2px 2px at 12% 20%,#fff,transparent),radial-gradient(2px 2px at 30% 60%,#fff,transparent),radial-gradient(3px 3px at 55% 30%,#fff,transparent),radial-gradient(2px 2px at 75% 70%,#fff,transparent),radial-gradient(2px 2px at 88% 25%,#fff,transparent),radial-gradient(2px 2px at 45% 80%,#fff,transparent),linear-gradient(180deg,transparent 70%,#e8f4ff 71%),linear-gradient(180deg,#071a3a,#14335f 60%,#2a1a4a)}
-.adv{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.adv button{aspect-ratio:1;border-radius:14px;border:1px solid var(--line);background:linear-gradient(145deg,#2a0d14,#0f2a1c);color:#fff;font-weight:800;font-size:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0}
-.adv button small{font-size:11px;font-weight:600;opacity:.85}
-.adv .today{border:2px solid #ffd54a;box-shadow:0 0 18px rgba(255,213,74,.6);animation:anpulse 1.6s ease-in-out infinite}
-.adv .open{background:rgba(255,255,255,.06);font-size:24px}.adv .lockd{opacity:.45}.adv .miss{opacity:.35;font-size:20px}
-.advh{display:flex;gap:12px;align-items:center;border-color:rgba(214,40,57,.55);background:linear-gradient(135deg,rgba(214,40,57,.16),rgba(61,220,132,.10))}.advh .fl{font-size:36px}
-.advq button{width:100%;margin-top:8px;text-align:left}
 .libcard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:14px;padding:14px;border-radius:14px;border:1px solid rgba(94,231,255,.45);background:linear-gradient(135deg,rgba(94,231,255,.12),rgba(255,79,216,.10));color:var(--ink)}
 .libcard b{display:block;font-size:16px}.libcard .small{display:block;margin-top:2px}.libcard .lci{font-size:26px}.libcard .lca{margin-left:auto;font-size:26px;color:var(--cyan)}
 .libcard.off{border-color:var(--line);background:var(--card);opacity:.8}
@@ -659,12 +652,11 @@ html.locked,html.locked body{overflow:hidden}
 .gsl{font-weight:700;font-size:13px;color:var(--cyan);white-space:nowrap}.gsr{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1}.gsr::-webkit-scrollbar{display:none}
 .gsb{flex-shrink:0;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:600 13px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}
 .gsb.hot{border-color:var(--yellow);box-shadow:0 0 10px rgba(255,210,63,.25)}.gsb.ok{opacity:.55}
-#main>.advh{margin-bottom:12px}
 .gstrip,.gsb{}
 #floatB{position:fixed;right:8px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:12px;pointer-events:none}
 .fbub{pointer-events:auto;position:relative;width:50px;height:50px;border-radius:50%;font-size:24px;display:grid;place-items:center;cursor:pointer;
  background:rgba(22,14,36,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,46,151,.55);box-shadow:0 0 16px rgba(255,46,151,.35);opacity:.82;animation:fbp 2.6s ease-in-out infinite}
-.fbub:active{opacity:1;transform:scale(.94)}.fbub#openAdv{border-color:rgba(57,255,136,.6);box-shadow:0 0 16px rgba(57,255,136,.35)}
+.fbub:active{opacity:1;transform:scale(.94)}
 .fbub i{position:absolute;top:2px;right:2px;width:10px;height:10px;border-radius:50%;background:var(--pink);box-shadow:0 0 8px var(--pink);border:2px solid var(--bg)}
 @keyframes fbp{0%,100%{box-shadow:0 0 10px rgba(255,46,151,.25)}50%{box-shadow:0 0 22px rgba(255,46,151,.55)}}
 @media (prefers-reduced-motion:reduce){.fbub{animation:none}}
@@ -772,7 +764,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.42.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.43.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -895,7 +887,7 @@ const freeOk=()=>!me.owned.includes('free1')&&!SHOP.some(s=>s.p>0&&me.owned.incl
 const freeBtn=()=>freeOk()?`<button class="qbanner freeb" data-free="1"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo primo oggetto è gratis</b><span class="small" style="display:block;color:var(--ink)">Scegli un avatar o una cornice</span></span></button>`:'';
 function openFree(){if(!freeOk())return;sheetKind='free';sheet('🎁 Scegline uno, è gratis',`<div class="small" style="margin-bottom:14px">Lo indossi subito. Puoi cambiarlo quando vuoi dal Negozio.</div><div class="shop">${FREE.map(item).map(x=>`<button class="item" data-freeget="${x.id}">${x.k==='frame'?avatarHtml(me.avatar,x.id):avatarHtml(x.id,'fr0')}<b>${esc(x.n)}</b><div class="kind">${KIND[x.k]}</div></button>`).join('')}</div>`)}
 function takeFree(id){if(!freeOk()||!FREE.includes(id))return;const s=item(id);me.owned.push('free1',id);setItem(s);afterChange();$('#lSheet').classList.remove('open');sheetKind='';toast('È tuo: '+s.n+' 🎉');if(view==='shop')drawShop();else if(view==='profile')drawProfile()}
-const CATS={capodanno:'🎆 Capodanno · solo dal 31 dicembre al 6 gennaio',amici:'Amici · si ottengono solo invitando chi si iscrive',natale:'Natale · solo dal Calendario dell’Avvento',rari:'Rari · effetti animati e sorprese',lusso:'Lusso · per i veri collezionisti',base:'Classici',anime:'Anime',film:'Film',serie:'Serie TV',copertine:'Copertine animate',nomi:'Colore del nome',emblemi:'Emblemi accanto al nome',speciali:'Speciali (si sbloccano con il livello)'};
+const CATS={capodanno:'🎆 Capodanno · solo dal 31 dicembre al 6 gennaio',amici:'Amici · si ottengono solo invitando chi si iscrive',natale:'Natale 2026',rari:'Rari · effetti animati e sorprese',lusso:'Lusso · per i veri collezionisti',base:'Classici',anime:'Anime',film:'Film',serie:'Serie TV',copertine:'Copertine animate',nomi:'Colore del nome',emblemi:'Emblemi accanto al nome',speciali:'Speciali (si sbloccano con il livello)'};
 SHOP.push(
  {id:'box1',k:'box',c:'rari',n:'Cassa misteriosa',v:'🎁',p:300},{id:'box2',k:'box',c:'rari',n:'Cassa leggendaria',v:'💠',p:800},
  {id:'r1',k:'frame',c:'rari',n:'Ologramma',v:'f-holo',p:600},{id:'r2',k:'frame',c:'rari',n:'Cuore che batte',v:'f-pulse',p:500},{id:'r3',k:'frame',c:'rari',n:'Scossa elettrica',v:'f-electric',p:700},{id:'r4',k:'frame',c:'rari',n:'Vortice',v:'f-spin',p:650},
@@ -1011,8 +1003,8 @@ const MEDALS=[
  {id:'m1',ic:'📖',n:'Primo capitolo',d:'Segna il tuo primo capitolo di un manga',t:s=>s.chapters>=1},
  {id:'m500',ic:'📚',n:'Lettore di manga',d:'Leggi 500 capitoli',t:s=>s.chapters>=500},
  {id:'m2k',ic:'🐉',n:'Mangaka onorario',d:'Leggi 2000 capitoli',t:s=>s.chapters>=2000},
- {id:'adv12',ic:'🎄',n:'Spirito natalizio',d:'Apri 12 caselle del calendario dell\'Avvento',t:s=>s.advN>=12},
- {id:'adv24',ic:'🎅',n:'Natale perfetto',d:'Apri tutte le 24 caselle del calendario',t:s=>s.advN>=24}
+ {id:'adv12',ic:'🎄',n:'Spirito natalizio',d:'Apri 12 caselle del calendario dell\'Avvento',old:1,t:s=>s.advN>=12},
+ {id:'adv24',ic:'🎅',n:'Natale perfetto',d:'Apri tutte le 24 caselle del calendario',old:1,t:s=>s.advN>=24}
 ];
 MEDALS.push(
  {id:'se10',ic:'📺',n:'Teledipendente',d:'Guarda 10 episodi di serie TV',t:s=>s.serieEps>=10,g:'serie'},
@@ -1069,9 +1061,10 @@ MEDALS.push(
 const MCAT={generale:'🏅 Generale',serie:'📺 Serie TV',anime:'🗾 Anime',film:'🎬 Film',manga:'📖 Manga',quiz:'🧠 Quiz e commenti'};
 for(const m of MEDALS)if(!m.g)m.g=/^ot/.test(m.id)?'anime':/^f\d/.test(m.id)?'film':/^m\d|^m2k/.test(m.id)?'manga':/^(cr|q)/.test(m.id)?'quiz':'generale';
 let medTab='generale';
-function medalsHtml(o){const list=MEDALS.filter(m=>m.g===medTab);
-  return `<div class="card" id="medCard"><div class="ct">Medaglie · ${o.medals.length} su ${MEDALS.length}</div><div class="small" style="margin-bottom:10px">Ogni medaglia vale ${C_MEDAL} monete.</div>
-   <div class="mtabs">${Object.entries(MCAT).map(([k,v])=>{const all=MEDALS.filter(m=>m.g===k),got=all.filter(m=>o.medals.includes(m.id)).length;return `<button class="rchip ${medTab===k?'on':''}" data-mt="${k}">${v} <span class="mcnt">${got}/${all.length}</span></button>`}).join('')}</div>
+const medAll=o=>MEDALS.filter(m=>!m.old||o.medals.includes(m.id));
+function medalsHtml(o){const list=medAll(o).filter(m=>m.g===medTab);
+  return `<div class="card" id="medCard"><div class="ct">Medaglie · ${o.medals.length} su ${medAll(o).length}</div><div class="small" style="margin-bottom:10px">Ogni medaglia vale ${C_MEDAL} monete.</div>
+   <div class="mtabs">${Object.entries(MCAT).map(([k,v])=>{const all=medAll(o).filter(m=>m.g===k),got=all.filter(m=>o.medals.includes(m.id)).length;return `<button class="rchip ${medTab===k?'on':''}" data-mt="${k}">${v} <span class="mcnt">${got}/${all.length}</span></button>`}).join('')}</div>
    <div class="medals">${list.slice().sort((a,b)=>o.medals.includes(b.id)-o.medals.includes(a.id)).map(m=>`<div class="medal ${o.medals.includes(m.id)?'':'off'}"><div class="ic">${m.ic}</div><b>${esc(m.n)}</b><div class="small">${esc(m.d)}</div></div>`).join('')}</div></div>`}
 function catLvHtml(o){return `<div class="card"><div class="ct">Livelli per categoria</div><div class="small" style="margin-bottom:8px">Ogni categoria ha il suo livello e i suoi soprannomi. Tocca per vederli tutti.</div>${KCATS.map(([c,n,ic,col])=>{const L=catLevel(o[c]);
   return `<details class="clv"><summary><span class="clic">${ic}</span><span style="flex:1;min-width:0"><b>${n} · Liv. ${L.l}</b><span class="small" style="display:block;color:${col};font-weight:600">${esc(cTitle(c,L.l))}</span><span class="clbar"><i style="width:${L.next?Math.round(L.cur/L.next*100):100}%;background:${col}"></i></span></span></summary>
@@ -1116,7 +1109,7 @@ function afterChange(){
   else if(nm.length){const m=MEDALS.find(x=>x.id===nm[0]);toast('Medaglia: '+m.n+'! +'+C_MEDAL+' monete')}
   const cl=catLvs(t);if(!(t.L.l>lastLevel)&&!nm.length){const i=cl.findIndex((v,j)=>v>lastCL[j]);if(i>=0){const[c,n,ic]=KCATS[i];const nt=cTitle(c,cl[i])!==cTitle(c,lastCL[i]);toast(ic+' '+n+' livello '+cl[i]+(nt?' · nuovo soprannome: '+cTitle(c,cl[i]):''))}}
   lastLevel=t.L.l;lastMedals=new Set(t.medals);lastCL=cl;drawHud();
-  if(!uid()&&t.eps>=3&&(!me.nudgeEps||typeof me.nudgeEps==='string'&&me.nudgeEps<today())){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici, classifica e il Calendario dell’Avvento.','nudge_eps'),1200)}
+  if(!uid()&&t.eps>=3&&(!me.nudgeEps||typeof me.nudgeEps==='string'&&me.nudgeEps<today())){me.nudgeEps=1;persistLocal();setTimeout(()=>signupNudge('🎉','Hai già segnato '+t.eps+' episodi!','Registrati gratis per non perderli e sbloccare commenti, amici e classifica.','nudge_eps'),1200)}
 }
 function drawHud(){const t=totals();$('#hud').innerHTML=`${typeof uid==='function'&&uid()&&myProf?`<button class="bell" id="bell" aria-label="Notifiche">🔔${nUnread?`<span class="badge">${nUnread>9?'9+':nUnread}</span>`:''}</button><button class="bell dmb" data-chats="1" aria-label="Messaggi${MSGN?': '+MSGN+' non letti':''}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 3 9.2 10.6"/><path d="M22 3 15 21l-5.8-10.4L2 7.6z"/></svg>${MSGN?`<span class="badge">${MSGN>9?'9+':MSGN}</span>`:''}</button>`:''}${t.dayRun>=2?`<span class="fire" title="Giorni di fila">🔥${t.dayRun}</span>`:''}<span class="coin">🪙 ${t.coins}<span class="cw"> monete</span></span><span class="lvb">LV ${t.L.l}</span><button class="hudme" id="openDrawer" aria-label="Apri il menu">${avatarHtml(me.avatar,me.frame,'xs')}<span class="mlines"><span></span><span></span><span></span></span><i id="drDot" ${drTodo()?'':'hidden'}></i></button>`}
 let tt;function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>el.classList.remove('show'),2600)}
@@ -1660,7 +1653,7 @@ async function markShowById(it){const d=await api('/tv/'+it.id);{const ne=d.next
   pkAir.set(k,new Set(Object.keys(e.eps)));return n}
 function guestAfterPick(){const n=pickAdded;
   if(uid())return;if(n){const t=totals();setTimeout(()=>signupNudge('🎉','Hai aggiunto '+n+(n===1?' titolo':' titoli')+' · livello '+t.lv+'!','Registrati gratis per salvarli: senza account restano solo su questo telefono. Poi segna gli episodi nuovi, sfida gli amici al quiz e apri il regalo di oggi 🎁','nudge_pick'),900)}
-  else{try{if(advNow().phase==='on')setTimeout(openAdv,400)}catch(e){}}}
+}
 function closePick(){$('#lSheet').classList.remove('open');sheetKind='';const f=pickThen;pickThen=null;if(f)f();if(view==='mine')drawMine();else if(view==='home')drawHome()}
 // ogni locandina toccata si salva subito; se la togli, torna tutto com'era
 function pickSave(k,x){if(!pickSnap.has(k))pickSnap.set(k,lib[k]?JSON.stringify(lib[k]):'');if(!pickSaved){pickSaved=true;track('pick_done')}
@@ -1897,7 +1890,7 @@ function drawShop(){
     else if(own)b=`<button class="btn ghost" data-use="${esc(s.id)}">Usa</button>`;
     else if(s.inv||s.invw)b=`<div class="lock">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'} · ${Math.min(me.invN||0,s.inv)}/${s.inv}`}</div>${uid()&&s.inv?'<button class="btn ghost" data-invite="1">Invita</button>':''}`;
     else if(s.ss&&!nyOn())b=`<div class="lock">${today()<NY_A?'In vendita dal 31 dicembre':'Non più in vendita'}</div>`;
-    else if(s.x&&!s.ss)b=`<div class="lock">🎄 Si vince nel Calendario dell’Avvento</div>`;
+    else if(s.x&&!s.ss)b=`<div class="lock">🎄 Oggetto di Natale 2026</div>`;
     else if(s.lv)b=`<div class="lock">Si sblocca al livello ${s.lv}</div>`;
     else if(s.tm)b=`<div class="lock">Solo per le Leggende del tempo (5 anni di visione)</div>`;
     else b=`<button class="btn gold" data-buy="${esc(s.id)}" ${t.coins<priceOf(s)?'disabled':''}>${priceOf(s)} monete</button>`;
@@ -1911,7 +1904,7 @@ function drawShop(){
    +freeBtn()+`<div class="card fzc" id="fzBox">${fzHtml()}</div>`+(offs?`<div class="card offc" style="margin-top:14px"><div class="ct" style="margin:0">🏷️ Offerte di oggi</div><div class="small">Cambiano a mezzanotte</div><div class="offg">${offs}</div></div>`:'')
    +invBanner()
    +`<div class="tabs" style="margin-top:16px">${[['all','Tutto'],['avatar','Avatar'],['frame','Cornici'],['cover','Copertine'],['namec','Nomi'],['emblem','Emblemi'],['theme','Colori app']].map(([k,l])=>`<button data-shopk="${k}" class="${shopK===k?'on':''}">${l}</button>`).join('')}</div>`
-   +Object.entries(CATS).map(([c,h])=>{const its=SHOP.filter(s=>s.c===c&&(shopK==='all'||s.k===shopK)&&(me.owned.includes(s.id)||!(c==='natale'&&today()>'2026-12-31'||s.ss&&today()>NY_Z))),big=its.length>6&&shopK==='all',op=shopOpen.has(c);
+   +Object.entries(CATS).map(([c,h])=>{const its=SHOP.filter(s=>s.c===c&&(shopK==='all'||s.k===shopK)&&(me.owned.includes(s.id)||!(c==='natale'||s.ss&&today()>NY_Z))),big=its.length>6&&shopK==='all',op=shopOpen.has(c);
      return its.length?`<h2 style="margin-top:24px">${h}</h2><div class="shop">${(big&&!op?its.slice(0,4):its).map(card).join('')}</div>${big?`<button class="btn ghost" data-shopall="${c}" style="width:100%;margin-top:12px">${op?'Mostra meno':`Vedi tutti (${its.length})`}</button>`:''}`:''}).join('');
 }
 function openBox(s){const t=totals();if(t.coins<s.p)return;const big=s.id==='box2';
@@ -1927,7 +1920,7 @@ function tryItem(id){const s=item(id);if(!s)return;$('#tryM')?.remove();
   el.innerHTML=`<div><div class="ct" style="text-align:center;margin-bottom:10px">👀 Anteprima: ${esc(s.n)}</div>
    <div class="trycard"><div class="trycv ${cvCls}"></div><div class="tryav">${avatarHtml(av,fr)}</div>
     <div class="trynm ${nc}">${esc(me.name||(myProf&&myProf.username)||'Tu')} ${em?`<span>${em}</span>`:''}</div><div class="small" style="text-align:center">Così ti vedrebbero gli altri</div></div>
-   <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.ss&&!nyOn()?`<div class="small" style="flex:1">${today()<NY_A?'🎆 In vendita dal 31 dicembre al 6 gennaio':'Non più in vendita'}</div>`:s.x&&!s.ss?'<div class="small" style="flex:1">🎄 Si vince nel Calendario dell’Avvento</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=priceOf(s)?`<button class="btn gold" data-buy="${esc(s.id)}" style="flex:1">Compra · ${priceOf(s)} monete</button>`:`<div class="small" style="flex:1">Ti servono ${priceOf(s)} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
+   <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.ss&&!nyOn()?`<div class="small" style="flex:1">${today()<NY_A?'🎆 In vendita dal 31 dicembre al 6 gennaio':'Non più in vendita'}</div>`:s.x&&!s.ss?'<div class="small" style="flex:1">🎄 Oggetto di Natale 2026</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=priceOf(s)?`<button class="btn gold" data-buy="${esc(s.id)}" style="flex:1">Compra · ${priceOf(s)} monete</button>`:`<div class="small" style="flex:1">Ti servono ${priceOf(s)} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
   document.body.appendChild(el)}
 function buy(id){const s=item(id),t=totals();if(s.k==='box')return openBox(s);const pr=priceOf(s);if(t.coins<pr||me.owned.includes(id)||s.ss&&!nyOn())return;me.spent+=pr;me.owned.push(id);setItem(s);applyTheme();afterChange();toast('Comprato: '+s.n);drawShop()}
 function use(id){const s=item(id);setItem(s);applyTheme();persist();drawShop()}
@@ -2073,7 +2066,7 @@ function drawProfile(){
    <div class="vetrina">${top.map(x=>`<button class="p it" data-k="${esc(x[1].kind)}" data-id="${esc(x[0].split(':')[1])}" aria-label="${esc(x[1].title)}" style="padding:0">${x[1].poster?`<img src="${esc(pimg(x[1].poster))}" alt="">`:esc(x[1].title)}</button>`).join('')}${!auto&&top.length<3?'<button class="p" data-addvet="1">+ Aggiungi</button>'.repeat(3-top.length):''}</div></div>`:''}
   ${pfTaste(o)}
   ${rec.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">Visti di recente</div><button class="linkbtn" data-go="mine">Libreria ›</button></div><div class="pfr">${rec.map(x=>pfTile(x,ago(new Date(pfLast(x[1])).toISOString()))).join('')}</div></div>`:''}
-  ${med.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">Medaglie <span class="small">${o.medals.length} su ${MEDALS.length}</span></div><button class="linkbtn" data-dr="med">Tutte ›</button></div><button class="pfm" data-dr="med">${med.map(m=>`<div><i>${m.ic}</i>${esc(m.n)}</div>`).join('')}</button></div>`:''}
+  ${med.length?`<div class="card"><div class="pfh"><div class="ct" style="margin:0">Medaglie <span class="small">${o.medals.length} su ${medAll(o).length}</span></div><button class="linkbtn" data-dr="med">Tutte ›</button></div><button class="pfm" data-dr="med">${med.map(m=>`<div><i>${m.ic}</i>${esc(m.n)}</div>`).join('')}</button></div>`:''}
   ${favs.length?`<div class="card"><div class="ct">Personaggi preferiti</div><div class="chips" style="flex-wrap:wrap">${favs.map(f=>`<div class="chip on">${f.p?`<img src="${esc(FACE+f.p)}" alt="">`:'<div class="ph"></div>'}<div><b>${esc(f.c||f.a)}</b><span>${esc(f.a)} · ${f.n} ${f.n>1?'volte':'volta'}</span></div></div>`).join('')}</div></div>`:''}
   ${nums.length?`<button class="qbanner" id="openWrapped" style="border-color:var(--pink)"><span class="qcoin">🎁</span><span style="flex:1"><b>Il tuo ${new Date().getFullYear()} su Divano</b><span class="small" style="display:block;color:var(--ink)">Il riepilogo del tuo anno, da condividere</span></span></button>`:''}
   ${accountHtml()}
@@ -2683,41 +2676,10 @@ async function sendPostLink(id){const url=postUrl(id);try{if(navigator.share){aw
 async function openPostLink(id){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;s.innerHTML='<button class="back" id="lClose">← Indietro</button><div class="body"><div class="msg" style="margin-top:16px">Carico il post…</div></div>';
   try{const r=await fetchPosts('posts?select='+PSEL+'&id=eq.'+id);s.querySelector('.body').innerHTML=r.length?'<h2 style="margin-top:16px">Post</h2>'+postHtml(r[0]):'<div class="msg" style="margin-top:16px">Post non disponibile: forse è stato eliminato, oppure è visibile solo agli amici (accedi dal Profilo).</div>'}
   catch(e){s.querySelector('.body').innerHTML='<div class="msg" style="margin-top:16px">Post non disponibile in questo momento.</div>'}}
-// ---------- calendario dell'avvento ----------
-const ADV_Y='2026';
-const ADV_QUIZ={4:['In “Mamma, ho perso l’aereo”, in quale città resta da solo Kevin?',['Chicago','New York','Boston'],0],
- 8:['Quale film va in onda ogni anno in Italia la vigilia di Natale ed è diventato una tradizione?',['Una poltrona per due','Il Grinch','Love Actually'],0],
- 12:['In “Elf” con Will Ferrell, dove è cresciuto Buddy?',['In Lapponia','Al Polo Nord','In Canada'],1],
- 16:['In “Love Actually”, chi interpreta il Primo Ministro britannico?',['Colin Firth','Hugh Grant','Alan Rickman'],1],
- 20:['In “Mamma, ho perso l’aereo 2”, in quale città si perde Kevin?',['Miami','Parigi','New York'],2],
- 23:['In “Nightmare Before Christmas”, come si chiama il Re delle Zucche?',['Jack Skeletron','Oogie Boogie','Sally'],0]};
-const ADV_ITEM={6:'xm1',10:'xm2',14:'xm3',18:'xm5',22:'xm4'},ADV_THEME_MIN=12;
-const advCoins=d=>d===24?150:25+((d*37)%6)*10;
-function advNow(){const t=today();if(t.slice(0,4)!==ADV_Y)return{phase:t<ADV_Y?'before':'after',d:0};const m=+t.slice(5,7),d=+t.slice(8,10);
-  if(m<12)return{phase:'before',d:0};if(d<=24)return{phase:'on',d};return{phase:'after',d:25}}
-const advOpened=()=>((me.adv||{})[ADV_Y])||{};
-function advHome(){const a=advNow(),t=today();if(a.phase==='before'&&t<ADV_Y+'-11-25')return '';if(a.phase==='after'&&t>ADV_Y+'-12-27')return '';if(t.slice(0,4)!==ADV_Y)return '';
-  const op=advOpened(),n=Object.keys(op).length;
-  const sub=a.phase==='before'?'Si apre il 1° dicembre: ogni giorno una casella con monete, quiz e oggetti di Natale esclusivi!':a.phase==='on'?(op[a.d]?`Casella ${a.d} aperta ✓ · torna domani! (${n}/24)`:`🎁 La casella di oggi (${a.d}) ti aspetta!`):`Buon Natale! Hai aperto ${n} caselle su 24 🎄`;
-  return `<button class="card advh" id="openAdv" style="width:100%;text-align:left;color:var(--ink)"><span class="fl">🎄</span><div style="flex:1"><b>Calendario dell'Avvento</b><div class="small">${sub}</div></div><span style="font-size:26px;color:var(--cyan)">›</span></button>`}
-function openAdv(){const a=advNow(),op=advOpened();sheetKind='';
-  const cells=Array.from({length:24},(_,i)=>{const d=i+1;if(op[d])return `<button class="open" disabled>${op[d]}<small>${d}</small></button>`;
-    if(a.phase==='on'&&d===a.d)return `<button class="today" data-adv="${d}">${d}<small>Apri!</small></button>`;
-    if(a.phase==='before'||(a.phase==='on'&&d>a.d))return `<button class="lockd" disabled>${d}<small>🔒</small></button>`;
-    return `<button class="miss" disabled>❄️<small>${d}</small></button>`}).join('');
-  const n=Object.keys(op).length,th=me.owned.includes('xm6');
-  sheet('🎄 Calendario dell’Avvento',`<div class="small" style="margin-bottom:12px">Ogni giorno dal 1° al 24 dicembre apri una casella: monete, quiz di Natale e oggetti esclusivi che non si possono comprare. Le caselle dei giorni passati non si recuperano!</div>
-   <div class="adv">${cells}</div>
-   <div class="card" style="margin-top:14px"><b>🎁 Regalo finale</b><div class="small">${th?'Hai vinto il tema Natale! Lo trovi nel Negozio.':`Apri almeno ${ADV_THEME_MIN} caselle e il 24 dicembre vinci il tema <b>Natale</b> per tutta l'app. Sei a ${n}/${ADV_THEME_MIN}.`}</div></div>
-   <div id="advOut"></div>`)}
-function advGive(d,coins,icon,extra){if(!uid()){track('adv_open');setTimeout(()=>{$('#advRv')?.remove();signupNudge('🎁','Il regalo è tuo… per ora!','Registrati gratis per tenerlo: senza account monete e oggetti restano solo su questo telefono e puoi perderli. Domani c’è un’altra casella!','')},2600)}
-me.adv=me.adv||{};me.adv[ADV_Y]=me.adv[ADV_Y]||{};me.adv[ADV_Y][d]=icon;me.bonus=me.bonus||{};me.bonus['adv'+ADV_Y+'_'+d]=coins;
-  let msg=`+${coins} monete`;if(extra)msg+=extra;
-  if(d===24&&Object.keys(me.adv[ADV_Y]).length>=ADV_THEME_MIN&&!me.owned.includes('xm6')){me.owned.push('xm6');msg+=' · 🎁 e il tema <b>Natale</b>!'}
-  afterChange();return msg}
+// ---------- finestra delle sorprese ----------
 function jingle(delay=0){try{if(me.mute)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;const ac=jingle.ac||(jingle.ac=new AC());if(ac.state==='suspended')ac.resume();
   const t0=ac.currentTime+delay+.05,B=.17,N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99,C6:1046.5};
-  const mel=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',3]];
+  const mel=[['C5',.8],['E5',.8],['G5',.8],['C6',2]];
   const out=ac.createGain();out.gain.value=.18;out.connect(ac.destination);let t=t0;
   for(const[n,d]of mel){const f=N[n];for(const[m,v]of[[1,1],[2,.35],[3.01,.15]]){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
       g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+Math.max(.35,d*B*1.6));o.connect(g);g.connect(out);o.start(t);o.stop(t+d*B*1.6+.4)}
@@ -2727,15 +2689,8 @@ function jingle(delay=0){try{if(me.mute)return;const AC=window.AudioContext||win
  }catch(e){}}
 function advReveal(icon,title,msg,sub,btn){$('#advRv')?.remove();const el=document.createElement('div');el.id='advRv';el.className='modal';
   const conf=Array.from({length:26},(_,i)=>`<i style="left:${(i*37)%100}%;background:${['#ff2bd6','#22e3ff','#ffd23f','#3ee58a'][i%4]};animation-delay:${(i%9)*60}ms;--dx:${((i*53)%120)-60}px"></i>`).join('');
-  el.innerHTML=`<div class="advrv"><div class="advbox">🎁</div><div class="advprize"><div class="conf">${conf}</div><div class="advic">${icon}</div><h2 style="margin:6px 0 4px">${title}</h2><div>${msg}</div>${sub?`<div class="small" style="margin-top:6px">${sub}</div>`:''}<button class="btn" id="advRvOk" style="width:100%;margin-top:16px">${btn||'Evviva! 🎄'}</button></div></div>`;
+  el.innerHTML=`<div class="advrv"><div class="advbox">🎁</div><div class="advprize"><div class="conf">${conf}</div><div class="advic">${icon}</div><h2 style="margin:6px 0 4px">${title}</h2><div>${msg}</div>${sub?`<div class="small" style="margin-top:6px">${sub}</div>`:''}<button class="btn" id="advRvOk" style="width:100%;margin-top:16px">${btn||'Evviva! 🎉'}</button></div></div>`;
   document.body.appendChild(el);jingle(1.05);setTimeout(()=>el.classList.add('pop'),1100)}
-function openAdvDay(d){const a=advNow();if(a.phase!=='on'||d!==a.d||advOpened()[d])return;
-  if(!uid())track('adv_gate');const out=$('#advOut');
-  if(ADV_QUIZ[d]){const[q,opts]=ADV_QUIZ[d];out.innerHTML=`<div class="card advq" style="margin-top:14px"><b>❓ Domanda di Natale (casella ${d})</b><div style="margin:8px 0">${q}</div>${opts.map((o,i)=>`<button class="btn ghost" data-advq="${d}:${i}">${o}</button>`).join('')}</div>`;out.scrollIntoView({behavior:'smooth'});return}
-  let icon='🪙',extra='';const it=ADV_ITEM[d];if(it&&!me.owned.includes(it)){me.owned.push(it);const s=item(it);icon=s.k==='avatar'||s.k==='emblem'?s.v:'🎁';extra=` · nuovo oggetto: <b>${esc(s.n)}</b> (lo trovi nel Negozio)`}
-  const msg=advGive(d,it?20:advCoins(d),icon,extra);openAdv();$('#advOut').innerHTML=`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">${icon}</div><b>Casella ${d}</b><div>${msg}</div></div>`;advReveal(icon,'Casella '+d+' aperta!',msg)}
-function answerAdv(d,i){const qq=ADV_QUIZ[d];if(!qq||advOpened()[d])return;const ok=i===qq[2];
-  const msg=advGive(d,ok?60:15,ok?'⭐':'🪙');openAdv();$('#advOut').innerHTML=`<div class="card" style="margin-top:14px;text-align:center"><div style="font-size:40px">${ok?'⭐':'🎄'}</div><b>${ok?'Esatto!':'Peccato!'}</b><div class="small">La risposta giusta era: ${qq[1][qq[2]]}</div><div style="margin-top:6px">${msg}</div></div>`;advReveal(ok?'⭐':'🎄',ok?'Esatto!':'Peccato!',msg,'La risposta giusta era: '+qq[1][qq[2]])}
 // ---------- 6.6: amici nel profilo ----------
 const FOF={};
 async function friendsOf(id){if(FOF[id])return FOF[id];const r=await sb('rpc/friends_of',{method:'POST',body:{u:id}});const ids=(r||[]).map(x=>x.id||x).filter(Boolean);
@@ -3180,9 +3135,8 @@ addEventListener('pointerup',fbEnd);addEventListener('pointercancel',fbEnd);
 document.addEventListener('click',e=>{if(fbSkip&&Date.now()-fbSkip<400&&e.target.closest&&e.target.closest('.fbub')){e.stopPropagation();e.preventDefault()}fbSkip=0},true);
 function drawFloat(){if(fbDrag)return;let f=$('#floatB');if(!f){f=document.createElement('div');f.id='floatB';document.body.appendChild(f)}
   if((view!=='mine'&&view!=='explore')||$('#welcome')||fbGet().h===today()){f.innerHTML='';return}
-  let adv=false;try{const a=advNow();adv=a.phase==='on'&&!advOpened()[a.d]&&today().slice(0,4)===ADV_Y}catch(e){}
   const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
-  f.innerHTML=(adv?`<button class="fbub" id="openAdv" aria-label="Calendario dell'Avvento: apri la casella di oggi">🎄<i></i></button>`:'')+(!qd||!sdd?`<button class="fbub" id="fGames" aria-label="Giochi di oggi">🎮<i></i></button>`:'');placeFloat()}
+  f.innerHTML=(!qd||!sdd?`<button class="fbub" id="fGames" aria-label="Giochi di oggi">🎮<i></i></button>`:'');placeFloat()}
 function openFGames(){const q=me.quiz[today()],qd=qAny(),sd=(me.sdle||{})[today()],sdd=sd&&sd.done;
   const el=document.createElement('div');el.className='modal';el.id='fgM';
   el.innerHTML=`<div style="text-align:left"><div class="ct">🎮 Giochi di oggi</div><div class="small" style="margin-bottom:12px">Monete ogni giorno: quando li hai finiti la bolla sparisce fino a domani. Ti dà fastidio? Trascinala dove vuoi.</div><div class="hchips qths">
@@ -3312,7 +3266,6 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
      :uid()?`<div class="dauth"><div class="small" style="margin-bottom:10px">Sei dentro come <b>${esc((sess&&sess.user&&sess.user.email)||"")}</b>: ti manca solo il nome utente.</div><div class="row" style="margin:0;gap:8px"><button class="btn" data-dname="1" style="flex:1">Scegli il nome</button><button class="btn ghost" data-dout="1" style="flex:1">Esci</button></div></div>`
      :`<div class="dauth"><div class="small" style="margin-bottom:10px">Salva i tuoi progressi, aggiungi amici e scrivi nella Community.</div><div class="row" style="margin:0;gap:8px"><button class="btn" data-dauth="up" style="flex:1">Registrati</button><button class="btn ghost" data-dauth="in" style="flex:1">Accedi</button></div></div>`}
    ${ins?'<div class="dsec">📲 App</div>'+ins:''}
-   ${advHome()}
    <div class="dsec">💬 Social</div><div class="dlist">
     ${row('data-go="home"','💬','Community','Post, stanze e discussioni')}
     ${row('data-dr="revs"','⭐','Recensioni','Gli ultimi voti della community')}
@@ -3326,7 +3279,7 @@ function drawDrawer(){const p=$('#drawer .dpanel');if(!p)return;const t=totals()
    ${challengesHtml()}
    <div class="dsec">👤 Tu</div><div class="dlist">
     ${row('data-dr="stats"','📊','Le mie statistiche','Ore guardate, generi, mesi')}
-    ${row('data-dr="med"','🏅','Medaglie',t.medals.length+' su '+MEDALS.length)}
+    ${row('data-dr="med"','🏅','Medaglie',t.medals.length+' su '+medAll(t).length)}
     ${t.dayRun?row('data-dr="streak"','🔥',t.dayRun+' '+(t.dayRun===1?'giorno':'giorni')+' di fila',me.log[today()]?'Oggi fatto ✓':(fzLeft()?'Segna qualcosa oggi · 🧊 '+fzLeft():'Segna qualcosa oggi per non perderli')):''}
     ${row('data-go="shop"','🛒','Negozio',t.coins+' monete')}
     ${row('data-go="top"','🏆','Classifica generale','I giocatori con più punti')}</div>
@@ -3730,7 +3683,6 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
   if(t.id==='tutInst'){if(instEv){instEv.prompt();instEv.userChoice.then(r=>{instEv=null;if(r.outcome==='accepted')endTutorial();else showTutorial()})}return}
   if(t.id==='newsCal'){me.news=NEWS_V;persistLocal();const n=$('#news');if(n)n.remove();go('explore');const b=$('#tabs button[data-t=anime]');if(b)b.click();return}
   if(t.id==='newsOk'){me.news=NEWS_V;persistLocal();const n=$('#news');if(n)n.remove();if(!me.tut&&!isStandalone()){me.onb2=1;setTimeout(showTutorial,300)}return}
-  if(t.closest('#openAdv')){openAdv();return}
   if(t.closest('#goHome')){document.querySelectorAll('.sheet.open').forEach(x=>x.classList.remove('open'));for(const id of['#advRv','#lvM','#chlM','#giftM'])$(id)?.remove();{const sv=startView();if(view===sv)window.scrollTo({top:0,behavior:'smooth'});else go(sv)}return}
   const pwe=t.closest('[data-pweye]');if(pwe){const i=pwe.parentElement.querySelector('input');const show=i.type==='password';i.type=show?'text':'password';pwe.textContent=show?'🙈':'👁️';pwe.setAttribute('aria-label',show?'Nascondi password':'Mostra password');i.focus();return}
   if(t.id==='chPw'){openChangePw();return}
@@ -3764,8 +3716,7 @@ if(a==='google'){const g=$('#gLogin');closeWelcome();if(g)g.click();else{go('pro
   if(t.id==='mMinus'){const e=lib['manga:'+cur.id];setChapters((e&&e[mFld()]||0)-1);return}
   const nub=t.closest('[data-nu]');if(nub){const v=nub.dataset.nu;me.novU=v;const e=lib['manga:'+cur.id];if(e){e.u=v;afterChange()}else persistLocal();drawManga();return}
   if(t.id==='mAll'){setChapters(novU()==='cap'?(cur.capTot||0):(cur.chTot||0));toast(cur.nov?'Light novel completata! 📖':'Manga completato! 📚');return}
-  const adb=t.closest('[data-adv]');if(adb){openAdvDay(+adb.dataset.adv);return}
-  const adq=t.closest('[data-advq]');if(adq){const[d,i]=adq.dataset.advq.split(':').map(Number);answerAdv(d,i);return}
+
   const exb=t.closest('[data-expand]');if(exb){const box=$(exb.dataset.expand==='cal'?'#cal':'.now');if(box)box.classList.add('all');exb.remove();return}
   const lsb=t.closest('[data-libsec]');if(lsb){openLibSec(lsb.dataset.libsec);return}
   const gfb=t.closest('[data-gift]');if(gfb){openGift(gfb.dataset.gift,gfb.dataset.gname);return}
