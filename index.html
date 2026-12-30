@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-iQN0iGyPKfC/Qx9OpmDftAurtbgWOIbKsaGqAApcoAw='; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-6jrgFsKTUiHB6vTmjhPHXulUpywOPGL6lUayUR7nONU=' 'sha256-/Rd6B4e/HpNoCCaAVIN5CNqxkhOjO81r8eTii11RgDQ='; object-src 'none'; base-uri 'none'">
 <link rel="preconnect" href="https://image.tmdb.org"><link rel="preconnect" href="https://xwquhuxeikxtvpxcuevp.supabase.co" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Divano – l'alternativa italiana a TV Time per serie TV, anime e film</title>
@@ -11,6 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Divano">
 <meta name="description" content="Divano è l'app gratuita e italiana per tenere traccia di serie TV, anime e film: segna gli episodi, sali di livello, scopri dove guardarli e segui gli amici. L'alternativa a TV Time.">
+<link rel="canonical" href="https://divano.app/">
 <meta property="og:title" content="Divano – serie TV, anime e film">
 <meta property="og:description" content="Tieni traccia di quello che guardi, sali di livello e segui gli amici. Gratis e in italiano.">
 <meta property="og:image" content="https://divano.app/icon-512.png">
@@ -764,7 +765,7 @@ html.locked,html.locked body{overflow:hidden}
 
 <script>
 {
-const VERSION='6.43.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
+const VERSION='6.44.0';const GOOGLE=true; // metti true quando Google è configurato su Supabase
 const FACEBOOK=false; // accesso con Facebook (configurato su Supabase)
 const TMDB_NOTE='<div class="tmdb">Dati e immagini da <a href="https://www.themoviedb.org" target="_blank" rel="noopener">TMDB</a>. Questo prodotto usa l\'API di TMDB ma non è approvato né certificato da TMDB. Dati di manga e light novel da <a href="https://anilist.co" target="_blank" rel="noopener">AniList</a>, <a href="https://mangabaka.org" target="_blank" rel="noopener">MangaBaka</a> e <a href="https://www.mangaupdates.com" target="_blank" rel="noopener">MangaUpdates</a>.</div>';
 const BD='https://image.tmdb.org/t/p/w780';
@@ -901,7 +902,8 @@ const coverHtml=c=>!c?'':c.startsWith('css:')?`<div class="cvx cv-${esc(c.slice(
 let STAFF=(()=>{try{return new Set(JSON.parse(localStorage.divano_staff||'[]'))}catch(e){return new Set()}})();
 const staffB=id=>id&&STAFF.has(id)?' <span class="staffb" title="Staff di Divano">✔ Staff</span>':'';
 const uname=(p,mine)=>_uname(p,mine)+staffB(mine?uid():(p&&(p.id||p._uid)));
-const _uname=(p,mine)=>{const st=mine?{n:me.namec,e:me.emblem}:(p.style||{});const nc=item(st.n||'nc0'),em=item(st.e||'em0');return `<span class="${nc.k==='namec'?nc.v:''}">${esc(mine?(me.name||(myProf&&myProf.username)||'Il tuo profilo'):(p.username||'utente'))}</span>${em.k==='emblem'&&em.v?' '+em.v:''}`};
+const myName=()=>(myProf&&myProf.username)||me.name||'';
+const _uname=(p,mine)=>{const st=mine?{n:me.namec,e:me.emblem}:(p.style||{});const nc=item(st.n||'nc0'),em=item(st.e||'em0');return `<span class="${nc.k==='namec'?nc.v:''}">${esc(mine?(myName()||'Il tuo profilo'):(p.username||'utente'))}</span>${em.k==='emblem'&&em.v?' '+em.v:''}`};
 const item=id=>SHOP.find(s=>s.id===id)||SHOP[0];
 function applyTheme(){const v=item(me.theme).v||{},r=document.documentElement.style;
   r.setProperty('--pink',v.p||'#ff2bd6');r.setProperty('--cyan',v.c||'#22e4ff');r.setProperty('--bg',v.b||'#0b0912');r.setProperty('--onp',v.t||'#fff')}
@@ -1740,6 +1742,7 @@ function nudgeModal(html){const el=document.createElement('div');el.className='m
 function maybeNudge(retry){if(!retry)maybeNudge.n=0;clearTimeout(maybeNudge.t);maybeNudge.t=setTimeout(()=>{try{
   if($('.modal')||$('#welcome')||$('#tut')||$('#instM')||$('.sheet.open')){if(++maybeNudge.n<200)maybeNudge(true);return}
   const n=Object.keys(lib).length;if(!n)return;
+  if(uid()&&tmpName()&&(me.nmN||0)<3&&!(me.nmT>Date.now()-2*864e5)){askName();return}
   if(INAPP&&!uid()){let k;try{k=sessionStorage.dv_save_n}catch(e){}if(k)return;try{sessionStorage.dv_save_n=1}catch(e){}track('save_nudge');
     const el=nudgeModal(`<div class="ct">⚠️ Sei dentro ${inappName()}</div>
       <p style="margin:6px 0 10px;line-height:1.45">Quando chiudi ${inappName()}, le serie che hai segnato qui <b>si perdono</b>.<br>Salvale in 20 secondi con la tua email: le ritrovi su qualsiasi telefono.</p>
@@ -1885,7 +1888,7 @@ function invBanner(){const n=me.invN||0,next=INV_STEPS().find(s=>s.inv>n);
 function drawShop(){
   const t=totals();
   const card=s=>{const own=s.k!=='box'&&s.p===0&&!s.lv&&!s.tm&&!s.x||me.owned.includes(s.id)||(s.lv&&t.lv>=s.lv)||(s.tm&&t.minutes>=s.tm),on=isOn(s);
-    const pic=s.k==='box'?`<div class="emprev boxprev">${s.v}</div>`:s.k==='avatar'?avatarHtml(s.id,'fr0'):s.k==='frame'?avatarHtml(me.avatar,s.id):s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div>`:s.k==='emblem'?`<div class="emprev">${s.v||'—'}</div>`:`<div class="sw" style="background:radial-gradient(circle at 35% 35%,${s.v.p},${s.v.b||'#0b0912'} 75%);box-shadow:0 0 16px ${s.v.p};border:3px solid ${s.v.c||'#22e4ff'}"></div>`;
+    const pic=s.k==='box'?`<div class="emprev boxprev">${s.v}</div>`:s.k==='avatar'?avatarHtml(s.id,'fr0'):s.k==='frame'?avatarHtml(me.avatar,s.id):s.k==='cover'?`<div class="cvmini"><div class="cvx cv-${s.v}"></div></div>`:s.k==='namec'?`<div class="nmprev ${s.v}">${esc(myName()||'Divano')}</div>`:s.k==='emblem'?`<div class="emprev">${s.v||'—'}</div>`:`<div class="sw" style="background:radial-gradient(circle at 35% 35%,${s.v.p},${s.v.b||'#0b0912'} 75%);box-shadow:0 0 16px ${s.v.p};border:3px solid ${s.v.c||'#22e4ff'}"></div>`;
     let b;if(on)b=`<button class="btn done" disabled>In uso</button>`;
     else if(own)b=`<button class="btn ghost" data-use="${esc(s.id)}">Usa</button>`;
     else if(s.inv||s.invw)b=`<div class="lock">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'} · ${Math.min(me.invN||0,s.inv)}/${s.inv}`}</div>${uid()&&s.inv?'<button class="btn ghost" data-invite="1">Invita</button>':''}`;
@@ -1919,7 +1922,7 @@ function tryItem(id){const s=item(id);if(!s)return;$('#tryM')?.remove();
   const el=document.createElement('div');el.id='tryM';el.className='modal';
   el.innerHTML=`<div><div class="ct" style="text-align:center;margin-bottom:10px">👀 Anteprima: ${esc(s.n)}</div>
    <div class="trycard"><div class="trycv ${cvCls}"></div><div class="tryav">${avatarHtml(av,fr)}</div>
-    <div class="trynm ${nc}">${esc(me.name||(myProf&&myProf.username)||'Tu')} ${em?`<span>${em}</span>`:''}</div><div class="small" style="text-align:center">Così ti vedrebbero gli altri</div></div>
+    <div class="trynm ${nc}">${esc(myName()||'Tu')} ${em?`<span>${em}</span>`:''}</div><div class="small" style="text-align:center">Così ti vedrebbero gli altri</div></div>
    <div class="row" style="margin-top:14px">${s.inv||s.invw?`<div class="small" style="flex:1">${s.invw?'🎟️ Per chi si iscrive con l’invito di un amico':`🤝 Invita ${s.inv} ${s.inv===1?'amico che si iscrive':'amici che si iscrivono'}`}</div>`:s.ss&&!nyOn()?`<div class="small" style="flex:1">${today()<NY_A?'🎆 In vendita dal 31 dicembre al 6 gennaio':'Non più in vendita'}</div>`:s.x&&!s.ss?'<div class="small" style="flex:1">🎄 Oggetto di Natale 2026</div>':s.lv?`<div class="small" style="flex:1">Si sblocca al livello ${s.lv}</div>`:s.tm?'<div class="small" style="flex:1">Solo per le Leggende del tempo</div>':totals().coins>=priceOf(s)?`<button class="btn gold" data-buy="${esc(s.id)}" style="flex:1">Compra · ${priceOf(s)} monete</button>`:`<div class="small" style="flex:1">Ti servono ${priceOf(s)} monete (ne hai ${totals().coins})</div>`}<button class="btn ghost" id="tryNo">Chiudi</button></div></div>`;
   document.body.appendChild(el)}
 function buy(id){const s=item(id),t=totals();if(s.k==='box')return openBox(s);const pr=priceOf(s);if(t.coins<pr||me.owned.includes(id)||s.ss&&!nyOn())return;me.spent+=pr;me.owned.push(id);setItem(s);applyTheme();afterChange();toast('Comprato: '+s.n);drawShop()}
@@ -1962,7 +1965,7 @@ function openAvatarSheet(){sheetKind='avatar';const av=ownedOf('avatar'),fr=owne
    <div class="ct" style="margin-top:18px">Le tue cornici</div>
    <div class="shop">${fr.map(s=>`<button class="item ${me.frame===s.id?'sel':''}" data-pickfr="${esc(s.id)}">${avatarHtml(me.avatar,s.id)}<b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="ct" style="margin-top:18px">Colore del nome</div>
-   <div class="shop">${SHOP.filter(s=>s.k==='namec'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${esc(s.id)}"><div class="nmprev ${s.v}">${esc(me.name||(myProf&&myProf.username)||'Divano')}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
+   <div class="shop">${SHOP.filter(s=>s.k==='namec'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${esc(s.id)}"><div class="nmprev ${s.v}">${esc(myName()||'Divano')}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="ct" style="margin-top:18px">Emblema</div>
    <div class="shop">${SHOP.filter(s=>s.k==='emblem'&&((s.p===0&&!s.x)||me.owned.includes(s.id))).map(s=>`<button class="item ${isOn(s)?'sel':''}" data-use2="${esc(s.id)}"><div class="emprev">${s.v||'—'}</div><b>${esc(s.n)}</b></button>`).join('')}</div>
    <div class="row" style="margin-top:18px"><button class="btn gold" data-go="shop">Altri avatar, cornici, nomi ed emblemi nel Negozio</button></div>`)}
@@ -2055,10 +2058,11 @@ function drawProfile(){
    <div class="pinfo"><button id="editAvatar" class="avbtn" aria-label="Cambia immagine del profilo">${avatarHtml()}<span class="pen">✎</span></button><div class="pname">${uname({},true)}</div>
    ${titleBadge(L.l)}${legendBadge(o.minutes)}${me1?`<div class="small" style="color:var(--cyan);margin-top:6px"><span class="fcnt" data-fc="${uid()}"></span></div>`:''}
    ${me.bio&&!editing?`<div class="bio">${esc(me.bio)}</div>`:''}
-   ${editing?`<div style="margin-top:12px"><label class="small" for="nmIn">Nome</label><input class="field" id="nmIn" maxlength="24" placeholder="Come ti chiami?" value="${esc(me.name)}">
+   ${editing?`<div style="margin-top:12px">${me1?`<div class="small">Nome</div><button class="btn ghost" data-ren="1" type="button" style="width:100%;text-align:left">${esc(myProf.username)} · Cambia</button>`:`<label class="small" for="nmIn">Nome</label><input class="field" id="nmIn" maxlength="24" placeholder="Come ti chiami?" value="${esc(me.name)}">`}
      <label class="small" for="bioIn" style="display:block;margin-top:10px">Bio</label><textarea id="bioIn" maxlength="160" placeholder="Es. Divoratore di anime, fan delle serie crime">${esc(me.bio)}</textarea></div>`:''}
+   ${me1&&tmpName()?`<button class="btn" data-ren="1" style="width:100%;margin-top:12px">✏️ Scegli il tuo nome</button>`:''}
    <button class="pfl" data-dr="lv"><span><b>Livello ${L.l}</b><span class="small">${L.next?`${L.cur} / ${L.next} XP`:'Massimo'} ›</span></span><span class="clbar"><i style="width:${L.next?Math.round(L.cur/L.next*100):100}%"></i></span></button>
-   <div class="pbtn"><button class="btn ${editing?'':'ghost'}" id="edit">${editing?'Salva':me.bio?'✏️ Modifica':'✏️ Nome e bio'}</button>${me1&&!editing?`<button class="btn ghost" data-user="${uid()}">👁️ Come ti vedono</button>`:''}</div>
+   <div class="pbtn"><button class="btn ${editing?'':'ghost'}" id="edit">${editing?'Salva':me.bio?'✏️ Modifica':me1?'✏️ Scrivi la bio':'✏️ Nome e bio'}</button>${me1&&!editing?`<button class="btn ghost" data-user="${uid()}">👁️ Come ti vedono</button>`:''}</div>
    ${me1?`<div class="frbox" data-frow="${uid()}" data-fname="${esc(myProf.username)}"></div>`:''}</div></div>
   ${nums.length?freeBtn():''}
   ${nums.length?pfNumsHtml(nums):`<div class="card" style="text-align:center"><div style="font-size:40px">🍿</div><div class="ct">Il tuo profilo si riempie da solo</div><div class="small" style="margin-bottom:12px">Segna quello che hai già visto: qui compaiono i tuoi gusti, le ore passate a guardare e i tuoi preferiti.</div><button class="btn" id="openPick" style="width:100%">Aggiungi i primi titoli</button></div>`}
@@ -2114,7 +2118,7 @@ function drawListBox(){const el=$('#listBox');if(!el)return;
 function listsHtml(){if(!me.lists.length)return '<div class="msg">Crea una lista dalla scheda di una serie o di un film con “+ Lista” (es. “Da rivedere”, “Preferiti di sempre”).</div>';
   return `<div class="lists">${me.lists.map((l,i)=>`<div class="lst"><div class="row" style="justify-content:space-between;margin:0"><div><b>${esc(l.n)}</b><div class="small">${l.items.length} titoli</div></div>
    <div class="row" style="margin:0"><button class="btn ghost" data-lopen="${i}">Apri</button><button class="btn" data-lshare="${i}">Condividi</button></div></div></div>`).join('')}</div>`}
-function shareUrl(l){return location.origin+location.pathname+'?lista='+encodeURIComponent(enc({n:l.n,by:me.name||'',i:l.items.map(x=>[x.kind,x.id,x.title,x.poster||'',x.cat])}))}
+function shareUrl(l){return location.origin+location.pathname+'?lista='+encodeURIComponent(enc({n:l.n,by:myName(),i:l.items.map(x=>[x.kind,x.id,x.title,x.poster||'',x.cat])}))}
 function openList(l,incoming){const s=$('#lSheet');s.classList.add('open');s.scrollTop=0;
   s.innerHTML=`<button class="back" id="lClose">← Indietro</button><div class="body"><h2 style="margin-top:16px">${esc(l.n)}</h2>
    ${incoming?`<div class="small">Lista condivisa${l.by?' da '+esc(l.by):''} · ${l.items.length} titoli</div><div class="row"><button class="btn" id="lSave">Salva nelle mie liste</button></div>`:''}
@@ -2303,12 +2307,21 @@ async function autoProfile(){if(!uid()||myProf||!profOk||autoProfile.busy)return
       catch(e){if(myProf)break;await loadMyProf();if(!profOk)break}}}
   finally{autoProfile.busy=false}
   if(myProf){drawHud();setTimeout(()=>toast('Benvenuto! Per ora ti chiami '+myProf.username+': puoi cambiare nome dal Profilo'),500)}return !!myProf}
-function openRename(){if(!myProf)return;sheetKind='';sheet('✏️ Cambia nome utente',`<form id="renForm"><p class="small">È il nome che vedono gli altri. Da 3 a 20 caratteri: lettere, numeri, _ e punto.</p><input class="field" id="renIn" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="es. riccardo_82" value="${tmpName()?'':esc(myProf.username)}" style="width:100%;margin:6px 0 12px"><button class="btn" type="submit" style="width:100%">Salva</button><div class="small" id="renSt" style="margin-top:8px"></div></form>`)}
+// proposte prese dal nome dell'account Google (le vede solo lui) o da quello scritto prima
+function nameIdeas(){const m=(sess&&sess.user&&sess.user.user_metadata)||{},c=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9_.]+/g,'_').replace(/^[_.]+|[_.]+$/g,'').slice(0,16);
+  const b=c(me.name)||c(String(m.given_name||m.full_name||m.name||'').trim().split(/\s+/)[0]);if(b.length<3||/^divano/.test(b)||!isClean(b.replace(/[_.0-9]+/g,' ')))return [];
+  const d=1+hash(uid()||'')%98;return [...new Set([c(me.name)?b:'',b+'_'+d,b+'_tv'])].filter(x=>x.length>=3).slice(0,3)}
+const nameChips=()=>{const L=tmpName()?nameIdeas():[];return L.length?`<div class="row" style="gap:8px;margin:0 0 12px;flex-wrap:wrap">${L.map(x=>`<button class="btn ghost" type="button" data-nmi="${esc(x)}" style="padding:8px 14px;min-height:0">${esc(x)}</button>`).join('')}</div>`:''};
+function askName(){me.nmN=(me.nmN||0)+1;me.nmT=Date.now();persistLocal();
+  const el=nudgeModal(`<div class="ct">👋 Come ti chiami su Divano?</div><p style="margin:6px 0 12px;line-height:1.45">Per ora gli altri ti vedono come <b>${esc(myProf.username)}</b>. Scegline uno tuo, anche inventato.</p>
+   <form id="renForm"><input class="field" id="renIn" maxlength="20" autocomplete="off" autocapitalize="none" aria-label="Nome" placeholder="es. riccardo_82" style="width:100%;margin-bottom:12px">${nameChips()}<button class="btn" type="submit" style="width:100%">Salva il nome</button><div class="small" id="renSt" style="margin-top:8px"></div></form>
+   <button class="btn ghost" data-nx="1" style="width:100%;margin-top:8px;opacity:.7">Più tardi</button>`);el.id='nameM'}
+function openRename(){if(!myProf)return;sheetKind='';sheet('✏️ Cambia nome utente',`<form id="renForm"><p class="small">È il nome che vedono gli altri. Da 3 a 20 caratteri: lettere, numeri, _ e punto.</p><input class="field" id="renIn" maxlength="20" autocomplete="off" autocapitalize="none" placeholder="es. riccardo_82" value="${tmpName()?'':esc(myProf.username)}" style="width:100%;margin:6px 0 12px">${nameChips()}<button class="btn" type="submit" style="width:100%">Salva</button><div class="small" id="renSt" style="margin-top:8px"></div></form>`)}
 async function saveRename(){const st=$('#renSt'),v=($('#renIn').value||'').trim();const err=m=>{if(st){st.textContent=m;st.style.color='var(--pink)'}};
   if(!/^[A-Za-z0-9_.]{3,20}$/.test(v))return err('Da 3 a 20 caratteri: solo lettere, numeri, _ e punto.');
   if(!isClean(v.replace(/[_.0-9]+/g,' ')))return err('Questo nome non è consentito: scegline un altro.');
-  if(v===myProf.username){closeSheet();return}
-  try{const r=await sb('profiles?id=eq.'+uid(),{method:'PATCH',body:{username:v},prefer:'return=representation'});if(!r||!r[0])throw 0;myProf=r[0];closeSheet();drawHud();if(view==='profile')drawProfile();toast('Fatto! Ora ti chiami '+v)}
+  const fine=()=>{const m=$('#nameM');if(m)m.remove();else closeSheet()};if(v===myProf.username){fine();return}
+  try{const r=await sb('profiles?id=eq.'+uid(),{method:'PATCH',body:{username:v},prefer:'return=representation'});if(!r||!r[0])throw 0;myProf=r[0];fine();drawHud();if(view==='profile')drawProfile();toast('Fatto! Ora ti chiami '+v)}
   catch(e){err(e&&e.code==='23505'?'Questo nome è già preso: scegline un altro.':'Non riesco a salvarlo, riprova tra poco.')}}
 async function signUp(email,pass,username){
   const j=await authCall('signup',{email,password:pass});
@@ -3630,6 +3643,7 @@ document.addEventListener('click',async ev=>{
   const qk=t.closest('[data-quick]');if(qk){const[tv,id]=qk.dataset.quick.split(':');qk.disabled=true;openEpDirect(tv,id,true);return}
   if(t.closest('#pClose')){$('#pSheet').classList.remove('open');delete $('#pSheet').dataset.uid;return}
   if(t.closest('#lClose')){$('#lSheet').classList.remove('open');return}
+  const nmi=t.closest('[data-nmi]');if(nmi){$('#renIn').value=nmi.dataset.nmi;return}
   if(t.closest('[data-ren]')){openRename();return}
   if(t.closest('#pkSkip')){pickSel.size?pickDone():closePick();return}
   if(t.closest('#pkFind')){const q=$('#pkQ');if(q){q.classList.toggle('show');if(q.classList.contains('show'))q.focus()}return}
